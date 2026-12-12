@@ -113,6 +113,7 @@ function restore(raw){
  b.fields=a.fields.length?fieldsOf(a.fields.map(f=>f.label)):[];
  if(b.fields.length!==a.fields.length)throw Error('项目中有重复字段');
  b.fields.forEach((f,i)=>{const t=a.fields[i].kind;if(!has(categories,t))throw Error('分类错误');f.kind=t});
+ if(a.materials!==undefined)b.materials=cleanMaterials(a.materials);
  for(const task of assess(b)){
   const item=a.checks?.[task.id];
   if(item && typeof item.proof==='string' && item.proof.length<=300 && typeof item.owner==='string' && item.owner.length<=80){

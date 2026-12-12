@@ -21,6 +21,6 @@ jobs:
       - name: Check vendored files and reproduce the shipped page
         run: |
           node build.cjs
-          git diff --exit-code -- index.html
+          git diff --exit-code -- index.html DataPass-50-Word.zip
       - name: Run decision and handoff checks
-        run: node tests/rules.cjs
+        run: npm test

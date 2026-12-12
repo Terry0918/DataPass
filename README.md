@@ -2,11 +2,34 @@
 
 **给准备进入欧洲市场的企业和律师用的中文 GDPR 工作台。** 从一笔业务开始，按步骤核对个人数据、处理目的和接收方，填写执行底稿，再查看初筛结论、待补材料及人工复核意见。
 
-[下载离线版 HTML](https://github.com/Terry0918/DataPass/releases/latest/download/DataPass.html) · [下载完整项目 ZIP](https://github.com/Terry0918/DataPass/releases/latest/download/DataPass.zip) · [查看版本记录](CHANGELOG.md)
+[下载当前项目 ZIP](https://github.com/Terry0918/DataPass/archive/refs/heads/main.zip) · [直接下载 50 份空白 Word](https://github.com/Terry0918/DataPass/raw/refs/heads/main/DataPass-50-Word.zip) · [选型和起草指南](docs/templates.md) · [版本记录](CHANGELOG.md)
 
-无需安装或登录。用桌面版 Chrome 或 Edge 打开下载的 HTML 即可。源码包解压后也可以直接打开 index.html。
+当前主分支为 **1.1.0**。解压后双击 `index.html`。历史发行版 v1.0.0 不含模板库。
+
+无需安装或登录。建议用桌面版 Chrome 或 Edge 打开，页面离线运行。
 
 ![DataPass 企业填报与律师访谈入口](docs/start.png)
+
+## 想直接拿到一套材料
+
+1. 点「模板库」。按实际情况回答谁决定用途、是否委托他人处理、是否可能高风险、谁能访问数据。涉及区外另一主体时，继续核实充分性、保障工具和双方角色。
+2. 点「一键选推荐」，或直接选立项分标、网站上线、委托处理、影响评估、传输调查、泄露应对、销售税务七种套装。可以搜索或单独勾选。
+3. 选中标题，打开「补全这份材料」。标为「共用」的值可在同一项目跨文件使用。未核实的项目留作黄色【】。下载单份 Word，或点「生成所选 Word 包」带走全部草稿和目录。
+4. 需要下次继续填时，点右上角「保存项目」。将来通过「打开项目」载入 JSON，再进模板库。
+
+| 分类 | 数量 | 典型文件 |
+|---|---:|---|
+| 立项与分工 | 7 | 访谈、索取资料邮件、A03 分标与验收、两种 RoPA |
+| 隐私与用户条款 | 9 | B01 隐私政策、B02 用户协议、表单告知、Cookie、订阅、App 权限 |
+| 供应商与数据协议 | 6 | C01 DPA、委托说明、安全措施、分包、共同控制与独立共享 |
+| 影响评估 | 5 | D01 筛查、D02 DPIA、LIA、特殊数据、事前咨询 |
+| 跨境与 SCC | 13 | 三条件、充分性、四模块说明、三份附件工作稿、E11 TIA、调查函和中国出境 |
+| 权利与运营 | 8 | 权利回复、删除、事件计时及通知、DPO 和区内代表 |
+| 税务资料 | 2 | 欧盟 VAT 事实表、OSS／IOSS 路径与对账 |
+
+![选择模块并预览 SCC 填写说明](docs/catalog.png)
+
+所有模板都是可修改的中文工作稿。SCC 配套材料须与[欧委会正式文本](https://commission.europa.eu/publications/publications-standard-contractual-clauses-sccs_en)配合使用。税务部分供顾问核对资料，不自动判税、报税。具体适用条件、相反案例与法源见[选型和起草指南](docs/templates.md)。
 
 ## 第一次用，先试这笔询价
 
@@ -38,6 +61,7 @@
 | 文件 | 用途 |
 |---|---|
 | 项目 JSON | 继续填写或交接。旧版 JSON 可打开，再保存时升级为新格式。请保留旧文件。 |
+| 单件 DOCX / 批量 ZIP | 可编辑工作稿，批量包附各份缺项、用法和法源索引。空白版不带项目内容。 |
 | 初筛报告 Markdown / 打印 PDF | 面向负责人，展示分析、处理范围、复核状态和行动清单 |
 | 执行底稿 CSV | 项目组逐项核实，包含已填事实、证据与复核批注 |
 | 字段表、活动记录草稿、任务表 CSV | 产品、运维、法务分工使用。CSV 不是项目恢复文件。 |
@@ -53,12 +77,14 @@
 
 ## 致谢
 
-感谢以下开源项目及其维护者。特别感谢 **Ethyca / Fideslang** 提供可复用的隐私分类体系，以及 **Matthew Holt 与 Papa Parse 贡献者** 提供浏览器表格处理能力。
+感谢以下开源项目及其维护者。特别感谢 **Ethyca / Fideslang** 提供可复用的隐私分类体系，以及 **Matthew Holt 与 Papa Parse 贡献者** 提供浏览器表格处理能力。感谢 **Arjun Barrett 与 fflate 贡献者** 让离线 Word 和 ZIP 打包得以实现。
 
 ### 随本项目直接使用
 
 - [Ethyca Fideslang](https://github.com/ethyca/fideslang) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。从固定版本的分类表中提取 85 个分类键与英文名，DataPass 补充中文显示和字段匹配规则。
 - [Papa Parse](https://github.com/mholt/PapaParse) · MIT。使用 5.5.3 解析 CSV 表头和生成本地导出文件。
+
+- [fflate](https://github.com/101arrowz/fflate) · MIT。使用 0.8.2 生成 Word 文件与批量压缩包。
 
 ### 设计参考与可配合使用的项目
 
@@ -72,7 +98,7 @@
 
 ~~~sh
 node build.cjs
-node tests/rules.cjs
+npm test
 ~~~
 
 浏览器测试另需 Python 3、Playwright 和 Chromium。安装依赖后可离线运行。只使用随库虚构输入。
@@ -82,8 +108,9 @@ python -m pip install playwright
 python -m playwright install chromium
 python tests/browser.py reports/classic
 python tests/guided.py reports/guided
+python tests/materials.py reports/materials
 ~~~
 
-构建器校验第三方文件并生成 index.html。规则见 src/rules.js，初筛和复核状态见 src/assessment.js，工作底稿见 src/kit.js，用户引导见 src/guide.js 与 src/navigation.js。请修改源文件后重新构建。CI 校验构建一致性和规则，浏览器测试由发布前本地执行。
+构建器校验第三方文件，生成 index.html 和 DataPass-50-Word.zip。选型规则见 src/template-engine.js，文档导出见 src/word.js。规则见 src/rules.js，初筛和复核状态见 src/assessment.js，工作底稿见 src/kit.js，用户引导见 src/guide.js 与 src/navigation.js。请修改源文件后重新构建。CI 校验构建一致性和规则，浏览器测试由发布前本地执行。
 
 欢迎贡献有来源、地域和核对日期的规则，附触发条件、反例、未知输入处理和测试。请阅读 [贡献说明](CONTRIBUTING.md)。

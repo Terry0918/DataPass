@@ -2,6 +2,7 @@
 const repos=[
  ['ethyca/fideslang','分类词表','CC BY 4.0','已内置','按字段查分层标识，保留原始英文名和键。中文匹配规则独立编写。标签仅用于盘点。'],
  ['mholt/PapaParse','表格读写','MIT','已内置','解析带引号的表头，输出带 UTF-8 BOM 的表格。在写入前另做公式前缀防护。'],
+ ['101arrowz/fflate','Word 与 ZIP 打包','MIT','已内置','在本机生成可编辑的 Word 与批量材料包。'],
  ['LINCnil/pia','影响评估','GPL-3.0','配合使用','高风险场景单独去做完整 DPIA。将本工具的处理描述、范围和问题手动带入 PIA，再把结论编号登记回来。'],
  ['kiprotect/klaro','网站同意管理','BSD-3-Clause','配合使用','按服务列出用途与默认开关，工程师在真实站点接入脚本拦截。用首次、拒绝、接受、撤回四次网络记录验收。'],
  ['data-privacy-stack/presidio','内容识别','MIT','可选扩展','原 microsoft/presidio。若必须分析正文，可在受控环境另做识别器和误报漏报测试。本页仅看字段名。'],
@@ -10,7 +11,7 @@ const repos=[
  ['ethyca/fides','隐私工程平台','Apache-2.0（根目录）','归档参考','GitHub 显示 2026-08-28 归档。参考按数据类别、处理目的、对象组织的数据地图。运行时不依赖该服务。']
 ];
 const disclaimer='本页用于项目初筛。清单状态由填写人自报，不能替代属地意见、实测、签署或产品上市许可。';
-const attribution='分类词表 © Ethyca / Fideslang（CC BY 4.0，保留原键，中文映射由 DataPass 添加）。表格组件 Papa Parse 5.5.3 © Matthew Holt（MIT）。';
+const attribution='分类词表 © Ethyca / Fideslang（CC BY 4.0，保留原键，中文映射由 DataPass 添加）。表格组件 Papa Parse 5.5.3 © Matthew Holt（MIT）。压缩组件 fflate 0.8.2 © Arjun Barrett（MIT）。';
 const value=x=>String(x||'').trim()||'待核实';
 const title=s=>s.name.trim()||scenes[s.scene][0];
 const categorize=k=>categories[kindKey(k)][0];
@@ -46,10 +47,16 @@ function csv(s,mode){
 function brief(s){
  const q=plan(s),todo=assess(s);
  const text=x=>String(x).replace(/[<>\r\n]/g,' ').replace(/([\\*_\[\]\x60#|!])/g,'\\$1');
- const out=['# '+text(title(s))+' · 数据出海初筛','生成于 '+new Date().toISOString()+'  |  DataPass 1.0.0  |  规则复核 2026-12-12',disclaimer,...analysisLines(s,text),'## 销售准备',q.first,q.hold,'## 处理活动底稿',...rows(s,'ropa')[0].map((v,i)=>'- '+v+'　'+text(rows(s,'ropa')[1][i])),'## 筛查答案',...Object.keys(options).filter(k=>!['core','scale'].includes(k)||s.special!=='no').map(k=>'- '+(questionsAll[k]||'市场')+'　'+options[k][s[k]]),'## 字段来源　'+text(s.origin),hintSummary(s)?text(hintSummary(s))+'。源码线索，未验证触发或提交。':'',...s.fields.map(f=>'- '+text(f.label)+' → '+categorize(f.kind)+'　'+(categories[f.kind][1]||'未映射')),'## 向团队收件','- 销售提供目标市场、产品功能、对方合同和禁止外传要求。','- 产品提供注册、询盘、拒绝追踪、撤回和删除的操作录像，使用虚构数据。','- 运维列出主机、备份、接收公司与远程席位。采购提供分包清单与合同。','## 工作清单'];
+ const out=['# '+text(title(s))+' · 数据出海初筛','生成于 '+new Date().toISOString()+'  |  DataPass 1.1.0  |  规则复核 2026-12-12',disclaimer,...analysisLines(s,text),'## 销售准备',q.first,q.hold,'## 处理活动底稿',...rows(s,'ropa')[0].map((v,i)=>'- '+v+'　'+text(rows(s,'ropa')[1][i])),'## 筛查答案',...Object.keys(options).filter(k=>!['core','scale'].includes(k)||s.special!=='no').map(k=>'- '+(questionsAll[k]||'市场')+'　'+options[k][s[k]]),'## 字段来源　'+text(s.origin),hintSummary(s)?text(hintSummary(s))+'。源码线索，未验证触发或提交。':'',...s.fields.map(f=>'- '+text(f.label)+' → '+categorize(f.kind)+'　'+(categories[f.kind][1]||'未映射')),'## 向团队收件','- 销售提供目标市场、产品功能、对方合同和禁止外传要求。','- 产品提供注册、询盘、拒绝追踪、撤回和删除的操作录像，使用虚构数据。','- 运维列出主机、备份、接收公司与远程席位。采购提供分包清单与合同。','## 工作清单'];
  for(const t of todo){
   const item=s.checks[t.id];
   out.push('### '+t.id+' · '+t.title+'　'+phases[t.phase],'- 触发　'+t.why,'- 牵头　'+text(item?.owner||t.owner),'- 做法　'+t.how,'- 验收　'+t.proof,'- 登记　'+(item?.done?'自报已做':'待做')+' / '+text(value(item?.proof)),'- 依据　'+t.law+'　'+t.links.map(k=>'['+sources[k][0]+']('+sources[k][1]+')').join(' '));
+ }
+ if(s.materials){
+  const r=recommend(s);
+  out.push('## 材料选择与待核路径',r.dpa,r.dpia,r.cross.moduleName+'。'+r.cross.reason,r.cross.tia,
+   ...['risk',...r.cross.ask].map(k=>'- '+choices[k][0]+'　'+choices[k][1][s.materials.answers[k]]),
+   '已选草稿（含手动选择，需另核适用性）　'+(s.materials.picked.map(id=>id+' '+templateById(id).name).join('、')||'尚未选择'));
  }
  out.push('## 复核与决定','待补项目负责人、复核人、版本、允许启用的功能、保持关闭的功能、适用市场、复查日与依据。',attribution,'https://github.com/ethyca/fideslang · https://creativecommons.org/licenses/by/4.0/');
  return out.join('\n\n');

@@ -3,6 +3,7 @@ __pycache__/
 reports/
 *.log
 *.zip
+!DataPass-50-Word.zip
 .env*
 DataPass-*.json
 DataPass-*.csv

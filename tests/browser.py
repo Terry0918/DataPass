@@ -40,7 +40,7 @@ with sync_playwright() as pw:
  ctx=b.new_context(offline=True,viewport={'width':1366,'height':950},locale='zh-CN',accept_downloads=True)
  page=ctx.new_page();attach(page)
  click('classic');check('6 scenarios',page.locator('.scene').count()==6)
- click('resources');check('8 GitHub projects',page.locator('article').count()==8);click('close')
+ click('resources');check('9 GitHub projects',page.locator('article').count()==9);click('close')
  click('demo');check('demo flow',{'REP','DE','COOKIE'}.issubset(ids()) and 'TRANSFER' not in ids())
  click('new');click('classic');click('scene-robot');pick('market','fr');pick('role','p');click('next')
  check('robot field preset',page.locator('.field').count()==5)

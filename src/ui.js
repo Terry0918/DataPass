@@ -17,6 +17,7 @@ function modal(header,body){
  $('panel').innerHTML=`<div class="between"><h2>${header}</h2>${btn('close','关闭 ×','border')}</div>${body}`;$('dialog').showModal();$('dialog').scrollTop=0;
 }
 function render(top=false){
+ if(view==='materials'){renderMaterials();if(top)window.scrollTo(0,0);return}
  if(view!=='classic'){
   $('app').innerHTML=view==='home'?home():guide();
   if($('fields'))refreshFields();
@@ -61,9 +62,10 @@ function result(){
  const items=assess(s),p=plan(s),count=items.filter(t=>s.checks[t.id]?.done).length;
  const tasks=items.filter(t=>mode==='all'||mode==='pending'&&!s.checks[t.id]?.done||String(t.phase)===mode);
  return finding()+`<div class="summary"><div class="kicker">销售准备建议　 /　 初筛</div><h2>${p.first}</h2><p>${p.hold}</p><div class="metrics"><span>${s.fields.length} 个字段</span><span>${openQuestions(s).length} 个待答选项</span><span id="done">${count} / ${items.length} 项已登记</span></div></div>
- <div class="downloads">${btn('brief','下载项目报告','primary')}${btn('kit','执行底稿 CSV','border')}${btn('tasks','任务表 CSV','border')}${btn('ropa','活动记录 CSV','border')}${btn('fields','字段表 CSV','border')}${btn('print','打印 / PDF','border')}</div>
+ <div class="downloads">${btn('materials','生成 Word 材料','primary')}${btn('brief','下载项目报告','border')}${btn('kit','执行底稿 CSV','border')}${btn('tasks','任务表 CSV','border')}${btn('ropa','活动记录 CSV','border')}${btn('fields','字段表 CSV','border')}${btn('print','打印 / PDF','border')}</div>
  <p class="sub">${esc(s.origin)}　·　${esc(options.role[s.role])}　·　${esc(options.route[s.route])}</p>
  ${hintSummary(s)?`<div class="callout">${esc(hintSummary(s))}。仅为源码线索，未验证触发或提交。</div>`:""}
+ ${s.materials?materialSummary():''}
  <p class="sub">执行底稿按本次答案预填访谈、配置测试、影响评估和供应商等表项。按需填写，另行复核。</p><div class="taskbar between"><h2>行动清单</h2><select id="mode" aria-label="筛选任务">${optionsHtml({all:'全部阶段',0:'先核实',1:'启用前',2:'持续管理',pending:'未登记'},mode)}</select></div>
  <p class="sub">展开查看触发原因和验收方法。填写证据编号再勾选，关闭前点「保存项目」下载可续填的文件。</p>
  ${tasks.map((t,i)=>taskCard(t,i===0)).join('')||'<section>此阶段暂无待办。</section>'}
@@ -78,5 +80,5 @@ function taskCard(t,open){
  <p class="printProof">证据索引　${esc(record.proof||"未登记")}</p><div class="record"><label>责任人<input data-entry="owner" maxlength="80" placeholder="${esc(t.owner)}" value="${esc(record.owner)}"></label><label>证据索引<input data-entry="proof" maxlength="300" placeholder="如评估报告编号、复测日期" value="${esc(record.proof)}"></label><label class="check"><input type="checkbox" data-entry="done" ${record.done?'checked':''}>已登记</label></div></div></details>`;
 }
 function resources(){
- modal('开源项目与法律依据',`<p>2026-12-12 核对　·　外部资料点击后联网打开。</p>${repos.map(([name,area,lic,state,desc])=>`<article><b>${area}　${anchor('https://github.com/'+name,name)}</b><small>${state}　 /　${lic}</small><p>${desc}</p></article>`).join('')}<h3>法源与实务指南</h3><p>以 GDPR 初筛为主，加入法国、德国的部分规则与中国出境提示。认证按 GDPR 第 42 条属自愿机制，特定行业、采购及产品准入另查。</p>${Object.values(sources).map(([name,url])=>anchor(url,name)).join('　')}<p class="sub">${attribution} ${anchor('https://creativecommons.org/licenses/by/4.0/','许可文本')}</p><details><summary>第三方许可原文</summary><pre>${esc(licenses)}</pre></details>`);
+ modal('开源项目与法律依据',`<p>2026-12-12 核对　·　外部资料点击后联网打开。</p>${repos.map(([name,area,lic,state,desc])=>`<article><b>${area}　${anchor('https://github.com/'+name,name)}</b><small>${state}　 /　${lic}</small><p>${desc}</p></article>`).join('')}<h3>法源与实务指南</h3><p>以 GDPR 初筛为主，加入法国、德国的部分规则与中国出境提示。认证按 GDPR 第 42 条属自愿机制，特定行业、采购及产品准入另查。</p>${Object.values(references).map(([name,url])=>anchor(url,name)).join('　')}<p class="sub">${attribution} ${anchor('https://creativecommons.org/licenses/by/4.0/','许可文本')}</p><details><summary>第三方许可原文</summary><pre>${esc(licenses)}</pre></details>`);
 }

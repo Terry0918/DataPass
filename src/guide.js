@@ -24,6 +24,7 @@ function home(){
  <div class="entry-grid">
  <button class="entry" data-act="company"><span class="pic">${icon('shop')}</span><strong>我是企业负责人或经办人</strong><span>选业务、核字段、说清谁能看到数据。导出待补清单，交给同事或律师继续。</span><b>开始填报 ${icon('arrow')}</b></button>
  <button class="entry" data-act="lawyer"><span class="pic">${icon('file')}</span><strong>我是律师或合规人员</strong><span>边访谈边记录事实，逐项核对证据，写下处理依据、复核意见和启用限制。</span><b>开始访谈 ${icon('arrow')}</b></button></div>
+ <section class="between resume"><div><strong>要起草隐私政策、用户协议或跨境文件？</strong><small>50 份可编辑的 Word 模板，按处理关系和传输路径推荐。</small></div>${btn('materials','选模板与生成 Word','primary')}</section>
  <section class="between resume"><div><strong>手上已有项目文件？</strong><small>打开上次保存的 JSON，从原进度继续。支持旧版项目。</small></div>${btn('load',icon('up')+' 打开已有底稿','border')}</section>
  <div class="between"><span class="private">${icon('lock')}填写内容留在本机。关闭前请保存项目。</span>${btn('classic','熟悉旧版？使用快捷填表','link')}</div>`;
 }
@@ -50,7 +51,7 @@ function worksheet(){
  const r=analyse(s),g=s.guide;g.sheet=Math.min(g.sheet,r.sheets.length-1);
  const {row,key,a}=r.sheets[g.sheet];
  const form=(k,t,placeholder,n=800)=>`<label>${t}<textarea data-paper="${k}" maxlength="${n}" rows="${n===240?1:3}" placeholder="${esc(placeholder)}">${esc(a[k])}</textarea></label>`;
- return block('逐项填写执行底稿',`<div class="between paperbar"><strong id="paperCount">已记录或排除 ${r.sheets.length-r.open.length} / ${r.sheets.length}</strong>${btn('next-open','找下一项待核实','link')}</div>
+ return block('逐项填写执行底稿',`<div class="between paperbar"><strong id="paperCount">已记录或排除 ${r.sheets.length-r.open.length} / ${r.sheets.length}</strong>${btn('materials','选模板与生成 Word','border')}${btn('next-open','找下一项待核实','link')}</div>
  <select id="sheet" aria-label="跳转底稿">${r.sheets.map((p,i)=>`<option value="${i}" ${i===g.sheet?'selected':''}>${p.done?'✓ ':''}${i+1}. ${esc(p.row[0])} · ${esc(p.row[1])}</option>`).join('')}</select>
  <div class="paper" data-paper-key="${esc(key)}"><div class="kicker">${esc(row[0])}　 /　 建议由${esc(row[2])}提供</div><h2>${esc(row[1])}</h2><p>${esc(row[4])}</p><small>已有信息　${esc(row[3])}</small><small>建议凭据　${esc(row[5])}</small></div>
  <label>核对结果<select data-paper="state">${optionsHtml(recordStates,a.state)}</select></label>

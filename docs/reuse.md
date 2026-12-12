@@ -1,11 +1,12 @@
 # GitHub 选型笔记
 
-核对日 2026-12-12。以官方仓库、README、许可证和分类文件为依据。检索词包括 GDPR compliance、records of processing、RoPA GDPR、privacy engineering、PIA、consent management。选取八个项目覆盖分类、识别、记录、影响评估、同意和文件交换。只有最前两项随本项目运行，其他六项未安装或运行，未开展生产安全审计。
+核对日 2026-12-12。以官方仓库、README、许可证和分类文件为依据。检索词包括 GDPR compliance、records of processing、RoPA GDPR、privacy engineering、PIA、consent management。选取九个项目覆盖分类、识别、记录、影响评估、同意和文件交换。只有最前三项随本项目运行，其他六项未安装或运行，未开展生产安全审计。
 
 | 项目与许可 | 值得学习 | 取舍与接入方式 |
 |---|---|---|
 | [Ethyca Fideslang](https://github.com/ethyca/fideslang) · [CC BY 4.0](https://github.com/ethyca/fideslang/blob/main/LICENSE) | 将数据类别、使用方式和主体分开描述。能用层级键把不同系统的 email 与客户邮箱对到一起。 | 内置锁定版本 85 个数据类别的键名表。应用仅为支持的中文类别建立映射，未覆盖的字段待定。未接入整套策略执行。 |
 | [Papa Parse](https://github.com/mholt/PapaParse) · [MIT](https://github.com/mholt/PapaParse/blob/5.5.3/LICENSE) | 解析带引号或分隔符的列名，生成标准分隔表。 | 直接内置 5.5.3。按输入边界先截首行，避免解析客户数据行。导出增加公式前缀防护。 |
+| [fflate](https://github.com/101arrowz/fflate) · [MIT](../vendor/fflate.LICENSE) | 浏览器本地生成标准 ZIP，可用于封装 OOXML 文档及组装压缩包。 | 使用 0.8.2 的 UMD 发行文件，只写入本项目构造的文件，不接收用户上传的 ZIP。 |
 | [CNIL PIA](https://github.com/LINCnil/pia) · [GPL-3.0](https://github.com/LINCnil/pia/blob/master/LICENSE) | 从处理描述、必要性、比例、风险走到措施与评估。 | 深入评估时首选配套工具。把 04A 中的事实手动带到 [CNIL 官方软件](https://www.cnil.fr/en/open-source-pia-software-helps-carry-out-data-protection-impact-assesment)，回填评估版本与决定。没有自动导入或代签。 |
 | [Klaro](https://github.com/kiprotect/klaro) · [BSD-3-Clause](https://github.com/kiprotect/klaro/blob/master/LICENSE) | 用服务清单管理选择和第三方脚本。 | 实站分支可试用。应先逐个核实标签、用途和默认状态，再按底稿 05D 测四种网络行为。仅展示弹窗无法证明阻断。 |
 | [Presidio](https://github.com/data-privacy-stack/presidio) · [MIT](https://github.com/data-privacy-stack/presidio/blob/main/LICENSE) | 结合识别器、上下文和规则找自由文本中的个人信息。原 [Microsoft 地址](https://github.com/microsoft/presidio) 会重定向。 | 本版只取字段。正文检测可另做本地隔离服务，用虚构中英文样本按字段评估漏报与误报，不将原文带回工作台。 |
