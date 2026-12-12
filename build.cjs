@@ -3,7 +3,7 @@ const fs=require('node:fs'),crypto=require('node:crypto'),vm=require('node:vm');
 process.chdir(__dirname);
 const read=f=>{
  const src=fs.readFileSync(f,'utf8');
- return f.startsWith('src/')?src.replace(/\r\n?/g,'\n'):src;
+ return (f.startsWith('src/')||f==='LICENSE')?src.replace(/\r\n?/g,'\n'):src;
 };
 for(const row of JSON.parse(read('vendor/sources.json'))){
  if(crypto.createHash('sha256').update(fs.readFileSync('vendor/'+row.file)).digest('hex')!==row.sha256)throw Error(row.file+' hash mismatch');
