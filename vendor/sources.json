@@ -1,0 +1,22 @@
+[
+  {
+    "file": "data_categories.json",
+    "source": "https://raw.githubusercontent.com/ethyca/fideslang/7c27b5a5cfc8a46a299506fdf116383432813518/data_files/data_categories.json",
+    "sha256": "ed729223bc2f0638f1894c02a99973d6b6d5b506381f3e04657758bb822cdaf9"
+  },
+  {
+    "file": "Fideslang.LICENSE",
+    "source": "https://raw.githubusercontent.com/ethyca/fideslang/7c27b5a5cfc8a46a299506fdf116383432813518/LICENSE",
+    "sha256": "9e5f1b3c610b9c2da5c313bf81d577a7d1acec686bdb0384edefa6df0f90cd94"
+  },
+  {
+    "file": "papaparse.min.js",
+    "source": "https://raw.githubusercontent.com/mholt/PapaParse/5.5.3/papaparse.min.js",
+    "sha256": "3553fb8bdf5b8004ce5531e6827e81c8b34e7b3992677967754544064e97b016"
+  },
+  {
+    "file": "PapaParse.LICENSE",
+    "source": "https://raw.githubusercontent.com/mholt/PapaParse/5.5.3/LICENSE",
+    "sha256": "99aa68e4b42758b09828a46515f70369e5463458ab7a990189f641af2b8d9b4e"
+  }
+]

@@ -1,0 +1,9 @@
+node_modules/
+__pycache__/
+reports/
+*.log
+*.zip
+.env*
+DataPass-*.json
+DataPass-*.csv
+DataPass-*.md
