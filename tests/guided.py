@@ -36,7 +36,7 @@ with sync_playwright() as env:
  pg=start()
  pg.screenshot(path=out/'welcome.png',full_page=True)
  click('company');check('starts in company view','企业填报' in text('.guide-top'))
- key('name').fill('演练 · 欧洲零配件询价');key('market').select_option('fr')
+ click('choose-web');key('name').fill('演练 · 欧洲零配件询价');key('market').select_option('fr')
  click('forward');pg.locator('#verifyFields').check();click('forward')
  key('from').fill('法国询价页面');key('to').fill('法国销售部门')
  for k,v in [('route','local'),('role','c'),('scope','local')]:choice(k,v)

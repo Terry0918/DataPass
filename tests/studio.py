@@ -1,0 +1,113 @@
+"""Offline navigation, learning, decisions and case handoff. Only synthetic inputs."""
+import json,sys,tempfile,hashlib
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+from zipfile import ZipFile
+from xml.etree import ElementTree as ET
+root=Path(__file__).resolve().parent.parent
+out=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else Path(tempfile.mkdtemp())
+out.mkdir(exist_ok=True,parents=True)
+checks=[];errors=[];requests=[]
+def check(k,v=True):
+ if not v:raise AssertionError(k)
+ checks.append(k)
+def fresh(w=1300):
+ p=c.new_page();p.set_default_timeout(4700);p.set_viewport_size({'width':w,'height':890})
+ p.on('pageerror',lambda e:errors.append(str(e)))
+ p.on('request',lambda r:requests.append(r.url) if r.url.startswith(('http:','https:')) else None)
+ p.on('dialog',lambda d:d.accept());p.goto((root/'index.html').as_uri())
+ return p
+def click(x):p.locator('[data-act="'+x+'"]:visible').first.click()
+def show(x):p.locator(x).first.wait_for(state='visible')
+def back(x):
+ click('route-back');show(x)
+def body(x='main'):return p.locator(x).first.inner_text()
+def note(k,v):p.locator('[data-note="'+k+'"]').first.fill(v)
+def sel(k,v):p.locator('[data-note="'+k+'"]').first.select_option(v)
+def download(x,n):
+ with p.expect_download() as evt:click(x)
+ path=out/n;evt.value.save_as(path);return path
+def screen(n):p.screenshot(path=out/(n+'.png'))
+def fit():return p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+with sync_playwright() as driver:
+ b=driver.chromium.launch();c=b.new_context(offline=True,accept_downloads=True,locale='zh-CN')
+ p=fresh();screen('home')
+ click('demo');show('.finding');screen('demo')
+ back('.academy');check('demo returns to home without importing demo',p.locator('[data-act="route-continue"]').count()==0)
+ click('company');show('.guide-top');check('no default enquiry',p.locator('[data-key="purpose"]').input_value()=='')
+ click('choose-robot');p.locator('[data-key="name"]').fill('测试 · 试点甲')
+ click('forward');back('[data-key="name"]')
+ check('company retain value',p.locator('[data-key="name"]').input_value()=='测试 · 试点甲')
+ click('jump-6');click('paper-next');back('#sheet');p.wait_for_function('document.querySelector("#sheet").value==="0"')
+ check('worksheet back');click('jump-7');click('forward');show('.finding');back('.guide-top')
+ check('report to review','确认与复核' in body())
+ click('route-home');click('demo');back('.academy');click('route-continue');show('.guide-top')
+ check('demo keeps underlying project','测试 · 试点甲' in body())
+ click('materials');click('mat-go-B03');back('[data-act="mat-go-B03"]');check('template back', '网站与应用隐私政策' in body('#preview'))
+ p.go_back();show('.guide-top');check('browser back to guide')
+ p.go_forward();show('#preview');check('browser forward to template')
+ click('route-home');click('classic');click('step-1');back('.hero');click('demo');back('.hero');check('quick form returns')
+ click('route-home');click('lawyer');click('lab-home');screen('lesson')
+ show('.lesson-content')
+ for i,j in enumerate([1,0,1,0,1,0,1,0]):
+  click('lab-lesson-'+str(i));click('lab-answer-'+str(1-j));check('wrong '+str(i),'再想一想' in body('.practice'))
+  click('lab-answer-'+str(j));check('correct '+str(i),'回答正确' in body('.practice'))
+ check('public casebook matches browser',download('lab-bundle','training.zip').read_bytes()==(root/'DataPass-DPIA.zip').read_bytes())
+ check('quiz 8/8','8 / 8' in body('.lab-menu'))
+ click('lab-example-1');click('lab-sample');show('#select-market')
+ check('hospital example', '医院送药' in p.locator('[data-key="name"]').input_value())
+ back('.lesson-content');check('returns to classroom','8 / 8' in body('.lab-menu'))
+ click('lab-search')
+ for q,expected in [('德国DPO','20 人'),('越南要备案吗','60日'),('谁签字','控制者'),('DPO 是谁','利益冲突'),('zzzbrr','暂未收录')]:
+  p.locator('#ask').fill(q);check(q,expected in body('#answers'))
+ p.locator('#ask').fill('越南');click('lab-country-VN');check('8 questions',p.locator('.qa').count()==8)
+ back('#ask');check('search text restored',p.locator('#ask').input_value()=='越南')
+ click('lab-map');check('market count',p.locator('.market-grid button').count()==83)
+ p.locator('#region').select_option('东南亚');check('SEA',p.locator('.market-grid button').count()==11)
+ p.locator('#region').select_option('欧盟 / EEA');check('EEA',p.locator('.market-grid button').count()==30)
+ p.locator('#country-q').fill('法国');click('lab-country-FR');screen('fr')
+ check('card export','八问' in download('lab-export','fr.txt').read_text('utf-8-sig') or '法国' in (out/'fr.txt').read_text('utf-8-sig'))
+ click('lab-apply-FR');show('#select-market');check('applied FR',p.locator('#select-market').input_value()=='FR')
+ p.locator('[data-key="name"]').fill('测试 <A> & B')
+ note('scope','走廊监控测试');note('actors','酒店负责');note('law','第35条待核')
+ click('lab-stage-2');p.locator('[data-base="publicArea"]').select_option('yes')
+ check('typical impact','第35条' in body('#diagnosis'))
+ p.locator('[data-base="monitor"]').select_option('yes');check('independent DPO','任命' in body('#diagnosis'))
+ p.locator('[data-signal="1"]').check();note('rule','SAMPLE-FR-ONLY')
+ with ZipFile(download('lab-screen','screening.docx')) as z:
+  record=z.read('word/document.xml').decode()
+  check('screening Word','SAMPLE-FR-ONLY' in record and '筛查边界' in record)
+ click('lab-stage-4');note('harm','住客行踪暴露');sel('likelihood','medium');sel('severity','high')
+ click('lab-add');p.locator('[data-note="harm"]').nth(1).fill('风险乙');click('lab-stage-5')
+ note('measure','遮挡门牌');note('retest','DEMO-15');sel('test','fail')
+ check('failed control','复测未通过' in body('#lab-status'))
+ sel('test','pass');sel('residual','high');check('prior consultation','第36条' in body('#lab-status'))
+ click('lab-stage-6');note('signed','复核演练');click('lab-stage-1');note('flow','合成记录');check('changed source','原复核已失效' in body('#lab-status'))
+ click('lab-stage-6');screen('advice');click('lab-form-D05');show('#preview');back('[data-note="signed"]');check('form back to current step',p.locator('[data-note="signed"]').input_value()=='复核演练')
+ saved=download('save','test.json');data=json.loads(saved.read_text('utf-8-sig'))
+ check('no review data in browser history','复核演练' not in p.evaluate('JSON.stringify(history.state)'))
+ p=fresh();p.locator('#projectfile').set_input_files(saved);show('[data-note="signed"]')
+ check('restored current stage','第36条' in body('#lab-status') and '原复核已失效' in body('#lab-status'))
+ with ZipFile(download('lab-report','assessment.docx')) as z:
+  for name in z.namelist():ET.fromstring(z.read(name))
+  raw=''.join(ET.fromstring(z.read('word/document.xml')).itertext())
+  check('Word readback',all(k in raw for k in ['风险乙','DEMO-15','第36条','复核已失效','<A> & B','法国','SAMPLE-FR-ONLY']))
+ todo=download('lab-todo','todo.txt').read_text('utf8')
+ check('todo includes actual work and escalation',all(k in todo for k in ['第36条','保存、备份和销毁','负责人____','期限____','证据____']))
+ click('lab-stage-0');p.locator('#select-market').select_option('VN')
+ click('lab-stage-2');check('market reset',p.locator('[data-note="rule"]').input_value()=='' and '第35条' not in body('#diagnosis'))
+ click('lab-trust');check('trust routes',p.locator('.qa').count()==6)
+ check('partner no raw facts','SAMPLE-FR' not in download('lab-partner','partner.txt').read_text('utf8'))
+ click('lab-map');alltext=download('lab-all','markets.txt').read_text('utf-8-sig')
+ check('all market export',alltext.count('# ')==83 and alltext.count('八　要盖章')==83 and 'undefined' not in alltext)
+ data['studio']['market']='not-valid';bad=out/'bad.json';bad.write_text(json.dumps(data),'utf8')
+ p.locator('#projectfile').set_input_files(bad);show('#notice');p.wait_for_function('document.querySelector("#notice").textContent.includes("未导入")')
+ check('bad restore rejected','未导入' in body('#notice'))
+ for w in [360,390,430]:
+  p=fresh(w);click('lab-home');check('mobile lesson '+str(w),fit());click('lab-map');check('mobile map '+str(w),fit())
+  click('lab-country-MY');check('mobile country '+str(w),fit());click('lab-apply-MY');click('lab-stage-5');check('mobile edit '+str(w),fit());screen('mobile'+str(w))
+  click('route-home');click('demo');back('.academy');check('mobile return '+str(w),fit())
+ check('offline and no browser errors',not requests and not errors)
+ result={'checks':checks,'errors':errors,'requests':requests,'index':hashlib.sha256((root/'index.html').read_bytes()).hexdigest(),'chromium':b.version}
+ (out/'receipt.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),'utf8')
+ print('PASS',len(checks),b.version);b.close()

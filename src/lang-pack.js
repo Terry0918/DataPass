@@ -6,7 +6,7 @@ function externalText(doc){
  return [doc.name,doc.local.warning,...doc.lines.map(x=>x.join('\n')),...gridAsText(doc.grid)].join('\n\n');
 }
 function starterPack(){
- const files={},guide=['DataPass 1.3.0　/　42 份外文文稿　/　内部草稿','EU 为欧洲工作稿，US 为美国工作稿。同语种的两套文本适用场景不同。请先核对处理事实、适用法及当地语言。','【】为待补字段。核对实际页面与用户路径，完成当地复核后删除草稿提示。','美国 B01、B03 含州法待核项。按适用性删改，勿凭模板承诺已实现的权利机制。',''];
+ const files={},guide=['DataPass 1.4.0　/　42 份外文文稿　/　内部草稿','EU 为欧洲工作稿，US 为美国工作稿。同语种的两套文本适用场景不同。请先核对处理事实、适用法及当地语言。','【】为待补字段。核对实际页面与用户路径，完成当地复核后删除草稿提示。','美国 B01、B03 含州法待核项。按适用性删改，勿凭模板承诺已实现的权利机制。',''];
  for(const ed of editions.values()){
   const t=templateById(ed.id),doc=renderEdition(t,ed,null);
   const path=(ed.code.startsWith('us-')?'US':'EU')+'/'+ed.lang+'/'+localFile(t,ed.code);
@@ -18,7 +18,7 @@ function starterPack(){
  return archiveDocs(files,0,null);
 }
 function privacyPack(){
- const files={},guide=['DataPass 1.3.0　/　隐私政策与收集时告知　/　空白工作稿',
+ const files={},guide=['DataPass 1.4.0　/　隐私政策与收集时告知　/　空白工作稿',
   '先按市场选择文件夹。B01 为完整隐私政策，B03 为收集时使用的短告知。两者的主体、数据用途和权利入口应一致。',
   '中文用于内部梳理。欧洲和美国的英语、西语文件应分开使用。美国涉及加州的部分先核适用性。',
   '按实际处理活动填【】。有多项用途时，在 Word 中加行或到工作台点选用途。核查全文及页面入口，由熟悉当地实践的人员复核后再发布。',

@@ -38,6 +38,7 @@ function opinionText(g){
 }
 function invalidate(s,scope='facts'){
  if(scope==='fields')s.guide.verified=false;
+ if(s.studio&&scope!=='lab'&&scope!=='material'&&s.studio.notes.signed)s.studio.stale=true;
  if(s.guide.decision!=='pending')s.guide.stale=true;
  if(scope==='facts'||scope==='fields'){
   for(const x of Object.values(s.guide.answers))x.state='todo';

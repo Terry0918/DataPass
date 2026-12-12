@@ -4,11 +4,23 @@
 
 [下载当前项目 ZIP](https://github.com/Terry0918/DataPass/archive/refs/heads/main.zip) · [下载 42 份外文 Word](https://github.com/Terry0918/DataPass/raw/refs/heads/main/DataPass-42-Languages.zip) · [下载 50 份中文 Word](https://github.com/Terry0918/DataPass/raw/refs/heads/main/DataPass-50-Word.zip) · [选型和起草指南](docs/templates.md) · [版本记录](CHANGELOG.md)
 
-当前主分支为 **1.3.0**。解压后双击 `index.html`。历史发行版 v1.0.0 不含模板库。
+当前主分支为 **1.4.0**。解压后双击 `index.html`。历史发行版 v1.0.0 不含模板库。
 
 无需安装或登录。建议用桌面版 Chrome 或 Edge 打开，页面离线运行。
 
 ![DataPass 企业填报与律师访谈入口](docs/start.png)
+
+## 第一次接 DPIA 项目
+
+[从第一通访谈到复审](docs/dpia.md) · [各市场要求与来源](docs/markets.md) · [下载法国酒店教学案例和空白表](https://github.com/Terry0918/DataPass/raw/refs/heads/main/DataPass-DPIA.zip)
+
+点「开始学习」，通过 8 节课、8 个虚构场景和 24 组离线问答练习。点「查各国要求」，按实际处理地、业务和个人所在市场核对原文。83 个入口包含国家、地区和美国州，其中 30 个采用欧洲经济区共同规则，24 个有专项资料，29 个保留为待核线索，未作逐国全面法律审查。
+
+点「直接做评估」从范围、数据流走到判断、必要性、风险、复测、决定和复审。可单独导出筛查记录、含未决项的评估 Word、待办与合作询问清单。登记姓名不等同于签字或认证。
+
+页面上方有「返回上一页」和「首页」。浏览器返回也能退到上一视图。查看虚构报价案例不会替换正在填写的项目。离开页面前请先保存 JSON。
+
+![DPIA 课程示例](docs/dpia.png)
 
 ## 只想先看隐私政策？
 
@@ -112,6 +124,8 @@
 
 感谢 [CNIL PIA](https://github.com/LINCnil/pia) 的影响评估实践、[Klaro](https://github.com/kiprotect/klaro) 的同意管理思路、[Presidio](https://github.com/data-privacy-stack/presidio) 的内容识别方法、[GDPR Registry](https://github.com/pluribus-one/gdpr-registry-app) 和 [GLPI GDPRRoPA](https://github.com/yild/gdprropa) 的活动记录设计，以及 [Fides](https://github.com/ethyca/fides) 的隐私工程实践。这六个项目未打包或接入运行环境，致谢不表示其作者为本项目背书。
 
+感谢 [CNIL PIA](https://github.com/LINCnil/pia) 的结构示范，以及 [英国 ICO](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/data-protection-impact-assessments-dpias/how-do-we-do-a-dpia/) 和 [EDPB](https://www.edpb.europa.eu/about-edpb/our-members_en) 发布的操作指引与监管目录。教学案例为独立创作，未打包 PIA 源码。实际采用范围见[实务说明](docs/dpia.md)。
+
 ### 隐私政策的公开范本
 
 感谢 [General Legal, PC](https://github.com/General-Legal/legal-templates) 以 CC0 公开 GDPR 及美国模板，感谢 [Automattic](https://github.com/Automattic/legalmattic) 和 [Basecamp](https://github.com/basecamp/policies) 公开产品政策，以及法国 [CNIL](https://www.cnil.fr/fr/exemples-de-formulaire-de-collecte-de-donnees-caractere-personnel) 提供告知实例。我们借鉴了章节组织、按用途对照和分层提示的做法。草稿由 DataPass 自行起草，未经上述机构审定。详见[原件、许可证和采用范围](docs/privacy-sources.md)。
@@ -137,8 +151,9 @@ python tests/guided.py reports/guided
 python tests/materials.py reports/materials
 python tests/languages.py reports/languages
 python tests/privacy.py reports/privacy
+python tests/studio.py reports/studio
 ~~~
 
-构建器校验第三方文件，生成 index.html、DataPass-50-Word.zip、DataPass-42-Languages.zip 和 DataPass-Privacy.zip。隐私政策表格和来源见 src/privacy.js。语言规则见 src/language.js，外文工作稿见 src/local-*.js。选型规则见 src/template-engine.js，文档导出见 src/word.js。规则见 src/rules.js，初筛和复核状态见 src/assessment.js，工作底稿见 src/kit.js，用户引导见 src/guide.js 与 src/navigation.js。请修改源文件后重新构建。CI 校验构建一致性和规则，浏览器测试由发布前本地执行。
+构建器校验第三方文件，生成市场索引 docs/markets.md、index.html、DataPass-50-Word.zip、DataPass-42-Languages.zip 、DataPass-Privacy.zip 和 DataPass-DPIA.zip。隐私政策表格和来源见 src/privacy.js。语言规则见 src/language.js，外文工作稿见 src/local-*.js。选型规则见 src/template-engine.js，文档导出见 src/word.js。规则见 src/rules.js，初筛和复核状态见 src/assessment.js，工作底稿见 src/kit.js，用户引导见 src/guide.js 与 src/navigation.js。请修改源文件后重新构建。CI 校验构建一致性和规则，浏览器测试由发布前本地执行。
 
 欢迎贡献有来源、地域和核对日期的规则，附触发条件、反例、未知输入处理和测试。请阅读 [贡献说明](CONTRIBUTING.md)。

@@ -20,7 +20,10 @@ const lawyer=()=>s.guide.audience==='lawyer';
 const roleName=()=>lawyer()?'律师复核':'企业填报';
 function home(){
  return `<div class="hero intro">${mapArt}<div><div class="kicker">DATA PASS　 /　 GDPR 合规初筛</div><h1>先说清一笔业务，再判断怎么做</h1><p>从销售场景开始填底稿，答不上来的问题留给同事或律师。</p></div></div>
- <div class="entry-title between"><h2>这次由谁填写？</h2>${btn('demo','看看外贸询盘示例 '+icon('arrow'),'link')}</div>
+ ${resumable?'<section class="resume between"><strong>'+esc(s.name||'本次项目')+'</strong>'+btn('route-continue','回到刚才的位置','primary')+'</section>':''}
+ <div class="academy"><div><div class="kicker">DPIA　/　从零开始</div><h2>第一次做数据保护影响评估？</h2><p>先看一个场景，查当地要求，再逐项写出风险和整改措施。</p></div>
+ <div class="lab-actions">${btn('lab-home','开始学习','primary')}${btn('lab-map','查各国要求','border')}${btn('lab-work','直接做评估','border')}</div></div>
+ <div class="entry-title between"><h2>这次由谁填写？</h2>${btn('demo','看一个虚构报价案例 '+icon('arrow'),'link')}</div>
  <div class="entry-grid">
  <button class="entry" data-act="company"><span class="pic">${icon('shop')}</span><strong>我是企业负责人或经办人</strong><span>选业务、核字段、说清谁能看到数据。导出待补清单，交给同事或律师继续。</span><b>开始填报 ${icon('arrow')}</b></button>
  <button class="entry" data-act="lawyer"><span class="pic">${icon('file')}</span><strong>我是律师或合规人员</strong><span>边访谈边记录事实，逐项核对证据，写下处理依据、复核意见和启用限制。</span><b>开始访谈 ${icon('arrow')}</b></button></div>
@@ -35,7 +38,7 @@ function question(k){
 function sceneStep(){
  return block('先选一笔要核查的业务',`<div class="scenes">${Object.entries(scenes).map(([k,v])=>`<button data-act="choose-${k}" aria-pressed="${s.scene===k}" class="scene ${s.scene===k?'picked':''}"><span class="pic">${icon(k)}</span><span><strong>${v[0]}</strong><small>${v[1]}</small></span><i></i></button>`).join('')}</div>
  <div class="grid">${input('name','给这次核查起个名字')}${select('market','卖到哪里？')}${['other','outside'].includes(s.market)?input('country','例如：荷兰'):''}${input('purpose','例如：给询价人回复报价')}${input('people','例如：采购联系人')}</div>
- <div class="callout">${lawyer()?'访谈提示　确认签约主体、产品版本、交付地点和真实使用人。合同中是否禁止数据离开当地？':'系统填好了常见用途和人群。请改成你的实际情况。报价和广告营销有不同目的，建议分别建档。'}</div>`,'一次核对一个目的、一段数据流。切换场景会替换示例字段。');
+ <div class="callout">${lawyer()?'访谈提示　确认签约主体、产品版本、交付地点和真实使用人。合同中是否禁止数据离开当地？':'选择场景可以带入示例，也可用自定义业务从空白填写。报价和广告营销有不同目的，建议分别建档。'}</div>`,'一次核对一个目的、一段数据流。切换场景会替换示例字段。');
 }
 function guideContent(step){
  if(step===0)return sceneStep();

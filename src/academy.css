@@ -1,0 +1,66 @@
+#routebar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:7}
+#routebar .wrap,.lab-actions,.lab-tabs,.lab-links,.academy{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+#routebar button{padding:8px 12px;color:var(--green)}
+#routebar button:last-child{margin-left:auto}
+#place{color:var(--sub);font-size:13px;border-left:1px solid var(--line);padding-left:14px}
+html{scroll-padding-top:65px}
+.academy{background:#e1f2e9;padding:20px 25px;margin:20px 0 23px;border:1px solid #cddfd7;border-radius:15px;justify-content:space-between}
+.academy h2,.academy p{margin:4px 0}
+.academy h2{font-size:20px}
+.academy p,.lab p{color:#435e56;line-height:1.8}
+.academy .border{background:white}
+.lab{overflow-wrap:anywhere}
+.lab-heading h1{margin:4px 0;font-size:29px}
+.lab-heading{margin:12px 0 18px}
+.lab h2{font-size:21px;margin:6px 0 12px}
+.lab h3{font-size:17px}
+.lab-tabs{border-bottom:1px solid var(--line);margin-bottom:20px;padding-bottom:12px}
+.lab-tabs button{padding:9px 18px}
+.lab button.active{background:var(--deep);color:white}
+.lesson-grid{display:grid;grid-template-columns:220px minmax(0,1fr);gap:19px;align-items:start}
+.lab-menu{display:grid;gap:6px;position:sticky;top:62px;max-height:calc(100vh - 80px);overflow:auto}
+.lab-menu button{text-align:left;justify-content:start;width:100%;padding:10px}
+.lab-menu strong{padding:6px}
+.lab-menu progress{width:100%;accent-color:var(--green);margin:4px 0 10px}
+.lab section{margin:0 0 18px;background:#fff;border:1px solid var(--line);padding:25px;border-radius:15px}
+.lab section>p{margin:10px 0 16px}
+.lab-soft,.practice,.lab-warn{background:var(--soft);padding:16px 18px;margin:15px 0;border-radius:9px}
+.lab-warn{background:#fff7e9;color:#75450c}
+.lab-soft p,.two-tips p,.qa p,.practice p{margin:5px 0}
+.practice{border:1px solid #cddfd7;background:#f9fbfa}
+.two-tips,.screen,.signal-list{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.two-tips b,.lab .kicker,.lab .link,.lab-links a{color:#146451}
+.lab-actions,.lab-links{margin:12px 0}
+.lab-links{font-size:13px;column-gap:16px}
+.lab label{display:block;color:var(--deep);font-size:14px;font-weight:600;margin:13px 0}
+.lab textarea,.lab select,.lab input:not([type="checkbox"]){width:100%;display:block;min-width:0;margin:6px 0 0;font-size:15px;font-weight:400;padding:10px;border-radius:8px;border:1px solid #bacfc6;background:white}
+.lab input[type="checkbox"]{width:17px;height:17px;vertical-align:middle;margin-right:8px;accent-color:var(--green)}
+.lab fieldset{min-width:0;border:1px solid var(--line);border-radius:10px;margin:16px 0;padding:5px 18px}
+.lab legend{font-size:16px;font-weight:650;color:var(--green)}
+.lab .signal-list label{margin:1px 0}
+.lab .screen label{display:flex;flex-direction:column;justify-content:space-between;margin:6px 0}
+.lab .market-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(176px,1fr));gap:10px}
+.market-grid button{align-items:start;flex-direction:column;text-align:left;gap:5px;padding:15px}
+.market-grid small,.lab small{color:var(--sub);font-weight:400}
+.qa{padding:16px 0;border-top:1px solid var(--line)}
+.qa>b{font-size:16px}
+.lab details summary{cursor:pointer;color:var(--green)}
+.lab button{text-align:left;white-space:normal;height:auto}
+@media(max-width:800px){
+ .lesson-grid,.two-tips,.screen{grid-template-columns:minmax(0,1fr);gap:12px}
+ .lab-menu{display:flex;overflow-x:auto;gap:5px;position:static;align-items:center}
+ .lab-menu button,.lab-menu strong{flex:0 0 auto;width:auto}
+ .lab-menu progress{display:none}
+ .lab-tabs{gap:5px}
+ .lab-tabs button,.lab button,.academy button{padding:7px 10px;font-size:13px}
+ .lab section,.academy{padding:16px}
+ .lab-heading h1{font-size:24px}
+ .lab .market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lab .lab-actions{gap:5px}
+ .lab .signal-list{grid-template-columns:minmax(0,1fr);gap:8px}
+ #place{display:none}
+ #routebar button{font-size:13px;padding:9px 6px}
+ nav{justify-content:flex-start;gap:5px}
+ .lab section h2{font-size:19px}
+}
+@media print{#routebar,.lab-menu,.lab-tabs,.lab-actions{display:none}}

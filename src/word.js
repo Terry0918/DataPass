@@ -31,7 +31,7 @@ function wordDoc(t,s){
  return archiveDocs(files,6,s);
 }
 function wordPack(list,s){
- const files={},index=['渡数 DataPass 1.3.0　·　'+(s?'项目草稿':'空白模板')+'　·　'+list.length+' 份',docWarning,
+ const files={},index=['渡数 DataPass 1.4.0　·　'+(s?'项目草稿':'空白模板')+'　·　'+list.length+' 份',docWarning,
  '分工示例见模板库 A03。SCC 工作单不能代替正式文本。每个处理目的、接收主体与传输路径单独建档。查找 Word 中的【】补全，删除不适用段落、内部提示和草稿标记，核对实际产品行为。各类备选文件不应全部签署。','正式条款下载　'+references.clauses[1]];
  if(s){
   const r=recommend(s);

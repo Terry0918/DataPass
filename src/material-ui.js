@@ -7,7 +7,7 @@ function materialSummary(){
 function openDesk(){
  if(view==='materials')return;
  desk={back:view,y:window.scrollY,group:'all',q:'',current:'B01'};
- if(view==='home'&&!dirty&&!s.materials&&!s.name&&s.origin.startsWith('预设示例'))s=blank('custom');
+ if(view==='home'&&!dirty&&!s.studio&&!s.materials&&!s.name&&s.origin.startsWith('预设示例'))s=blank('custom');
  s.materials??=materialDraft();
  view='materials';render(true);
 }

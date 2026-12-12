@@ -4,7 +4,7 @@ function jump(step){
 }
 function enter(audience){
  if(!replaceOK())return;
- s=blank();s.guide.audience=audience;dirty=false;jump(0);
+ s=blank('custom');s.guide.audience=audience;dirty=false;jump(0);
 }
 function turnSheet(i){
  const count=papers(s).length;
@@ -13,9 +13,10 @@ function turnSheet(i){
 }
 function resume(b){
  s=b;dirty=false;mode='all';filter='all';
- if(s.guide.screen==='guide')jump(s.guide.step);
+ if(s.studioOpen&&s.studio){lab=labInitial();lab.tab='work';lab.stage=s.studio.stage;lab.country=s.studio.market;view='lab';render(true)}
+ else if(s.guide.screen==='guide')jump(s.guide.step);
  else go(s.guide.screen==='report'?3:s.guide.step);
- hint('已打开项目。登记与复核信息来自文件，请核对来源。');
+ resetPath();hint('已打开项目。登记与复核信息来自文件，请核对来源。');
 }
 function navigate(a){
  const g=s.guide;
@@ -28,7 +29,7 @@ function navigate(a){
  }
  if(a.startsWith('choose-')){
   const k=a.slice(7);if(k===s.scene)return true;
-  if(dirty||Object.keys(g.answers).length||g.verified||g.decision!=='pending'||!s.origin.startsWith('预设示例')){
+  if(dirty||Object.keys(g.answers).length||g.verified||g.decision!=='pending'||(!s.origin.startsWith('预设示例')&&s.origin!=='暂无字段')){
    if(!confirm('切换场景会重新生成字段和底稿。请先保存需保留的旧项目。继续切换？'))return true;
   }
   const {name,market,country}=s;
@@ -76,7 +77,7 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('change',e=>{
  const el=e.target;
- if(el.id==='sheet')turnSheet(Number(el.value));
+ if(el.id==='sheet'){const before=position();turnSheet(Number(el.value));remember(before)}
  if(el.id==='verifyFields'){
   if(el.checked&&!s.fields.length){el.checked=false;hint('请先添加字段。');return}
   s.guide.verified=el.checked;changed();

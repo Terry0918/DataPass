@@ -7,9 +7,10 @@
 <body>
 <header><div class="wrap top">
 <div class="brand"><svg viewBox="0 0 38 38" width="36" height="36" aria-hidden="true"><rect width="38" height="38" rx="11" fill="#124f45"/><path d="M7 14h11a6 6 0 1 1 0 12H9m10-7H6m18-8 5 3-5 3" stroke="#d4fb9b" stroke-width="2.8" stroke-linecap="round" fill="none"/></svg>渡数 <b>DataPass</b></div>
-<nav><button data-act="materials">模板库</button><button data-act="new">新建</button><button data-act="load">打开项目</button><button data-act="resources">开源与依据</button><button class="border" data-act="save">保存项目</button></nav>
+<nav><button data-act="lab-home">DPIA 学习与实务</button><button data-act="materials">模板库</button><button data-act="new">新建</button><button data-act="load">打开项目</button><button data-act="resources">开源与依据</button><button class="border" data-act="save">保存项目</button></nav>
 </div></header>
-<main class="wrap" id="app" tabindex="-1"></main><footer class="wrap">渡数 DataPass　·　v1.3.0　<span>离线运行，关闭前请保存项目。文件由你自行保管。</span></footer>
+<div id="routebar" hidden><div class="wrap"><button id="routeback" data-act="route-back">← 返回上一页</button><button data-act="route-home">首页</button><span id="place"></span><button data-act="lab-search">搜索 / 提问</button></div></div>
+<main class="wrap" id="app" tabindex="-1"></main><footer class="wrap">渡数 DataPass　·　v1.4.0　<span>离线运行，关闭前请保存项目。文件由你自行保管。</span></footer>
 <dialog id="dialog"><div id="panel"></div></dialog><div id="notice" role="status" hidden></div>
 <input type="file" id="projectfile" accept=".json" hidden><input type="file" id="datafile" accept=".csv,.tsv,.html,.htm" hidden>
 <script>/*SCRIPT*/</script></body></html>

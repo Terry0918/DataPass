@@ -410,13 +410,81 @@ progress::-webkit-progress-bar{background:#dce9e0}progress::-webkit-progress-val
 .policy-scroll th,.policy-scroll td{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;padding:8px;vertical-align:top;border:1px solid var(--line);text-align:left}
 .policy-scroll th{background:var(--soft);color:var(--deep)}
 @media(max-width:760px){.purpose-fields{grid-template-columns:1fr}.desk .policy-editor{padding:10px}}
+
+#routebar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:7}
+#routebar .wrap,.lab-actions,.lab-tabs,.lab-links,.academy{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+#routebar button{padding:8px 12px;color:var(--green)}
+#routebar button:last-child{margin-left:auto}
+#place{color:var(--sub);font-size:13px;border-left:1px solid var(--line);padding-left:14px}
+html{scroll-padding-top:65px}
+.academy{background:#e1f2e9;padding:20px 25px;margin:20px 0 23px;border:1px solid #cddfd7;border-radius:15px;justify-content:space-between}
+.academy h2,.academy p{margin:4px 0}
+.academy h2{font-size:20px}
+.academy p,.lab p{color:#435e56;line-height:1.8}
+.academy .border{background:white}
+.lab{overflow-wrap:anywhere}
+.lab-heading h1{margin:4px 0;font-size:29px}
+.lab-heading{margin:12px 0 18px}
+.lab h2{font-size:21px;margin:6px 0 12px}
+.lab h3{font-size:17px}
+.lab-tabs{border-bottom:1px solid var(--line);margin-bottom:20px;padding-bottom:12px}
+.lab-tabs button{padding:9px 18px}
+.lab button.active{background:var(--deep);color:white}
+.lesson-grid{display:grid;grid-template-columns:220px minmax(0,1fr);gap:19px;align-items:start}
+.lab-menu{display:grid;gap:6px;position:sticky;top:62px;max-height:calc(100vh - 80px);overflow:auto}
+.lab-menu button{text-align:left;justify-content:start;width:100%;padding:10px}
+.lab-menu strong{padding:6px}
+.lab-menu progress{width:100%;accent-color:var(--green);margin:4px 0 10px}
+.lab section{margin:0 0 18px;background:#fff;border:1px solid var(--line);padding:25px;border-radius:15px}
+.lab section>p{margin:10px 0 16px}
+.lab-soft,.practice,.lab-warn{background:var(--soft);padding:16px 18px;margin:15px 0;border-radius:9px}
+.lab-warn{background:#fff7e9;color:#75450c}
+.lab-soft p,.two-tips p,.qa p,.practice p{margin:5px 0}
+.practice{border:1px solid #cddfd7;background:#f9fbfa}
+.two-tips,.screen,.signal-list{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.two-tips b,.lab .kicker,.lab .link,.lab-links a{color:#146451}
+.lab-actions,.lab-links{margin:12px 0}
+.lab-links{font-size:13px;column-gap:16px}
+.lab label{display:block;color:var(--deep);font-size:14px;font-weight:600;margin:13px 0}
+.lab textarea,.lab select,.lab input:not([type="checkbox"]){width:100%;display:block;min-width:0;margin:6px 0 0;font-size:15px;font-weight:400;padding:10px;border-radius:8px;border:1px solid #bacfc6;background:white}
+.lab input[type="checkbox"]{width:17px;height:17px;vertical-align:middle;margin-right:8px;accent-color:var(--green)}
+.lab fieldset{min-width:0;border:1px solid var(--line);border-radius:10px;margin:16px 0;padding:5px 18px}
+.lab legend{font-size:16px;font-weight:650;color:var(--green)}
+.lab .signal-list label{margin:1px 0}
+.lab .screen label{display:flex;flex-direction:column;justify-content:space-between;margin:6px 0}
+.lab .market-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(176px,1fr));gap:10px}
+.market-grid button{align-items:start;flex-direction:column;text-align:left;gap:5px;padding:15px}
+.market-grid small,.lab small{color:var(--sub);font-weight:400}
+.qa{padding:16px 0;border-top:1px solid var(--line)}
+.qa>b{font-size:16px}
+.lab details summary{cursor:pointer;color:var(--green)}
+.lab button{text-align:left;white-space:normal;height:auto}
+@media(max-width:800px){
+ .lesson-grid,.two-tips,.screen{grid-template-columns:minmax(0,1fr);gap:12px}
+ .lab-menu{display:flex;overflow-x:auto;gap:5px;position:static;align-items:center}
+ .lab-menu button,.lab-menu strong{flex:0 0 auto;width:auto}
+ .lab-menu progress{display:none}
+ .lab-tabs{gap:5px}
+ .lab-tabs button,.lab button,.academy button{padding:7px 10px;font-size:13px}
+ .lab section,.academy{padding:16px}
+ .lab-heading h1{font-size:24px}
+ .lab .market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lab .lab-actions{gap:5px}
+ .lab .signal-list{grid-template-columns:minmax(0,1fr);gap:8px}
+ #place{display:none}
+ #routebar button{font-size:13px;padding:9px 6px}
+ nav{justify-content:flex-start;gap:5px}
+ .lab section h2{font-size:19px}
+}
+@media print{#routebar,.lab-menu,.lab-tabs,.lab-actions{display:none}}
 </style></head>
 <body>
 <header><div class="wrap top">
 <div class="brand"><svg viewBox="0 0 38 38" width="36" height="36" aria-hidden="true"><rect width="38" height="38" rx="11" fill="#124f45"/><path d="M7 14h11a6 6 0 1 1 0 12H9m10-7H6m18-8 5 3-5 3" stroke="#d4fb9b" stroke-width="2.8" stroke-linecap="round" fill="none"/></svg>渡数 <b>DataPass</b></div>
-<nav><button data-act="materials">模板库</button><button data-act="new">新建</button><button data-act="load">打开项目</button><button data-act="resources">开源与依据</button><button class="border" data-act="save">保存项目</button></nav>
+<nav><button data-act="lab-home">DPIA 学习与实务</button><button data-act="materials">模板库</button><button data-act="new">新建</button><button data-act="load">打开项目</button><button data-act="resources">开源与依据</button><button class="border" data-act="save">保存项目</button></nav>
 </div></header>
-<main class="wrap" id="app" tabindex="-1"></main><footer class="wrap">渡数 DataPass　·　v1.3.0　<span>离线运行，关闭前请保存项目。文件由你自行保管。</span></footer>
+<div id="routebar" hidden><div class="wrap"><button id="routeback" data-act="route-back">← 返回上一页</button><button data-act="route-home">首页</button><span id="place"></span><button data-act="lab-search">搜索 / 提问</button></div></div>
+<main class="wrap" id="app" tabindex="-1"></main><footer class="wrap">渡数 DataPass　·　v1.4.0　<span>离线运行，关闭前请保存项目。文件由你自行保管。</span></footer>
 <dialog id="dialog"><div id="panel"></div></dialog><div id="notice" role="status" hidden></div>
 <input type="file" id="projectfile" accept=".json" hidden><input type="file" id="datafile" accept=".csv,.tsv,.html,.htm" hidden>
 <script>!function(f){typeof module!='undefined'&&typeof exports=='object'?module.exports=f():typeof define!='undefined'&&define.amd?define(f):(typeof self!='undefined'?self:this).fflate=f()}(function(){var _e={};"use strict";var t=(typeof module!='undefined'&&typeof exports=='object'?function(_f){"use strict";var e,t=";var __w=require('worker_threads');__w.parentPort.on('message',function(m){onmessage({data:m})}),postMessage=function(m,t){__w.parentPort.postMessage(m,t)},close=process.exit;self=global";try{e=require("worker_threads").Worker}catch(e){}exports.default=e?function(r,n,o,a,s){var u=!1,i=new e(r+t,{eval:!0}).on("error",(function(e){return s(e,null)})).on("message",(function(e){return s(null,e)})).on("exit",(function(e){e&&!u&&s(Error("exited with code "+e),null)}));return i.postMessage(o,a),i.terminate=function(){return u=!0,e.prototype.terminate.call(i)},i}:function(e,t,r,n,o){setImmediate((function(){return o(Error("async operations unsupported - update to Node 12+ (or Node 10-11 with the --experimental-worker CLI flag)"),null)}));var a=function(){};return{terminate:a,postMessage:a}};return _f}:function(_f){"use strict";var e={};_f.default=function(r,t,s,a,n){var o=new Worker(e[t]||(e[t]=URL.createObjectURL(new Blob([r+';addEventListener("error",function(e){e=e.error;postMessage({$e$:[e.message,e.code,e.stack]})})'],{type:"text/javascript"}))));return o.onmessage=function(e){var r=e.data,t=r.$e$;if(t){var s=Error(t[0]);s.code=t[1],s.stack=t[2],n(s,null)}else n(null,r)},o.postMessage(s,a),o};return _f})({}),n=Uint8Array,r=Uint16Array,e=Int32Array,i=new n([0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0,0,0,0]),o=new n([0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,0,0]),s=new n([16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15]),a=function(t,n){for(var i=new r(31),o=0;o<31;++o)i[o]=n+=1<<t[o-1];var s=new e(i[30]);for(o=1;o<30;++o)for(var a=i[o];a<i[o+1];++a)s[a]=a-i[o]<<5|o;return{b:i,r:s}},u=a(i,2),h=u.b,f=u.r;h[28]=258,f[258]=28;for(var l=a(o,0),c=l.b,p=l.r,v=new r(32768),d=0;d<32768;++d){var g=(43690&d)>>1|(21845&d)<<1;v[d]=((65280&(g=(61680&(g=(52428&g)>>2|(13107&g)<<2))>>4|(3855&g)<<4))>>8|(255&g)<<8)>>1}var y=function(t,n,e){for(var i=t.length,o=0,s=new r(n);o<i;++o)t[o]&&++s[t[o]-1];var a,u=new r(n);for(o=1;o<n;++o)u[o]=u[o-1]+s[o-1]<<1;if(e){a=new r(1<<n);var h=15-n;for(o=0;o<i;++o)if(t[o])for(var f=o<<4|t[o],l=n-t[o],c=u[t[o]-1]++<<l,p=c|(1<<l)-1;c<=p;++c)a[v[c]>>h]=f}else for(a=new r(i),o=0;o<i;++o)t[o]&&(a[o]=v[u[t[o]-1]++]>>15-t[o]);return a},m=new n(288);for(d=0;d<144;++d)m[d]=8;for(d=144;d<256;++d)m[d]=9;for(d=256;d<280;++d)m[d]=7;for(d=280;d<288;++d)m[d]=8;var b=new n(32);for(d=0;d<32;++d)b[d]=5;var w=y(m,9,0),x=y(m,9,1),z=y(b,5,0),k=y(b,5,1),M=function(t){for(var n=t[0],r=1;r<t.length;++r)t[r]>n&&(n=t[r]);return n},S=function(t,n,r){var e=n/8|0;return(t[e]|t[e+1]<<8)>>(7&n)&r},A=function(t,n){var r=n/8|0;return(t[r]|t[r+1]<<8|t[r+2]<<16)>>(7&n)},T=function(t){return(t+7)/8|0},D=function(t,r,e){return(null==r||r<0)&&(r=0),(null==e||e>t.length)&&(e=t.length),new n(t.subarray(r,e))};_e.FlateErrorCode={UnexpectedEOF:0,InvalidBlockType:1,InvalidLengthLiteral:2,InvalidDistance:3,StreamFinished:4,NoStreamHandler:5,InvalidHeader:6,NoCallback:7,InvalidUTF8:8,ExtraFieldTooLong:9,InvalidDate:10,FilenameTooLong:11,StreamFinishing:12,InvalidZipData:13,UnknownCompressionMethod:14};var C=["unexpected EOF","invalid block type","invalid length/literal","invalid distance","stream finished","no stream handler",,"no callback","invalid UTF-8 data","extra field too long","date not in range 1980-2099","filename too long","stream finishing","invalid zip data"],I=function(t,n,r){var e=Error(n||C[t]);if(e.code=t,Error.captureStackTrace&&Error.captureStackTrace(e,I),!r)throw e;return e},U=function(t,r,e,a){var u=t.length,f=a?a.length:0;if(!u||r.f&&!r.l)return e||new n(0);var l=!e,p=l||2!=r.i,v=r.i;l&&(e=new n(3*u));var d=function(t){var r=e.length;if(t>r){var i=new n(Math.max(2*r,t));i.set(e),e=i}},g=r.f||0,m=r.p||0,b=r.b||0,w=r.l,z=r.d,C=r.m,U=r.n,F=8*u;do{if(!w){g=S(t,m,1);var E=S(t,m+1,3);if(m+=3,!E){var Z=t[(J=T(m)+4)-4]|t[J-3]<<8,q=J+Z;if(q>u){v&&I(0);break}p&&d(b+Z),e.set(t.subarray(J,q),b),r.b=b+=Z,r.p=m=8*q,r.f=g;continue}if(1==E)w=x,z=k,C=9,U=5;else if(2==E){var O=S(t,m,31)+257,G=S(t,m+10,15)+4,L=O+S(t,m+5,31)+1;m+=14;for(var H=new n(L),j=new n(19),N=0;N<G;++N)j[s[N]]=S(t,m+3*N,7);m+=3*G;var P=M(j),B=(1<<P)-1,Y=y(j,P,1);for(N=0;N<L;){var J,K=Y[S(t,m,B)];if(m+=15&K,(J=K>>4)<16)H[N++]=J;else{var Q=0,R=0;for(16==J?(R=3+S(t,m,3),m+=2,Q=H[N-1]):17==J?(R=3+S(t,m,7),m+=3):18==J&&(R=11+S(t,m,127),m+=7);R--;)H[N++]=Q}}var V=H.subarray(0,O),W=H.subarray(O);C=M(V),U=M(W),w=y(V,C,1),z=y(W,U,1)}else I(1);if(m>F){v&&I(0);break}}p&&d(b+131072);for(var X=(1<<C)-1,$=(1<<U)-1,_=m;;_=m){var tt=(Q=w[A(t,m)&X])>>4;if((m+=15&Q)>F){v&&I(0);break}if(Q||I(2),tt<256)e[b++]=tt;else{if(256==tt){_=m,w=null;break}var nt=tt-254;tt>264&&(nt=S(t,m,(1<<(it=i[N=tt-257]))-1)+h[N],m+=it);var rt=z[A(t,m)&$],et=rt>>4;if(rt||I(3),m+=15&rt,W=c[et],et>3){var it=o[et];W+=A(t,m)&(1<<it)-1,m+=it}if(m>F){v&&I(0);break}p&&d(b+131072);var ot=b+nt;if(b<W){var st=f-W,at=Math.min(W,ot);for(st+b<0&&I(3);b<at;++b)e[b]=a[st+b]}for(;b<ot;++b)e[b]=e[b-W]}}r.l=w,r.p=_,r.b=b,r.f=g,w&&(g=1,r.m=C,r.d=z,r.n=U)}while(!g);return b!=e.length&&l?D(e,0,b):e.subarray(0,b)},F=function(t,n,r){var e=n/8|0;t[e]|=r<<=7&n,t[e+1]|=r>>8},E=function(t,n,r){var e=n/8|0;t[e]|=r<<=7&n,t[e+1]|=r>>8,t[e+2]|=r>>16},Z=function(t,e){for(var i=[],o=0;o<t.length;++o)t[o]&&i.push({s:o,f:t[o]});var s=i.length,a=i.slice();if(!s)return{t:N,l:0};if(1==s){var u=new n(i[0].s+1);return u[i[0].s]=1,{t:u,l:1}}i.sort((function(t,n){return t.f-n.f})),i.push({s:-1,f:25001});var h=i[0],f=i[1],l=0,c=1,p=2;for(i[0]={s:-1,f:h.f+f.f,l:h,r:f};c!=s-1;)h=i[i[l].f<i[p].f?l++:p++],f=i[l!=c&&i[l].f<i[p].f?l++:p++],i[c++]={s:-1,f:h.f+f.f,l:h,r:f};var v=a[0].s;for(o=1;o<s;++o)a[o].s>v&&(v=a[o].s);var d=new r(v+1),g=q(i[c-1],d,0);if(g>e){o=0;var y=0,m=g-e,b=1<<m;for(a.sort((function(t,n){return d[n.s]-d[t.s]||t.f-n.f}));o<s;++o){var w=a[o].s;if(!(d[w]>e))break;y+=b-(1<<g-d[w]),d[w]=e}for(y>>=m;y>0;){var x=a[o].s;d[x]<e?y-=1<<e-d[x]++-1:++o}for(;o>=0&&y;--o){var z=a[o].s;d[z]==e&&(--d[z],++y)}g=e}return{t:new n(d),l:g}},q=function(t,n,r){return-1==t.s?Math.max(q(t.l,n,r+1),q(t.r,n,r+1)):n[t.s]=r},O=function(t){for(var n=t.length;n&&!t[--n];);for(var e=new r(++n),i=0,o=t[0],s=1,a=function(t){e[i++]=t},u=1;u<=n;++u)if(t[u]==o&&u!=n)++s;else{if(!o&&s>2){for(;s>138;s-=138)a(32754);s>2&&(a(s>10?s-11<<5|28690:s-3<<5|12305),s=0)}else if(s>3){for(a(o),--s;s>6;s-=6)a(8304);s>2&&(a(s-3<<5|8208),s=0)}for(;s--;)a(o);s=1,o=t[u]}return{c:e.subarray(0,i),n:n}},G=function(t,n){for(var r=0,e=0;e<n.length;++e)r+=t[e]*n[e];return r},L=function(t,n,r){var e=r.length,i=T(n+2);t[i]=255&e,t[i+1]=e>>8,t[i+2]=255^t[i],t[i+3]=255^t[i+1];for(var o=0;o<e;++o)t[i+o+4]=r[o];return 8*(i+4+e)},H=function(t,n,e,a,u,h,f,l,c,p,v){F(n,v++,e),++u[256];for(var d=Z(u,15),g=d.t,x=d.l,k=Z(h,15),M=k.t,S=k.l,A=O(g),T=A.c,D=A.n,C=O(M),I=C.c,U=C.n,q=new r(19),H=0;H<T.length;++H)++q[31&T[H]];for(H=0;H<I.length;++H)++q[31&I[H]];for(var j=Z(q,7),N=j.t,P=j.l,B=19;B>4&&!N[s[B-1]];--B);var Y,J,K,Q,R=p+5<<3,V=G(u,m)+G(h,b)+f,W=G(u,g)+G(h,M)+f+14+3*B+G(q,N)+2*q[16]+3*q[17]+7*q[18];if(c>=0&&R<=V&&R<=W)return L(n,v,t.subarray(c,c+p));if(F(n,v,1+(W<V)),v+=2,W<V){Y=y(g,x,0),J=g,K=y(M,S,0),Q=M;var X=y(N,P,0);for(F(n,v,D-257),F(n,v+5,U-1),F(n,v+10,B-4),v+=14,H=0;H<B;++H)F(n,v+3*H,N[s[H]]);v+=3*B;for(var $=[T,I],_=0;_<2;++_){var tt=$[_];for(H=0;H<tt.length;++H)F(n,v,X[rt=31&tt[H]]),v+=N[rt],rt>15&&(F(n,v,tt[H]>>5&127),v+=tt[H]>>12)}}else Y=w,J=m,K=z,Q=b;for(H=0;H<l;++H){var nt=a[H];if(nt>255){var rt;E(n,v,Y[257+(rt=nt>>18&31)]),v+=J[rt+257],rt>7&&(F(n,v,nt>>23&31),v+=i[rt]);var et=31&nt;E(n,v,K[et]),v+=Q[et],et>3&&(E(n,v,nt>>5&8191),v+=o[et])}else E(n,v,Y[nt]),v+=J[nt]}return E(n,v,Y[256]),v+J[256]},j=new e([65540,131080,131088,131104,262176,1048704,1048832,2114560,2117632]),N=new n(0),P=function(t,s,a,u,h,l){var c=l.z||t.length,v=new n(u+c+5*(1+Math.ceil(c/7e3))+h),d=v.subarray(u,v.length-h),g=l.l,y=7&(l.r||0);if(s){y&&(d[0]=l.r>>3);for(var m=j[s-1],b=m>>13,w=8191&m,x=(1<<a)-1,z=l.p||new r(32768),k=l.h||new r(x+1),M=Math.ceil(a/3),S=2*M,A=function(n){return(t[n]^t[n+1]<<M^t[n+2]<<S)&x},C=new e(25e3),I=new r(288),U=new r(32),F=0,E=0,Z=l.i||0,q=0,O=l.w||0,G=0;Z+2<c;++Z){var N=A(Z),P=32767&Z,B=k[N];if(z[P]=B,k[N]=P,O<=Z){var Y=c-Z;if((F>7e3||q>24576)&&(Y>423||!g)){y=H(t,d,0,C,I,U,E,q,G,Z-G,y),q=F=E=0,G=Z;for(var J=0;J<286;++J)I[J]=0;for(J=0;J<30;++J)U[J]=0}var K=2,Q=0,R=w,V=P-B&32767;if(Y>2&&N==A(Z-V))for(var W=Math.min(b,Y)-1,X=Math.min(32767,Z),$=Math.min(258,Y);V<=X&&--R&&P!=B;){if(t[Z+K]==t[Z+K-V]){for(var _=0;_<$&&t[Z+_]==t[Z+_-V];++_);if(_>K){if(K=_,Q=V,_>W)break;var tt=Math.min(V,_-2),nt=0;for(J=0;J<tt;++J){var rt=Z-V+J&32767,et=rt-z[rt]&32767;et>nt&&(nt=et,B=rt)}}}V+=(P=B)-(B=z[P])&32767}if(Q){C[q++]=268435456|f[K]<<18|p[Q];var it=31&f[K],ot=31&p[Q];E+=i[it]+o[ot],++I[257+it],++U[ot],O=Z+K,++F}else C[q++]=t[Z],++I[t[Z]]}}for(Z=Math.max(Z,O);Z<c;++Z)C[q++]=t[Z],++I[t[Z]];y=H(t,d,g,C,I,U,E,q,G,Z-G,y),g||(l.r=7&y|d[y/8|0]<<3,y-=7,l.h=k,l.p=z,l.i=Z,l.w=O)}else{for(Z=l.w||0;Z<c+g;Z+=65535){var st=Z+65535;st>=c&&(d[y/8|0]=g,st=c),y=L(d,y+1,t.subarray(Z,st))}l.i=c}return D(v,0,u+T(y)+h)},B=function(){for(var t=new Int32Array(256),n=0;n<256;++n){for(var r=n,e=9;--e;)r=(1&r&&-306674912)^r>>>1;t[n]=r}return t}(),Y=function(){var t=-1;return{p:function(n){for(var r=t,e=0;e<n.length;++e)r=B[255&r^n[e]]^r>>>8;t=r},d:function(){return~t}}},J=function(){var t=1,n=0;return{p:function(r){for(var e=t,i=n,o=0|r.length,s=0;s!=o;){for(var a=Math.min(s+2655,o);s<a;++s)i+=e+=r[s];e=(65535&e)+15*(e>>16),i=(65535&i)+15*(i>>16)}t=e,n=i},d:function(){return(255&(t%=65521))<<24|(65280&t)<<8|(255&(n%=65521))<<8|n>>8}}},K=function(t,r,e,i,o){if(!o&&(o={l:1},r.dictionary)){var s=r.dictionary.subarray(-32768),a=new n(s.length+t.length);a.set(s),a.set(t,s.length),t=a,o.w=s.length}return P(t,null==r.level?6:r.level,null==r.mem?o.l?Math.ceil(1.5*Math.max(8,Math.min(13,Math.log(t.length)))):20:12+r.mem,e,i,o)},Q=function(t,n){var r={};for(var e in t)r[e]=t[e];for(var e in n)r[e]=n[e];return r},R=function(t,n,r){for(var e=t(),i=""+t,o=i.slice(i.indexOf("[")+1,i.lastIndexOf("]")).replace(/\s+/g,"").split(","),s=0;s<e.length;++s){var a=e[s],u=o[s];if("function"==typeof a){n+=";"+u+"=";var h=""+a;if(a.prototype)if(-1!=h.indexOf("[native code]")){var f=h.indexOf(" ",8)+1;n+=h.slice(f,h.indexOf("(",f))}else for(var l in n+=h,a.prototype)n+=";"+u+".prototype."+l+"="+a.prototype[l];else n+=h}else r[u]=a}return n},V=[],W=function(t){var n=[];for(var r in t)t[r].buffer&&n.push((t[r]=new t[r].constructor(t[r])).buffer);return n},X=function(n,r,e,i){if(!V[e]){for(var o="",s={},a=n.length-1,u=0;u<a;++u)o=R(n[u],o,s);V[e]={c:R(n[a],o,s),e:s}}var h=Q({},V[e].e);return(0,t.default)(V[e].c+";onmessage=function(e){for(var k in e.data)self[k]=e.data[k];onmessage="+r+"}",e,h,W(h),i)},$=function(){return[n,r,e,i,o,s,h,c,x,k,v,C,y,M,S,A,T,D,I,U,Tt,it,ot]},_=function(){return[n,r,e,i,o,s,f,p,w,m,z,b,v,j,N,y,F,E,Z,q,O,G,L,H,T,D,P,K,kt,it]},tt=function(){return[pt,gt,ct,Y,B]},nt=function(){return[vt,dt]},rt=function(){return[yt,ct,J]},et=function(){return[mt]},it=function(t){return postMessage(t,[t.buffer])},ot=function(t){return t&&{out:t.size&&new n(t.size),dictionary:t.dictionary}},st=function(t,n,r,e,i,o){var s=X(r,e,i,(function(t,n){s.terminate(),o(t,n)}));return s.postMessage([t,n],n.consume?[t.buffer]:[]),function(){s.terminate()}},at=function(t){return t.ondata=function(t,n){return postMessage([t,n],[t.buffer])},function(n){n.data.length?(t.push(n.data[0],n.data[1]),postMessage([n.data[0].length])):t.flush()}},ut=function(t,n,r,e,i,o,s){var a,u=X(t,e,i,(function(t,r){t?(u.terminate(),n.ondata.call(n,t)):Array.isArray(r)?1==r.length?(n.queuedSize-=r[0],n.ondrain&&n.ondrain(r[0])):(r[1]&&u.terminate(),n.ondata.call(n,t,r[0],r[1])):s(r)}));u.postMessage(r),n.queuedSize=0,n.push=function(t,r){n.ondata||I(5),a&&n.ondata(I(4,0,1),null,!!r),n.queuedSize+=t.length,u.postMessage([t,a=r],[t.buffer])},n.terminate=function(){u.terminate()},o&&(n.flush=function(){u.postMessage([])})},ht=function(t,n){return t[n]|t[n+1]<<8},ft=function(t,n){return(t[n]|t[n+1]<<8|t[n+2]<<16|t[n+3]<<24)>>>0},lt=function(t,n){return ft(t,n)+4294967296*ft(t,n+4)},ct=function(t,n,r){for(;r;++n)t[n]=r,r>>>=8},pt=function(t,n){var r=n.filename;if(t[0]=31,t[1]=139,t[2]=8,t[8]=n.level<2?4:9==n.level?2:0,t[9]=3,0!=n.mtime&&ct(t,4,Math.floor(new Date(n.mtime||Date.now())/1e3)),r){t[3]=8;for(var e=0;e<=r.length;++e)t[e+10]=r.charCodeAt(e)}},vt=function(t){31==t[0]&&139==t[1]&&8==t[2]||I(6,"invalid gzip data");var n=t[3],r=10;4&n&&(r+=2+(t[10]|t[11]<<8));for(var e=(n>>3&1)+(n>>4&1);e>0;e-=!t[r++]);return r+(2&n)},dt=function(t){var n=t.length;return(t[n-4]|t[n-3]<<8|t[n-2]<<16|t[n-1]<<24)>>>0},gt=function(t){return 10+(t.filename?t.filename.length+1:0)},yt=function(t,n){var r=n.level,e=0==r?0:r<6?1:9==r?3:2;if(t[0]=120,t[1]=e<<6|(n.dictionary&&32),t[1]|=31-(t[0]<<8|t[1])%31,n.dictionary){var i=J();i.p(n.dictionary),ct(t,2,i.d())}},mt=function(t,n){return(8!=(15&t[0])||t[0]>>4>7||(t[0]<<8|t[1])%31)&&I(6,"invalid zlib data"),(t[1]>>5&1)==+!n&&I(6,"invalid zlib data: "+(32&t[1]?"need":"unexpected")+" dictionary"),2+(t[1]>>3&4)};function bt(t,n){return"function"==typeof t&&(n=t,t={}),this.ondata=n,t}var wt=function(){function t(t,r){if("function"==typeof t&&(r=t,t={}),this.ondata=r,this.o=t||{},this.s={l:0,i:32768,w:32768,z:32768},this.b=new n(98304),this.o.dictionary){var e=this.o.dictionary.subarray(-32768);this.b.set(e,32768-e.length),this.s.i=32768-e.length}}return t.prototype.p=function(t,n){this.ondata(K(t,this.o,0,0,this.s),n)},t.prototype.push=function(t,r){this.ondata||I(5),this.s.l&&I(4);var e=t.length+this.s.z;if(e>this.b.length){if(e>2*this.b.length-32768){var i=new n(-32768&e);i.set(this.b.subarray(0,this.s.z)),this.b=i}var o=this.b.length-this.s.z;this.b.set(t.subarray(0,o),this.s.z),this.s.z=this.b.length,this.p(this.b,!1),this.b.set(this.b.subarray(-32768)),this.b.set(t.subarray(o),32768),this.s.z=t.length-o+32768,this.s.i=32766,this.s.w=32768}else this.b.set(t,this.s.z),this.s.z+=t.length;this.s.l=1&r,(this.s.z>this.s.w+8191||r)&&(this.p(this.b,r||!1),this.s.w=this.s.i,this.s.i-=2)},t.prototype.flush=function(){this.ondata||I(5),this.s.l&&I(4),this.p(this.b,!1),this.s.w=this.s.i,this.s.i-=2},t}();_e.Deflate=wt;var xt=function(){return function(t,n){ut([_,function(){return[at,wt]}],this,bt.call(this,t,n),(function(t){var n=new wt(t.data);onmessage=at(n)}),6,1)}}();function zt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[_],(function(t){return it(kt(t.data[0],t.data[1]))}),0,r)}function kt(t,n){return K(t,n||{},0,0)}_e.AsyncDeflate=xt,_e.deflate=zt,_e.deflateSync=kt;var Mt=function(){function t(t,r){"function"==typeof t&&(r=t,t={}),this.ondata=r;var e=t&&t.dictionary&&t.dictionary.subarray(-32768);this.s={i:0,b:e?e.length:0},this.o=new n(32768),this.p=new n(0),e&&this.o.set(e)}return t.prototype.e=function(t){if(this.ondata||I(5),this.d&&I(4),this.p.length){if(t.length){var r=new n(this.p.length+t.length);r.set(this.p),r.set(t,this.p.length),this.p=r}}else this.p=t},t.prototype.c=function(t){this.s.i=+(this.d=t||!1);var n=this.s.b,r=U(this.p,this.s,this.o);this.ondata(D(r,n,this.s.b),this.d),this.o=D(r,this.s.b-32768),this.s.b=this.o.length,this.p=D(this.p,this.s.p/8|0),this.s.p&=7},t.prototype.push=function(t,n){this.e(t),this.c(n)},t}();_e.Inflate=Mt;var St=function(){return function(t,n){ut([$,function(){return[at,Mt]}],this,bt.call(this,t,n),(function(t){var n=new Mt(t.data);onmessage=at(n)}),7,0)}}();function At(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[$],(function(t){return it(Tt(t.data[0],ot(t.data[1])))}),1,r)}function Tt(t,n){return U(t,{i:2},n&&n.out,n&&n.dictionary)}_e.AsyncInflate=St,_e.inflate=At,_e.inflateSync=Tt;var Dt=function(){function t(t,n){this.c=Y(),this.l=0,this.v=1,wt.call(this,t,n)}return t.prototype.push=function(t,n){this.c.p(t),this.l+=t.length,wt.prototype.push.call(this,t,n)},t.prototype.p=function(t,n){var r=K(t,this.o,this.v&&gt(this.o),n&&8,this.s);this.v&&(pt(r,this.o),this.v=0),n&&(ct(r,r.length-8,this.c.d()),ct(r,r.length-4,this.l)),this.ondata(r,n)},t.prototype.flush=function(){wt.prototype.flush.call(this)},t}();_e.Gzip=Dt,_e.Compress=Dt;var Ct=function(){return function(t,n){ut([_,tt,function(){return[at,wt,Dt]}],this,bt.call(this,t,n),(function(t){var n=new Dt(t.data);onmessage=at(n)}),8,1)}}();function It(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[_,tt,function(){return[Ut]}],(function(t){return it(Ut(t.data[0],t.data[1]))}),2,r)}function Ut(t,n){n||(n={});var r=Y(),e=t.length;r.p(t);var i=K(t,n,gt(n),8),o=i.length;return pt(i,n),ct(i,o-8,r.d()),ct(i,o-4,e),i}_e.AsyncGzip=Ct,_e.AsyncCompress=Ct,_e.gzip=It,_e.compress=It,_e.gzipSync=Ut,_e.compressSync=Ut;var Ft=function(){function t(t,n){this.v=1,this.r=0,Mt.call(this,t,n)}return t.prototype.push=function(t,r){if(Mt.prototype.e.call(this,t),this.r+=t.length,this.v){var e=this.p.subarray(this.v-1),i=e.length>3?vt(e):4;if(i>e.length){if(!r)return}else this.v>1&&this.onmember&&this.onmember(this.r-e.length);this.p=e.subarray(i),this.v=0}Mt.prototype.c.call(this,r),!this.s.f||this.s.l||r||(this.v=T(this.s.p)+9,this.s={i:0},this.o=new n(0),this.push(new n(0),r))},t}();_e.Gunzip=Ft;var Et=function(){return function(t,n){var r=this;ut([$,nt,function(){return[at,Mt,Ft]}],this,bt.call(this,t,n),(function(t){var n=new Ft(t.data);n.onmember=function(t){return postMessage(t)},onmessage=at(n)}),9,0,(function(t){return r.onmember&&r.onmember(t)}))}}();function Zt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[$,nt,function(){return[qt]}],(function(t){return it(qt(t.data[0],t.data[1]))}),3,r)}function qt(t,r){var e=vt(t);return e+8>t.length&&I(6,"invalid gzip data"),U(t.subarray(e,-8),{i:2},r&&r.out||new n(dt(t)),r&&r.dictionary)}_e.AsyncGunzip=Et,_e.gunzip=Zt,_e.gunzipSync=qt;var Ot=function(){function t(t,n){this.c=J(),this.v=1,wt.call(this,t,n)}return t.prototype.push=function(t,n){this.c.p(t),wt.prototype.push.call(this,t,n)},t.prototype.p=function(t,n){var r=K(t,this.o,this.v&&(this.o.dictionary?6:2),n&&4,this.s);this.v&&(yt(r,this.o),this.v=0),n&&ct(r,r.length-4,this.c.d()),this.ondata(r,n)},t.prototype.flush=function(){wt.prototype.flush.call(this)},t}();_e.Zlib=Ot;var Gt=function(){return function(t,n){ut([_,rt,function(){return[at,wt,Ot]}],this,bt.call(this,t,n),(function(t){var n=new Ot(t.data);onmessage=at(n)}),10,1)}}();function Lt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[_,rt,function(){return[Ht]}],(function(t){return it(Ht(t.data[0],t.data[1]))}),4,r)}function Ht(t,n){n||(n={});var r=J();r.p(t);var e=K(t,n,n.dictionary?6:2,4);return yt(e,n),ct(e,e.length-4,r.d()),e}_e.AsyncZlib=Gt,_e.zlib=Lt,_e.zlibSync=Ht;var jt=function(){function t(t,n){Mt.call(this,t,n),this.v=t&&t.dictionary?2:1}return t.prototype.push=function(t,n){if(Mt.prototype.e.call(this,t),this.v){if(this.p.length<6&&!n)return;this.p=this.p.subarray(mt(this.p,this.v-1)),this.v=0}n&&(this.p.length<4&&I(6,"invalid zlib data"),this.p=this.p.subarray(0,-4)),Mt.prototype.c.call(this,n)},t}();_e.Unzlib=jt;var Nt=function(){return function(t,n){ut([$,et,function(){return[at,Mt,jt]}],this,bt.call(this,t,n),(function(t){var n=new jt(t.data);onmessage=at(n)}),11,0)}}();function Pt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[$,et,function(){return[Bt]}],(function(t){return it(Bt(t.data[0],ot(t.data[1])))}),5,r)}function Bt(t,n){return U(t.subarray(mt(t,n&&n.dictionary),-4),{i:2},n&&n.out,n&&n.dictionary)}_e.AsyncUnzlib=Nt,_e.unzlib=Pt,_e.unzlibSync=Bt;var Yt=function(){function t(t,n){this.o=bt.call(this,t,n)||{},this.G=Ft,this.I=Mt,this.Z=jt}return t.prototype.i=function(){var t=this;this.s.ondata=function(n,r){t.ondata(n,r)}},t.prototype.push=function(t,r){if(this.ondata||I(5),this.s)this.s.push(t,r);else{if(this.p&&this.p.length){var e=new n(this.p.length+t.length);e.set(this.p),e.set(t,this.p.length)}else this.p=t;this.p.length>2&&(this.s=31==this.p[0]&&139==this.p[1]&&8==this.p[2]?new this.G(this.o):8!=(15&this.p[0])||this.p[0]>>4>7||(this.p[0]<<8|this.p[1])%31?new this.I(this.o):new this.Z(this.o),this.i(),this.s.push(this.p,r),this.p=null)}},t}();_e.Decompress=Yt;var Jt=function(){function t(t,n){Yt.call(this,t,n),this.queuedSize=0,this.G=Et,this.I=St,this.Z=Nt}return t.prototype.i=function(){var t=this;this.s.ondata=function(n,r,e){t.ondata(n,r,e)},this.s.ondrain=function(n){t.queuedSize-=n,t.ondrain&&t.ondrain(n)}},t.prototype.push=function(t,n){this.queuedSize+=t.length,Yt.prototype.push.call(this,t,n)},t}();function Kt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),31==t[0]&&139==t[1]&&8==t[2]?Zt(t,n,r):8!=(15&t[0])||t[0]>>4>7||(t[0]<<8|t[1])%31?At(t,n,r):Pt(t,n,r)}function Qt(t,n){return 31==t[0]&&139==t[1]&&8==t[2]?qt(t,n):8!=(15&t[0])||t[0]>>4>7||(t[0]<<8|t[1])%31?Tt(t,n):Bt(t,n)}_e.AsyncDecompress=Jt,_e.decompress=Kt,_e.decompressSync=Qt;var Rt=function(t,r,e,i){for(var o in t){var s=t[o],a=r+o,u=i;Array.isArray(s)&&(u=Q(i,s[1]),s=s[0]),s instanceof n?e[a]=[s,u]:(e[a+="/"]=[new n(0),u],Rt(s,a,e,i))}},Vt="undefined"!=typeof TextEncoder&&new TextEncoder,Wt="undefined"!=typeof TextDecoder&&new TextDecoder,Xt=0;try{Wt.decode(N,{stream:!0}),Xt=1}catch(t){}var $t=function(t){for(var n="",r=0;;){var e=t[r++],i=(e>127)+(e>223)+(e>239);if(r+i>t.length)return{s:n,r:D(t,r-1)};i?3==i?(e=((15&e)<<18|(63&t[r++])<<12|(63&t[r++])<<6|63&t[r++])-65536,n+=String.fromCharCode(55296|e>>10,56320|1023&e)):n+=String.fromCharCode(1&i?(31&e)<<6|63&t[r++]:(15&e)<<12|(63&t[r++])<<6|63&t[r++]):n+=String.fromCharCode(e)}},_t=function(){function t(t){this.ondata=t,Xt?this.t=new TextDecoder:this.p=N}return t.prototype.push=function(t,r){if(this.ondata||I(5),r=!!r,this.t)return this.ondata(this.t.decode(t,{stream:!0}),r),void(r&&(this.t.decode().length&&I(8),this.t=null));this.p||I(4);var e=new n(this.p.length+t.length);e.set(this.p),e.set(t,this.p.length);var i=$t(e),o=i.s,s=i.r;r?(s.length&&I(8),this.p=null):this.p=s,this.ondata(o,r)},t}();_e.DecodeUTF8=_t;var tn=function(){function t(t){this.ondata=t}return t.prototype.push=function(t,n){this.ondata||I(5),this.d&&I(4),this.ondata(nn(t),this.d=n||!1)},t}();function nn(t,r){if(r){for(var e=new n(t.length),i=0;i<t.length;++i)e[i]=t.charCodeAt(i);return e}if(Vt)return Vt.encode(t);var o=t.length,s=new n(t.length+(t.length>>1)),a=0,u=function(t){s[a++]=t};for(i=0;i<o;++i){if(a+5>s.length){var h=new n(a+8+(o-i<<1));h.set(s),s=h}var f=t.charCodeAt(i);f<128||r?u(f):f<2048?(u(192|f>>6),u(128|63&f)):f>55295&&f<57344?(u(240|(f=65536+(1047552&f)|1023&t.charCodeAt(++i))>>18),u(128|f>>12&63),u(128|f>>6&63),u(128|63&f)):(u(224|f>>12),u(128|f>>6&63),u(128|63&f))}return D(s,0,a)}function rn(t,n){if(n){for(var r="",e=0;e<t.length;e+=16384)r+=String.fromCharCode.apply(null,t.subarray(e,e+16384));return r}if(Wt)return Wt.decode(t);var i=$t(t),o=i.s;return(r=i.r).length&&I(8),o}_e.EncodeUTF8=tn,_e.strToU8=nn,_e.strFromU8=rn;var en=function(t){return 1==t?3:t<6?2:9==t?1:0},on=function(t,n){return n+30+ht(t,n+26)+ht(t,n+28)},sn=function(t,n,r){var e=ht(t,n+28),i=rn(t.subarray(n+46,n+46+e),!(2048&ht(t,n+8))),o=n+46+e,s=ft(t,n+20),a=r&&4294967295==s?an(t,o):[s,ft(t,n+24),ft(t,n+42)],u=a[0],h=a[1],f=a[2];return[ht(t,n+10),u,h,i,o+ht(t,n+30)+ht(t,n+32),f]},an=function(t,n){for(;1!=ht(t,n);n+=4+ht(t,n+2));return[lt(t,n+12),lt(t,n+4),lt(t,n+20)]},un=function(t){var n=0;if(t)for(var r in t){var e=t[r].length;e>65535&&I(9),n+=e+4}return n},hn=function(t,n,r,e,i,o,s,a){var u=e.length,h=r.extra,f=a&&a.length,l=un(h);ct(t,n,null!=s?33639248:67324752),n+=4,null!=s&&(t[n++]=20,t[n++]=r.os),t[n]=20,n+=2,t[n++]=r.flag<<1|(o<0&&8),t[n++]=i&&8,t[n++]=255&r.compression,t[n++]=r.compression>>8;var c=new Date(null==r.mtime?Date.now():r.mtime),p=c.getFullYear()-1980;if((p<0||p>119)&&I(10),ct(t,n,p<<25|c.getMonth()+1<<21|c.getDate()<<16|c.getHours()<<11|c.getMinutes()<<5|c.getSeconds()>>1),n+=4,-1!=o&&(ct(t,n,r.crc),ct(t,n+4,o<0?-o-2:o),ct(t,n+8,r.size)),ct(t,n+12,u),ct(t,n+14,l),n+=16,null!=s&&(ct(t,n,f),ct(t,n+6,r.attrs),ct(t,n+10,s),n+=14),t.set(e,n),n+=u,l)for(var v in h){var d=h[v],g=d.length;ct(t,n,+v),ct(t,n+2,g),t.set(d,n+4),n+=4+g}return f&&(t.set(a,n),n+=f),n},fn=function(t,n,r,e,i){ct(t,n,101010256),ct(t,n+8,r),ct(t,n+10,r),ct(t,n+12,e),ct(t,n+16,i)},ln=function(){function t(t){this.filename=t,this.c=Y(),this.size=0,this.compression=0}return t.prototype.process=function(t,n){this.ondata(null,t,n)},t.prototype.push=function(t,n){this.ondata||I(5),this.c.p(t),this.size+=t.length,n&&(this.crc=this.c.d()),this.process(t,n||!1)},t}();_e.ZipPassThrough=ln;var cn=function(){function t(t,n){var r=this;n||(n={}),ln.call(this,t),this.d=new wt(n,(function(t,n){r.ondata(null,t,n)})),this.compression=8,this.flag=en(n.level)}return t.prototype.process=function(t,n){try{this.d.push(t,n)}catch(t){this.ondata(t,null,n)}},t.prototype.push=function(t,n){ln.prototype.push.call(this,t,n)},t}();_e.ZipDeflate=cn;var pn=function(){function t(t,n){var r=this;n||(n={}),ln.call(this,t),this.d=new xt(n,(function(t,n,e){r.ondata(t,n,e)})),this.compression=8,this.flag=en(n.level),this.terminate=this.d.terminate}return t.prototype.process=function(t,n){this.d.push(t,n)},t.prototype.push=function(t,n){ln.prototype.push.call(this,t,n)},t}();_e.AsyncZipDeflate=pn;var vn=function(){function t(t){this.ondata=t,this.u=[],this.d=1}return t.prototype.add=function(t){var r=this;if(this.ondata||I(5),2&this.d)this.ondata(I(4+8*(1&this.d),0,1),null,!1);else{var e=nn(t.filename),i=e.length,o=t.comment,s=o&&nn(o),a=i!=t.filename.length||s&&o.length!=s.length,u=i+un(t.extra)+30;i>65535&&this.ondata(I(11,0,1),null,!1);var h=new n(u);hn(h,0,t,e,a,-1);var f=[h],l=function(){for(var t=0,n=f;t<n.length;t++)r.ondata(null,n[t],!1);f=[]},c=this.d;this.d=0;var p=this.u.length,v=Q(t,{f:e,u:a,o:s,t:function(){t.terminate&&t.terminate()},r:function(){if(l(),c){var t=r.u[p+1];t?t.r():r.d=1}c=1}}),d=0;t.ondata=function(e,i,o){if(e)r.ondata(e,i,o),r.terminate();else if(d+=i.length,f.push(i),o){var s=new n(16);ct(s,0,134695760),ct(s,4,t.crc),ct(s,8,d),ct(s,12,t.size),f.push(s),v.c=d,v.b=u+d+16,v.crc=t.crc,v.size=t.size,c&&v.r(),c=1}else c&&l()},this.u.push(v)}},t.prototype.end=function(){var t=this;2&this.d?this.ondata(I(4+8*(1&this.d),0,1),null,!0):(this.d?this.e():this.u.push({r:function(){1&t.d&&(t.u.splice(-1,1),t.e())},t:function(){}}),this.d=3)},t.prototype.e=function(){for(var t=0,r=0,e=0,i=0,o=this.u;i<o.length;i++)e+=46+(h=o[i]).f.length+un(h.extra)+(h.o?h.o.length:0);for(var s=new n(e+22),a=0,u=this.u;a<u.length;a++){var h;hn(s,t,h=u[a],h.f,h.u,-h.c-2,r,h.o),t+=46+h.f.length+un(h.extra)+(h.o?h.o.length:0),r+=h.b}fn(s,t,this.u.length,e,r),this.ondata(null,s,!0),this.d=2},t.prototype.terminate=function(){for(var t=0,n=this.u;t<n.length;t++)n[t].t();this.d=2},t}();function dn(t,r,e){e||(e=r,r={}),"function"!=typeof e&&I(7);var i={};Rt(t,"",i,r);var o=Object.keys(i),s=o.length,a=0,u=0,h=s,f=Array(s),l=[],c=function(){for(var t=0;t<l.length;++t)l[t]()},p=function(t,n){xn((function(){e(t,n)}))};xn((function(){p=e}));var v=function(){var t=new n(u+22),r=a,e=u-a;u=0;for(var i=0;i<h;++i){var o=f[i];try{var s=o.c.length;hn(t,u,o,o.f,o.u,s);var l=30+o.f.length+un(o.extra),c=u+l;t.set(o.c,c),hn(t,a,o,o.f,o.u,s,u,o.m),a+=16+l+(o.m?o.m.length:0),u=c+s}catch(t){return p(t,null)}}fn(t,a,f.length,e,r),p(null,t)};s||v();for(var d=function(t){var n=o[t],r=i[n],e=r[0],h=r[1],d=Y(),g=e.length;d.p(e);var y=nn(n),m=y.length,b=h.comment,w=b&&nn(b),x=w&&w.length,z=un(h.extra),k=0==h.level?0:8,M=function(r,e){if(r)c(),p(r,null);else{var i=e.length;f[t]=Q(h,{size:g,crc:d.d(),c:e,f:y,m:w,u:m!=n.length||w&&b.length!=x,compression:k}),a+=30+m+z+i,u+=76+2*(m+z)+(x||0)+i,--s||v()}};if(m>65535&&M(I(11,0,1),null),k)if(g<16e4)try{M(null,kt(e,h))}catch(t){M(t,null)}else l.push(zt(e,h,M));else M(null,e)},g=0;g<h;++g)d(g);return c}function gn(t,r){r||(r={});var e={},i=[];Rt(t,"",e,r);var o=0,s=0;for(var a in e){var u=e[a],h=u[0],f=u[1],l=0==f.level?0:8,c=(M=nn(a)).length,p=f.comment,v=p&&nn(p),d=v&&v.length,g=un(f.extra);c>65535&&I(11);var y=l?kt(h,f):h,m=y.length,b=Y();b.p(h),i.push(Q(f,{size:h.length,crc:b.d(),c:y,f:M,m:v,u:c!=a.length||v&&p.length!=d,o:o,compression:l})),o+=30+c+g+m,s+=76+2*(c+g)+(d||0)+m}for(var w=new n(s+22),x=o,z=s-o,k=0;k<i.length;++k){var M;hn(w,(M=i[k]).o,M,M.f,M.u,M.c.length);var S=30+M.f.length+un(M.extra);w.set(M.c,M.o+S),hn(w,o,M,M.f,M.u,M.c.length,M.o,M.m),o+=16+S+(M.m?M.m.length:0)}return fn(w,o,i.length,z,x),w}_e.Zip=vn,_e.zip=dn,_e.zipSync=gn;var yn=function(){function t(){}return t.prototype.push=function(t,n){this.ondata(null,t,n)},t.compression=0,t}();_e.UnzipPassThrough=yn;var mn=function(){function t(){var t=this;this.i=new Mt((function(n,r){t.ondata(null,n,r)}))}return t.prototype.push=function(t,n){try{this.i.push(t,n)}catch(t){this.ondata(t,null,n)}},t.compression=8,t}();_e.UnzipInflate=mn;var bn=function(){function t(t,n){var r=this;n<32e4?this.i=new Mt((function(t,n){r.ondata(null,t,n)})):(this.i=new St((function(t,n,e){r.ondata(t,n,e)})),this.terminate=this.i.terminate)}return t.prototype.push=function(t,n){this.i.terminate&&(t=D(t,0)),this.i.push(t,n)},t.compression=8,t}();_e.AsyncUnzipInflate=bn;var wn=function(){function t(t){this.onfile=t,this.k=[],this.o={0:yn},this.p=N}return t.prototype.push=function(t,r){var e=this;if(this.onfile||I(5),this.p||I(4),this.c>0){var i=Math.min(this.c,t.length),o=t.subarray(0,i);if(this.c-=i,this.d?this.d.push(o,!this.c):this.k[0].push(o),(t=t.subarray(i)).length)return this.push(t,r)}else{var s=0,a=0,u=void 0,h=void 0;this.p.length?t.length?((h=new n(this.p.length+t.length)).set(this.p),h.set(t,this.p.length)):h=this.p:h=t;for(var f=h.length,l=this.c,c=l&&this.d,p=function(){var t,n=ft(h,a);if(67324752==n){s=1,u=a,v.d=null,v.c=0;var r=ht(h,a+6),i=ht(h,a+8),o=2048&r,c=8&r,p=ht(h,a+26),d=ht(h,a+28);if(f>a+30+p+d){var g=[];v.k.unshift(g),s=2;var y,m=ft(h,a+18),b=ft(h,a+22),w=rn(h.subarray(a+30,a+=30+p),!o);4294967295==m?(t=c?[-2]:an(h,a),m=t[0],b=t[1]):c&&(m=-1),a+=d,v.c=m;var x={name:w,compression:i,start:function(){if(x.ondata||I(5),m){var t=e.o[i];t||x.ondata(I(14,"unknown compression type "+i,1),null,!1),(y=m<0?new t(w):new t(w,m,b)).ondata=function(t,n,r){x.ondata(t,n,r)};for(var n=0,r=g;n<r.length;n++)y.push(r[n],!1);e.k[0]==g&&e.c?e.d=y:y.push(N,!0)}else x.ondata(null,N,!0)},terminate:function(){y&&y.terminate&&y.terminate()}};m>=0&&(x.size=m,x.originalSize=b),v.onfile(x)}return"break"}if(l){if(134695760==n)return u=a+=12+(-2==l&&8),s=3,v.c=0,"break";if(33639248==n)return u=a-=4,s=3,v.c=0,"break"}},v=this;a<f-4&&"break"!==p();++a);if(this.p=N,l<0){var d=h.subarray(0,s?u-12-(-2==l&&8)-(134695760==ft(h,u-16)&&4):a);c?c.push(d,!!s):this.k[+(2==s)].push(d)}if(2&s)return this.push(h.subarray(a),r);this.p=h.subarray(a)}r&&(this.c&&I(13),this.p=null)},t.prototype.register=function(t){this.o[t.compression]=t},t}();_e.Unzip=wn;var xn="function"==typeof queueMicrotask?queueMicrotask:"function"==typeof setTimeout?setTimeout:function(t){t()};function zn(t,r,e){e||(e=r,r={}),"function"!=typeof e&&I(7);var i=[],o=function(){for(var t=0;t<i.length;++t)i[t]()},s={},a=function(t,n){xn((function(){e(t,n)}))};xn((function(){a=e}));for(var u=t.length-22;101010256!=ft(t,u);--u)if(!u||t.length-u>65558)return a(I(13,0,1),null),o;var h=ht(t,u+8);if(h){var f=h,l=ft(t,u+16),c=4294967295==l||65535==f;if(c){var p=ft(t,u-12);(c=101075792==ft(t,p))&&(f=h=ft(t,p+32),l=ft(t,p+48))}for(var v=r&&r.filter,d=function(r){var e=sn(t,l,c),u=e[0],f=e[1],p=e[2],d=e[3],g=e[4],y=on(t,e[5]);l=g;var m=function(t,n){t?(o(),a(t,null)):(n&&(s[d]=n),--h||a(null,s))};if(!v||v({name:d,size:f,originalSize:p,compression:u}))if(u)if(8==u){var b=t.subarray(y,y+f);if(p<524288||f>.8*p)try{m(null,Tt(b,{out:new n(p)}))}catch(t){m(t,null)}else i.push(At(b,{size:p},m))}else m(I(14,"unknown compression type "+u,1),null);else m(null,D(t,y,y+f));else m(null,null)},g=0;g<f;++g)d()}else a(null,{});return o}function kn(t,r){for(var e={},i=t.length-22;101010256!=ft(t,i);--i)(!i||t.length-i>65558)&&I(13);var o=ht(t,i+8);if(!o)return{};var s=ft(t,i+16),a=4294967295==s||65535==o;if(a){var u=ft(t,i-12);(a=101075792==ft(t,u))&&(o=ft(t,u+32),s=ft(t,u+48))}for(var h=r&&r.filter,f=0;f<o;++f){var l=sn(t,s,a),c=l[0],p=l[1],v=l[2],d=l[3],g=l[4],y=on(t,l[5]);s=g,h&&!h({name:d,size:p,originalSize:v,compression:c})||(c?8==c?e[d]=Tt(t.subarray(y,y+p),{out:new n(v)}):I(14,"unknown compression type "+c):e[d]=D(t,y,y+p))}return e}_e.unzip=zn,_e.unzipSync=kn;return _e});
@@ -546,6 +614,7 @@ function restore(raw){
  b.fields=a.fields.length?fieldsOf(a.fields.map(f=>f.label)):[];
  if(b.fields.length!==a.fields.length)throw Error('项目中有重复字段');
  b.fields.forEach((f,i)=>{const t=a.fields[i].kind;if(!has(categories,t))throw Error('分类错误');f.kind=t});
+ if(a.studio!==undefined){b.studio=cleanStudio(a.studio);b.studioOpen=a.studioOpen===true}
  if(a.policyRows!==undefined)b.policyRows=cleanPolicyRows(a.policyRows);
  if(a.languages!==undefined)b.languages=cleanLanguages(a.languages);
  if(a.materials!==undefined)b.materials=cleanMaterials(a.materials);
@@ -748,7 +817,7 @@ function csv(s,mode){
 function brief(s){
  const q=plan(s),todo=assess(s);
  const text=x=>String(x).replace(/[<>\r\n]/g,' ').replace(/([\\*_\[\]\x60#|!])/g,'\\$1');
- const out=['# '+text(title(s))+' · 数据出海初筛','生成于 '+new Date().toISOString()+'  |  DataPass 1.3.0  |  规则复核 2026-12-12',disclaimer,...analysisLines(s,text),'## 销售准备',q.first,q.hold,'## 处理活动底稿',...rows(s,'ropa')[0].map((v,i)=>'- '+v+'　'+text(rows(s,'ropa')[1][i])),'## 筛查答案',...Object.keys(options).filter(k=>!['core','scale'].includes(k)||s.special!=='no').map(k=>'- '+(questionsAll[k]||'市场')+'　'+options[k][s[k]]),'## 字段来源　'+text(s.origin),hintSummary(s)?text(hintSummary(s))+'。源码线索，未验证触发或提交。':'',...s.fields.map(f=>'- '+text(f.label)+' → '+categorize(f.kind)+'　'+(categories[f.kind][1]||'未映射')),'## 向团队收件','- 销售提供目标市场、产品功能、对方合同和禁止外传要求。','- 产品提供注册、询盘、拒绝追踪、撤回和删除的操作录像，使用虚构数据。','- 运维列出主机、备份、接收公司与远程席位。采购提供分包清单与合同。','## 工作清单'];
+ const out=['# '+text(title(s))+' · 数据出海初筛','生成于 '+new Date().toISOString()+'  |  DataPass 1.4.0  |  规则复核 2026-12-12',disclaimer,...analysisLines(s,text),'## 销售准备',q.first,q.hold,'## 处理活动底稿',...rows(s,'ropa')[0].map((v,i)=>'- '+v+'　'+text(rows(s,'ropa')[1][i])),'## 筛查答案',...Object.keys(options).filter(k=>!['core','scale'].includes(k)||s.special!=='no').map(k=>'- '+(questionsAll[k]||'市场')+'　'+options[k][s[k]]),'## 字段来源　'+text(s.origin),hintSummary(s)?text(hintSummary(s))+'。源码线索，未验证触发或提交。':'',...s.fields.map(f=>'- '+text(f.label)+' → '+categorize(f.kind)+'　'+(categories[f.kind][1]||'未映射')),'## 向团队收件','- 销售提供目标市场、产品功能、对方合同和禁止外传要求。','- 产品提供注册、询盘、拒绝追踪、撤回和删除的操作录像，使用虚构数据。','- 运维列出主机、备份、接收公司与远程席位。采购提供分包清单与合同。','## 工作清单'];
  for(const t of todo){
   const item=s.checks[t.id];
   out.push('### '+t.id+' · '+t.title+'　'+phases[t.phase],'- 触发　'+t.why,'- 牵头　'+text(item?.owner||t.owner),'- 做法　'+t.how,'- 验收　'+t.proof,'- 登记　'+(item?.done?'自报已做':'待做')+' / '+text(value(item?.proof)),'- 依据　'+t.law+'　'+t.links.map(k=>'['+sources[k][0]+']('+sources[k][1]+')').join(' '));
@@ -807,6 +876,7 @@ function opinionText(g){
 }
 function invalidate(s,scope='facts'){
  if(scope==='fields')s.guide.verified=false;
+ if(s.studio&&scope!=='lab'&&scope!=='material'&&s.studio.notes.signed)s.studio.stale=true;
  if(s.guide.decision!=='pending')s.guide.stale=true;
  if(scope==='facts'||scope==='fields'){
   for(const x of Object.values(s.guide.answers))x.state='todo';
@@ -1864,7 +1934,7 @@ function wordDoc(t,s){
  return archiveDocs(files,6,s);
 }
 function wordPack(list,s){
- const files={},index=['渡数 DataPass 1.3.0　·　'+(s?'项目草稿':'空白模板')+'　·　'+list.length+' 份',docWarning,
+ const files={},index=['渡数 DataPass 1.4.0　·　'+(s?'项目草稿':'空白模板')+'　·　'+list.length+' 份',docWarning,
  '分工示例见模板库 A03。SCC 工作单不能代替正式文本。每个处理目的、接收主体与传输路径单独建档。查找 Word 中的【】补全，删除不适用段落、内部提示和草稿标记，核对实际产品行为。各类备选文件不应全部签署。','正式条款下载　'+references.clauses[1]];
  if(s){
   const r=recommend(s);
@@ -1888,7 +1958,7 @@ function externalText(doc){
  return [doc.name,doc.local.warning,...doc.lines.map(x=>x.join('\n')),...gridAsText(doc.grid)].join('\n\n');
 }
 function starterPack(){
- const files={},guide=['DataPass 1.3.0　/　42 份外文文稿　/　内部草稿','EU 为欧洲工作稿，US 为美国工作稿。同语种的两套文本适用场景不同。请先核对处理事实、适用法及当地语言。','【】为待补字段。核对实际页面与用户路径，完成当地复核后删除草稿提示。','美国 B01、B03 含州法待核项。按适用性删改，勿凭模板承诺已实现的权利机制。',''];
+ const files={},guide=['DataPass 1.4.0　/　42 份外文文稿　/　内部草稿','EU 为欧洲工作稿，US 为美国工作稿。同语种的两套文本适用场景不同。请先核对处理事实、适用法及当地语言。','【】为待补字段。核对实际页面与用户路径，完成当地复核后删除草稿提示。','美国 B01、B03 含州法待核项。按适用性删改，勿凭模板承诺已实现的权利机制。',''];
  for(const ed of editions.values()){
   const t=templateById(ed.id),doc=renderEdition(t,ed,null);
   const path=(ed.code.startsWith('us-')?'US':'EU')+'/'+ed.lang+'/'+localFile(t,ed.code);
@@ -1900,7 +1970,7 @@ function starterPack(){
  return archiveDocs(files,0,null);
 }
 function privacyPack(){
- const files={},guide=['DataPass 1.3.0　/　隐私政策与收集时告知　/　空白工作稿',
+ const files={},guide=['DataPass 1.4.0　/　隐私政策与收集时告知　/　空白工作稿',
   '先按市场选择文件夹。B01 为完整隐私政策，B03 为收集时使用的短告知。两者的主体、数据用途和权利入口应一致。',
   '中文用于内部梳理。欧洲和美国的英语、西语文件应分开使用。美国涉及加州的部分先核适用性。',
   '按实际处理活动填【】。有多项用途时，在 Word 中加行或到工作台点选用途。核查全文及页面入口，由熟悉当地实践的人员复核后再发布。',
@@ -1963,6 +2033,8 @@ function modal(header,body){
  $('panel').innerHTML=`<div class="between"><h2>${header}</h2>${btn('close','关闭 ×','border')}</div>${body}`;$('dialog').showModal();$('dialog').scrollTop=0;
 }
 function render(top=false){
+ pathButtons();
+ if(view==='lab'){renderLab();if(top)window.scrollTo(0,0);return}
  if(view==='materials'){renderMaterials();if(top)window.scrollTo(0,0);return}
  if(view!=='classic'){
   $('app').innerHTML=view==='home'?home():guide();
@@ -1970,7 +2042,7 @@ function render(top=false){
   if(top)window.scrollTo(0,0);
   return;
  }
- const heading=page===0?`<div class="hero">${mapArt}<div><div class="kicker">GDPR　 /　 欧洲市场</div><h1>数据出海，从一笔业务开始</h1><p>选一个业务场景，找出涉及的个人数据和上线前要做的事。</p>${btn('demo','试跑外贸询盘 '+icon('arrow'),'lime')}</div></div>`:`<div class="between heading"><div><div class="kicker">${esc(options.market[s.market])}　 /　 ${scenes[s.scene][0]}</div><h1>${esc(title(s))}</h1></div><span class="private">${icon('lock')}本机处理</span></div>`;
+ const heading=page===0?`<div class="hero">${mapArt}<div><div class="kicker">GDPR　 /　 欧洲市场</div><h1>数据出海，从一笔业务开始</h1><p>选一个业务场景，找出涉及的个人数据和上线前要做的事。</p>${btn('demo','查看虚构询盘案例 '+icon('arrow'),'lime')}</div></div>`:`<div class="between heading"><div><div class="kicker">${esc(options.market[s.market])}　 /　 ${scenes[s.scene][0]}</div><h1>${esc(title(s))}</h1></div><span class="private">${icon('lock')}本机处理</span></div>`;
  const nav=`<div class="steps">${steps.map((label,i)=>btn('step-'+i,`<i>${'0'+(i+1)}</i>${label}`,i===page?'on':i<page?'past':'')).join('')}</div>`;
  const actions=page<3?`<div class="bar">${page?btn('prev','← 上一步','border'):'<span class="private">'+icon('lock')+' 无需登录，数据仅在本机处理</span>'}${btn('next',steps[page+1]+icon('arrow'),'primary')}</div>`:'';
  $('app').innerHTML=heading+nav+[start,inventory,flow,result][page]()+actions;
@@ -2008,7 +2080,7 @@ function result(){
  const items=assess(s),p=plan(s),count=items.filter(t=>s.checks[t.id]?.done).length;
  const tasks=items.filter(t=>mode==='all'||mode==='pending'&&!s.checks[t.id]?.done||String(t.phase)===mode);
  return finding()+`<div class="summary"><div class="kicker">销售准备建议　 /　 初筛</div><h2>${p.first}</h2><p>${p.hold}</p><div class="metrics"><span>${s.fields.length} 个字段</span><span>${openQuestions(s).length} 个待答选项</span><span id="done">${count} / ${items.length} 项已登记</span></div></div>
- <div class="downloads">${btn('materials','生成 Word 材料','primary')}${btn('brief','下载项目报告','border')}${btn('kit','执行底稿 CSV','border')}${btn('tasks','任务表 CSV','border')}${btn('ropa','活动记录 CSV','border')}${btn('fields','字段表 CSV','border')}${btn('print','打印 / PDF','border')}</div>
+ <div class="downloads">${btn('lab-work','按步骤做 DPIA','border')}${btn('materials','生成 Word 材料','primary')}${btn('brief','下载项目报告','border')}${btn('kit','执行底稿 CSV','border')}${btn('tasks','任务表 CSV','border')}${btn('ropa','活动记录 CSV','border')}${btn('fields','字段表 CSV','border')}${btn('print','打印 / PDF','border')}</div>
  <p class="sub">${esc(s.origin)}　·　${esc(options.role[s.role])}　·　${esc(options.route[s.route])}</p>
  ${hintSummary(s)?`<div class="callout">${esc(hintSummary(s))}。仅为源码线索，未验证触发或提交。</div>`:""}
  ${s.materials?materialSummary():''}
@@ -2051,7 +2123,10 @@ const lawyer=()=>s.guide.audience==='lawyer';
 const roleName=()=>lawyer()?'律师复核':'企业填报';
 function home(){
  return `<div class="hero intro">${mapArt}<div><div class="kicker">DATA PASS　 /　 GDPR 合规初筛</div><h1>先说清一笔业务，再判断怎么做</h1><p>从销售场景开始填底稿，答不上来的问题留给同事或律师。</p></div></div>
- <div class="entry-title between"><h2>这次由谁填写？</h2>${btn('demo','看看外贸询盘示例 '+icon('arrow'),'link')}</div>
+ ${resumable?'<section class="resume between"><strong>'+esc(s.name||'本次项目')+'</strong>'+btn('route-continue','回到刚才的位置','primary')+'</section>':''}
+ <div class="academy"><div><div class="kicker">DPIA　/　从零开始</div><h2>第一次做数据保护影响评估？</h2><p>先看一个场景，查当地要求，再逐项写出风险和整改措施。</p></div>
+ <div class="lab-actions">${btn('lab-home','开始学习','primary')}${btn('lab-map','查各国要求','border')}${btn('lab-work','直接做评估','border')}</div></div>
+ <div class="entry-title between"><h2>这次由谁填写？</h2>${btn('demo','看一个虚构报价案例 '+icon('arrow'),'link')}</div>
  <div class="entry-grid">
  <button class="entry" data-act="company"><span class="pic">${icon('shop')}</span><strong>我是企业负责人或经办人</strong><span>选业务、核字段、说清谁能看到数据。导出待补清单，交给同事或律师继续。</span><b>开始填报 ${icon('arrow')}</b></button>
  <button class="entry" data-act="lawyer"><span class="pic">${icon('file')}</span><strong>我是律师或合规人员</strong><span>边访谈边记录事实，逐项核对证据，写下处理依据、复核意见和启用限制。</span><b>开始访谈 ${icon('arrow')}</b></button></div>
@@ -2066,7 +2141,7 @@ function question(k){
 function sceneStep(){
  return block('先选一笔要核查的业务',`<div class="scenes">${Object.entries(scenes).map(([k,v])=>`<button data-act="choose-${k}" aria-pressed="${s.scene===k}" class="scene ${s.scene===k?'picked':''}"><span class="pic">${icon(k)}</span><span><strong>${v[0]}</strong><small>${v[1]}</small></span><i></i></button>`).join('')}</div>
  <div class="grid">${input('name','给这次核查起个名字')}${select('market','卖到哪里？')}${['other','outside'].includes(s.market)?input('country','例如：荷兰'):''}${input('purpose','例如：给询价人回复报价')}${input('people','例如：采购联系人')}</div>
- <div class="callout">${lawyer()?'访谈提示　确认签约主体、产品版本、交付地点和真实使用人。合同中是否禁止数据离开当地？':'系统填好了常见用途和人群。请改成你的实际情况。报价和广告营销有不同目的，建议分别建档。'}</div>`,'一次核对一个目的、一段数据流。切换场景会替换示例字段。');
+ <div class="callout">${lawyer()?'访谈提示　确认签约主体、产品版本、交付地点和真实使用人。合同中是否禁止数据离开当地？':'选择场景可以带入示例，也可用自定义业务从空白填写。报价和广告营销有不同目的，建议分别建档。'}</div>`,'一次核对一个目的、一段数据流。切换场景会替换示例字段。');
 }
 function guideContent(step){
  if(step===0)return sceneStep();
@@ -2130,7 +2205,7 @@ function jump(step){
 }
 function enter(audience){
  if(!replaceOK())return;
- s=blank();s.guide.audience=audience;dirty=false;jump(0);
+ s=blank('custom');s.guide.audience=audience;dirty=false;jump(0);
 }
 function turnSheet(i){
  const count=papers(s).length;
@@ -2139,9 +2214,10 @@ function turnSheet(i){
 }
 function resume(b){
  s=b;dirty=false;mode='all';filter='all';
- if(s.guide.screen==='guide')jump(s.guide.step);
+ if(s.studioOpen&&s.studio){lab=labInitial();lab.tab='work';lab.stage=s.studio.stage;lab.country=s.studio.market;view='lab';render(true)}
+ else if(s.guide.screen==='guide')jump(s.guide.step);
  else go(s.guide.screen==='report'?3:s.guide.step);
- hint('已打开项目。登记与复核信息来自文件，请核对来源。');
+ resetPath();hint('已打开项目。登记与复核信息来自文件，请核对来源。');
 }
 function navigate(a){
  const g=s.guide;
@@ -2154,7 +2230,7 @@ function navigate(a){
  }
  if(a.startsWith('choose-')){
   const k=a.slice(7);if(k===s.scene)return true;
-  if(dirty||Object.keys(g.answers).length||g.verified||g.decision!=='pending'||!s.origin.startsWith('预设示例')){
+  if(dirty||Object.keys(g.answers).length||g.verified||g.decision!=='pending'||(!s.origin.startsWith('预设示例')&&s.origin!=='暂无字段')){
    if(!confirm('切换场景会重新生成字段和底稿。请先保存需保留的旧项目。继续切换？'))return true;
   }
   const {name,market,country}=s;
@@ -2202,7 +2278,7 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('change',e=>{
  const el=e.target;
- if(el.id==='sheet')turnSheet(Number(el.value));
+ if(el.id==='sheet'){const before=position();turnSheet(Number(el.value));remember(before)}
  if(el.id==='verifyFields'){
   if(el.checked&&!s.fields.length){el.checked=false;hint('请先添加字段。');return}
   s.guide.verified=el.checked;changed();
@@ -2218,7 +2294,7 @@ function materialSummary(){
 function openDesk(){
  if(view==='materials')return;
  desk={back:view,y:window.scrollY,group:'all',q:'',current:'B01'};
- if(view==='home'&&!dirty&&!s.materials&&!s.name&&s.origin.startsWith('预设示例'))s=blank('custom');
+ if(view==='home'&&!dirty&&!s.studio&&!s.materials&&!s.name&&s.origin.startsWith('预设示例'))s=blank('custom');
  s.materials??=materialDraft();
  view='materials';render(true);
 }
@@ -2554,6 +2630,781 @@ function policyTableHtml(grid){
 }
 
 'use strict';
+// Country links and review instructions, checked 2026-12-13. See docs/dpia.md.
+const authorities={
+"fra":["CNIL 强制清单","https://www.cnil.fr/fr/analyse-dimpact-relative-la-protection-des-donnees-publication-dune-liste-des-traitements-pour"],
+"sccfaq":["欧委会 SCC 问答","https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/new-standard-contractual-clauses-questions-and-answers-overview_en"],
+"gd":["GDPR 原文","https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng"],
+"eu3":["EDPB 主管机关名录","https://www.edpb.europa.eu/about-edpb/our-members_en"],
+"eu4":["EDPB 法定与例外清单","https://www.edpb.europa.eu/registers/register-of-consistency-and-of-accountability-tools/data-protection-impact-assessment_en?page=0"],
+"eu5":["EDPB 清单第 2 页","https://www.edpb.europa.eu/registers/register-of-consistency-and-of-accountability-tools/data-protection-impact-assessment_en?page=1"],
+"dpia":["EDPB 实务","https://www.edpb.europa.eu/sme/be-compliant/be-compliant_en"],
+"dpo":["EDPB 岗位","https://www.edpb.europa.eu/sme/be-compliant/data-protection-officer_en"],
+"cert":["EDPB 认证登记册","https://www.edpb.europa.eu/registers/register-of-consistency-and-of-accountability-tools/certification-mechanisms-and-data_en"],
+"cnil:1":["CNIL PIA","https://www.cnil.fr/fr/outil-pia-telechargez-et-installez-le-logiciel-de-la-cnil"],
+"gitcn":["GitHub · CNIL PIA","https://github.com/LINCnil/pia"],
+"iso":["ISO/IEC 27701","https://www.iso.org/standard/27701"],
+"sg6":["IMDA DPTM","https://www.imda.gov.sg/-/media/imda/files/programme/dptm/dptm-ss-implementation-guide.pdf#page=1"],
+"uk":["ICO 实施步骤","https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/data-protection-impact-assessments-dpias/how-do-we-do-a-dpia/"],
+"ico":["ICO 事前咨询","https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/data-protection-impact-assessments-dpias/do-we-need-to-consult-the-ico/"],
+"ukd:1":["ICO DPO","https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/guide-to-accountability-and-governance/data-protection-officers/"],
+"gb":["英国法规","https://www.legislation.gov.uk/eur/2016/679/body/data.htm"],
+"ch":["FDPIC 评估与咨询","https://www.edoeb.admin.ch/en/data-protection-impact-assessment"],
+"tur":["KVKK 法律","https://www.kvkk.gov.tr/Icerik/6649/Personal-Data-Protection-Law"],
+"tr":["KVKK 登记","https://www.kvkk.gov.tr/Icerik/6602/Obligation-to-Register-with-the-Data-Controllers-Registry"],
+"tr:1":["登记细则","https://www.kvkk.gov.tr/Icerik/6635/By-Law-On-Data-Controllers-Registry"],
+"tr3":["人员认证规则","https://www.kvkk.gov.tr/Icerik/7091/PERSONEL-SERTIFIKASYON-MEKANIZMASINA-ILISKIN-USUL-VE-ESASLAR-HAKKINDA-TEBLIG"],
+"tr2:3":["实务参考","https://www.multilaw.com/Multilaw/Data_Protection_Laws_Guide/DataProtection_Guide_Turkey.aspx"],
+"my3":["JPDP 影响评估指南","https://pdp.gov.my/wp-content/uploads/2026/04/Data-Protection-Impact-Assessment-Guideline-DPIA.pdf"],
+"my2":["JPDP 岗位手册","https://www.pdp.gov.my/wp-content/uploads/2025/07/Manual_Pengguna_Pendaftaran_DPO_EN.pdf#page=3"],
+"ph3":["NPC 2026-01","https://privacy.gov.ph/wp-content/uploads/2026/11/24-Nov-2026-Circular-Updated-Guidelines-on-the-Conduct-of-PIA-newspaper-pub.pdf"],
+"vn5":["越南第91号法","https://vanban.chinhphu.vn/?docid=214590&pageid=27160"],
+"vns":["第356号令","https://vanban.chinhphu.vn/?classid=0&docid=216387&pageid=27160"],
+"vn3":["英译参考","https://english.luatvietnam.vn/dan-su/law-on-personal-data-protection-law-no-91-2025-qh15-405135-d1.html"],
+"thg":["泰国法第41条","https://mdes.go.th/uploads/tinymce/source/%E0%B8%AA%E0%B8%84%E0%B8%AA/Personal%20Data%20Protection%20Act%202019.pdf#page=18"],
+"th3":["PDPC 门户","https://dpo.pdpc.or.th/registration"],
+"sg4":["PDPC 评估指引","https://www.pdpc.gov.sg/-/media/Files/PDPC/PDF-Files/Other-Guides/DPIA/Guide-to-Data-Protection-Impact-Assessments-14-Sep-2021.pdf?la=en#page=3"],
+"ph":["NPC","https://privacy.gov.ph/wp-content/uploads/2022/01/NPC_Circular-17-01-Registration_final.pdf#page=6"],
+"pol":["PDPC 岗位","https://www.pdpc.gov.sg/-/media/files/pdpc/pdf-files/resource-for-organisation/fundamentals-of-the-pdpa-2020-updated-04jul2025.pdf#page=1"],
+"id2":["印尼法","https://peraturan.bpk.go.id/Download/224884/UU%20Nomor%2027%20Tahun%202022.pdf#page=15"],
+"id":["宪法法院注释","https://s.mkri.id/public/content/infoumum/undang/pdf/Anotasi_151_UU%20No.%2027%20thn%202022%20PDP%20-hype.pdf#page=28"],
+"usca":["加州规则 §7150","https://www.cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf#page=83"],
+"ca2":["加州评估与提交","https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf"],
+"de":["BDSG §38","https://www.gesetze-im-internet.de/bdsg_2018/__38.html"],
+"esd":["LOPDGDD 第34条","https://boe.es/eli/es/lo/2018/12/05/3/con"],
+"dsk":["DSK 清单","https://www.datenschutzkonferenz-online.de/media/ah/20181017_ah_DSK_DSFA_Muss-Liste_Version_1.1_Deutsch.pdf#page=1"],
+"AT":["DSB","https://www.dsb.gv.at/"],
+"BE":["APD / GBA","https://www.autoriteprotectiondonnees.be"],
+"BG":["CPDP","https://www.cpdp.bg/"],
+"HR":["AZOP","https://www.azop.hr/"],
+"CY":["数据保护专员","https://www.dataprotection.gov.cy/"],
+"CZ":["ÚOOÚ","https://uoou.gov.cz/"],
+"czd":["uoou.gov.cz","https://uoou.gov.cz/profesional/qa-otazky-a-odpovedi/posouzeni-vlivu-na-ochranu-osobnich-udaju"],
+"DK":["Datatilsynet","https://www.datatilsynet.dk/"],
+"EE":["AKI","https://www.aki.ee/"],
+"FI":["数据保护专员办公室","https://www.tietosuoja.fi/en/"],
+"fid":["tietosuoja.fi","https://www.tietosuoja.fi/en/organisations/assess-risks-and-impacts/impact-assessment/list-of-processing-operations-which-require-dpia/"],
+"FR":["CNIL","https://www.cnil.fr/"],
+"frd":["cnil.fr","https://www.cnil.fr/sites/cnil/files/2023-09/referentiel_gestion_des_ressources_humaines.pdf#page=17"],
+"DE":["联邦及各州机关","https://www.bfdi.bund.de/"],
+"GR":["HDPA","https://www.dpa.gr/"],
+"HU":["NAIH","https://www.naih.hu/"],
+"IS":["Persónuvernd","https://www.personuvernd.is"],
+"IE":["DPC","https://www.dataprotection.ie/"],
+"ie":["dataprotection.ie","https://www.dataprotection.ie/en/organisations/know-your-obligations/data-protection-impact-assessments"],
+"IT":["Garante","https://www.garanteprivacy.it/"],
+"it":["garanteprivacy.it","https://www.garanteprivacy.it/documents/10160/0/ALLEGATO%2B1%2BElenco%2Bdelle%2Btipologie%2Bdi%2Btrattamenti%2Bsoggetti%2Bal%2Bmeccanismo%2Bdi%2Bcoerenza%2Bda%2Bsottoporre%2Ba%2Bvalutazione%2Bdi%2Bimpatto#page=1"],
+"LV":["DVI","https://www.dvi.gov.lv/"],
+"LI":["DSS","https://www.datenschutzstelle.li"],
+"LT":["VDAI","https://vdai.lrv.lt/"],
+"LU":["CNPD","https://www.cnpd.lu/"],
+"MT":["IDPC","https://www.idpc.org.mt/"],
+"NL":["AP","https://autoriteitpersoonsgegevens.nl/"],
+"nl":["autoriteitpersoonsgegevens.nl","https://autoriteitpersoonsgegevens.nl/themas/avg-privacy/praktisch-avg/data-protection-impact-assessment-dpia"],
+"NO":["Datatilsynet","https://www.datatilsynet.no"],
+"nord":["datatilsynet.no","https://www.datatilsynet.no/rettigheter-og-plikter/virksomhetenes-plikter/vurdering-av-personvernkonsekvenser/hvordan-gjennomfore-en-dpia/"],
+"PL":["UODO","https://uodo.gov.pl/"],
+"pl":["uodo.gov.pl","https://uodo.gov.pl/pl/598/3617"],
+"PT":["CNPD","https://www.cnpd.pt/"],
+"ptd:3":["cnpd.pt","https://www.cnpd.pt/organizacoes/outras-obrigacoes/avaliacao-de-impacto/"],
+"RO":["ANSPDCP","https://www.dataprotection.ro/"],
+"SK":["数据保护办公室","https://www.dataprotection.gov.sk/"],
+"SI":["IP","https://www.ip-rs.si/"],
+"ES":["AEPD","https://www.aepd.es/"],
+"es":["aepd.es","https://www.aepd.es/derechos-y-deberes/cumple-tus-deberes/medidas-de-cumplimiento/evaluaciones-de-impacto"],
+"SE":["IMY","https://www.imy.se/"],
+"sed":["imy.se","https://www.imy.se/verksamhet/dataskydd/det-har-galler-enligt-gdpr/konsekvensbedomning/nar-ska-en-konsekvensbedomning-genomforas/"],
+"feds":["hhs.gov","https://www.hhs.gov/hipaa/for-professionals/faq/what-is-the-difference-between-risk-analysis-and-risk-management-in-the-security-rule/index.html"],
+"co":["coag.gov","https://coag.gov/app/uploads/2023/03/FINAL-CLEAN-2023.03.15-Official-CPA-Rules.pdf#page=35"],
+"va":["law.lis.virginia.gov","https://law.lis.virginia.gov/vacode/title59.1/chapter53/section59.1-580/"],
+"ny2":["cga.ct.gov","https://cga.ct.gov/2026/sup/chap_743jj.htm"],
+"tx2":["texasattorneygeneral.gov","https://www.texasattorneygeneral.gov/consumer-protection/file-consumer-complaint/consumer-privacy-rights/texas-data-privacy-and-security-act"],
+"tx":["statutes.capitol.texas.gov","https://statutes.capitol.texas.gov/GetStatute.aspx?Code=BC&Date=12%2F31%2F2024&Value=541.101"],
+"dpo2":["pdpc.gov.sg","https://www.pdpc.gov.sg/-/media/Files/PDPC/PDF-Files/Advisory-Guidelines/AG-on-Key-Concepts/Advisory-Guidelines-on-Key-Concepts-in-the-PDPA-1-Oct-2021.pdf#page=151"],
+"my2:2":["pdp.gov.my","https://www.pdp.gov.my/en/faq/"],
+"ph:2":["privacy.gov.ph","https://privacy.gov.ph/reminder-on-mandatory-data-protection-officer-and-data-processing-system-registration/"],
+"ph:3":["privacy.gov.ph","https://privacy.gov.ph/wp-content/uploads/2023/05/Circular-2022-04-2.pdf#page=5"],
+"vn4":["thuvienphapluat.vn","https://thuvienphapluat.vn/van-ban/Bo-may-hanh-chinh/Luat-Bao-ve-du-lieu-ca-nhan-2025-so-91-2025-QH15-625628.aspx"],
+"th":["sth.sh","https://sth.sh/assets/documents/sth-source-pdpc-dpo-criteria-sec41-2566.pdf#page=3"],
+"bn":["pdp.aiti.gov.bn","https://pdp.aiti.gov.bn/media/jkfhk2ut/guide-for-appointment-of-data-protection-officers_version-1_4-june-2025.pdf#page=3"],
+"bn:1":["pdp.aiti.gov.bn","https://pdp.aiti.gov.bn/media/tndpduml/s-1_2025-e.pdf?v=20261125063902#page=6"],
+"kh":["data.opendevelopmentcambodia.net","https://data.opendevelopmentcambodia.net/en/laws_record/draft-personal-data-protection-law"],
+"la":["multilaw.com","https://www.multilaw.com/Multilaw/Multilaw/Data_Protection_Laws_Guide/DataProtection_Guide_Laos.aspx"],
+"mm:2":["dlapiperdataprotection.com","https://www.dlapiperdataprotection.com/?c=MM&t=law"],
+"tl:1":["dataguidance.com","https://www.dataguidance.com/jurisdiction/timor-leste"],
+"cnpia":["samr.gov.cn","https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_f374e8245320413181742e6d1baf4366.html"],
+"hk":["pcpd.org.hk","https://www.pcpd.org.hk/english/resources_centre/publications/files/PMP_guide_e.pdf#page=18"],
+"jp":["ppc.go.jp","https://www.ppc.go.jp/files/pdf/pia_promotion.pdf#page=9"],
+"kr":["pipc.go.kr","https://pipc.go.kr/eng/user/lgp/pbp/personalInformationImpactAssessment.do"],
+"kr2":["law.go.kr","https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1029332547"],
+"india":["meity.gov.in","https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf?v=20260928214002#page=9"],
+"inda":["meity.gov.in","https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf?v=20261026115834#page=24"],
+"au2":["oaic.gov.au","https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/government-agencies/australian-government-agencies-privacy-code/about-the-australian-government-agencies-privacy-code"],
+"nz2":["privacy.org.nz","https://www.privacy.org.nz/responsibilities/your-obligations/"],
+"nz3":["privacy.org.nz","https://www.privacy.org.nz/assets/New-order/Resources-/Publications/Guidance-resources/PIA/Privacy-Impact-Assessment-Toolkit-Part-2-PDF.pdf#page=3"],
+"qc":["legisquebec.gouv.qc.ca","https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf#page=10"],
+"br":["gov.br","https://www.gov.br/anpd/pt-br/canais_atendimento/agente-de-tratamento/relatorio-de-impacto-a-protecao-de-dados-pessoais-ripd"],
+"br2":["gov.br","https://www.gov.br/anpd/pt-br/acesso-a-informacao/institucional/atos-normativos/regulamentacoes_anpd/documentos/agente_de_tratamento_de_pequeno_porte___anonimizado___sem_seguranca_3__final_parte7.pdf#page=172"],
+"ae":["uaelegislation.gov.ae","https://www.uaelegislation.gov.ae/en/legislations/1972/download#page=23"],
+"countryAL":["idp.al","https://www.idp.al/wp-content/uploads/2025/04/Law-no.124-2024-DP.pdf#page=24"],
+"countryAD":["bopa.mca.ad","https://bopa.mca.ad/en/llei/29-2021"],
+"countryAM:3":["moj.am","https://www.moj.am/storage/uploads/Personal_data_protection_law_ENG_OFFICIAL.pdf#page=1"],
+"countryAZ:3":["coe.int","https://www.coe.int/en/web/data-protection/azerbaijan"],
+"countryAZ":["cis-legislation.com","https://cis-legislation.com/document.fwx?rgn=31412"],
+"countryBA:1":["fzs.ba","https://fzs.ba/wp-content/uploads/2026/01/Zakon-o-za%C5%A1titi-li%C4%8Dni-podataka-%E2%80%9ESl-glasnik-BiH%E2%80%9Cbroj-12-25.pdf#page=1"],
+"countryBY:2":["dlapiperdataprotection.com","https://www.dlapiperdataprotection.com/guide.pdf?c=BY#page=3"],
+"countryGE":["new.matsne.gov.ge","https://new.matsne.gov.ge/en/document/view/5827307"],
+"countryKZ:1":["kzprivacy.org","https://kzprivacy.org/en/notes/localisation/"],
+"countryXK":["akppm.rks-gov.net","https://akppm.rks-gov.net/wp-content/uploads/2026/11/LAW_NO._06_L_-082___ON_PROTECTION_OF_PERSONAL_DATA.pdf#page=22"],
+"countryMD:1":["caa.md","https://www.caa.md/sites/default/files/users-media/media-13/Cadrul%20Normativ/Legi%20%C8%99i%20HGRM/09%20RO.pdf#page=1"],
+"countryMD":["legi.md","https://legi.md/LP_195-2024"],
+"countryMC":["conseil-national.mc","https://www.conseil-national.mc/wp-content/uploads/2024/12/L-1565-Loi.pdf#page=1"],
+"countryME":["multilaw.com","https://www.multilaw.com/Multilaw/Multilaw/Data_Protection_Laws_Guide/DataProtection_Guide_Montenegro.aspx"],
+"countryMK":["cms.law","https://cms.law/en/int/expert-guides/cms-expert-guide-to-data-protection-and-cyber-security-laws/north-macedonia"],
+"countryRS:2":["natlex.ilo.org","https://natlex.ilo.org/dyn/natlex2/natlex2/files/download/109270/SRB-109270%20%28EN%29.pdf#page=43"],
+"countryRS:1":["iclg.com","https://iclg.com/practice-areas/data-protection-laws-and-regulations/serbia/"],
+"countryRU:3":["cis-legislation.com","https://cis-legislation.com/document.fwx?rgn=13749"],
+"countryRU:2":["b1.ru","https://b1.ru/local/assets/b1-doing-business-in-russia-2026.pdf#page=26"],
+"countrySM:2":["garanteprivacy.sm","https://www.garanteprivacy.sm/pub1/garante/en/normativa-e-regolamenti.html"],
+"countrySM:1":["dataguidance.com","https://www.dataguidance.com/sites/default/files/law_21_december_2018_no._171_en.pdf#page=1"],
+"countryUA":["cms.law","https://cms.law/en/int/expert-guides/cms-expert-guide-to-data-protection-and-cyber-security-laws/ukraine?format=pdf&v=30#page=2"],
+"countryVA":["vaticanstate.va","https://vaticanstate.va/phocadownload/leggi-decreti/normativa-generale/N.%20DCLVII.pdf#page=1"],
+"countryFO":["datatilsynet.dk","https://www.datatilsynet.dk/rigsfaellesskabet/behandling-af-personoplysninger-paa-faeroeerne"],
+"countryGI":["gra.gi","https://www.gra.gi/data-protection/data-protection-impact-assessment"],
+"imd":["legislation.gov.im","https://legislation.gov.im/cms/images/LEGISLATION/SUBORDINATE/2018/2018-0145/2018-0145_2.pdf#page=165"],
+"countryJE":["portal.jerseyoic.org","https://portal.jerseyoic.org/dpia"],
+"countryGG":["odpa.gg","https://www.odpa.gg/news/failure-committee-home-affairs-comply-data-subject-access-request-deadline"]
+};
+const markets={};
+for(const [code,name,region,authority,assessment,dpo,action,keys,keyword,tier] of [
+["AT","奥地利","欧盟 / EEA","DSB","按 GDPR 第35条先核适用范围、三类典型情形与总体高风险。另查当地必须评估、可免清单和部门法。","逐项核第37条公共机关、核心活动大规模定期系统监测、核心活动大规模特殊或犯罪数据。另核本地扩展及通知渠道。","如用员工评分安排班次，先区分议会事务与一般主管机关，再查 DSFA-V 与 DSFA-AV。",["AT","eu5","gd","dpo"],"DSFA Austria","EEA"],
+["BE","比利时","欧盟 / EEA","APD / GBA","按 GDPR 第35条先核适用范围、三类典型情形与总体高风险。另查当地必须评估、可免清单和部门法。","逐项核第37条公共机关、核心活动大规模定期系统监测、核心活动大规模特殊或犯罪数据。另核本地扩展及通知渠道。","门店联合会员画像要写明匹配来源，用法语或荷兰语查清单，并核共同控制分工。",["BE","eu5","gd","dpo"],"AIPD GEB Belgium","EEA"],
+["BG","保加利亚","欧盟 / EEA","CPDP","按 GDPR 第35条先核适用范围、三类典型情形与总体高风险。另查当地必须评估、可免清单和部门法。","逐项核第37条公共机关、核心活动大规模定期系统监测、核心活动大规模特殊或犯罪数据。另核本地扩展及通知渠道。","调取本地清单，说明摄像头是否跟踪可识别人员、场所和覆盖人数。",["BG","eu4","gd","dpo"],"Оценка на въздействието Bulgaria","EEA"],
+["HR","克罗地亚","欧盟 / EEA","AZOP","按 GDPR 第35条先核适用范围、三类典型情形与总体高风险。另查当地必须评估、可免清单和部门法。","逐项核第37条公共机关、核心活动大规模定期系统监测、核心活动大规模特殊或犯罪数据。另核本地扩展及通知渠道。","酒店门禁指纹先比对普通房卡，确认生物识别用途及本地清单。",["HR","eu4","gd","dpo"],"Procjena učinka Croatia","EEA"],
+["CY","塞浦路斯","欧盟 / EEA","数据保护专员","按 GDPR 第35条先核适用范围、三类典型情形与总体高风险。另查当地必须评估、可免清单和部门法。","逐项核第37条公共机关、核心活动大规模定期系统监测、核心活动大规模特殊或犯罪数据。另核本地扩展及通知渠道。","先分开住宿登记与客流追踪，核对视频区域、保存天数和本地强制清单。",["CY","eu4","gd","dpo"],"Εκτίμηση αντικτύπου Cyprus","EEA"],
+["CZ","捷克","欧盟 / EEA","ÚOOÚ","按 GDPR 第35条先核适用范围、三类典型情形与总体高风险。另查当地必须评估、可免清单和部门法。","逐项核第37条公共机关、核心活动大规模定期系统监测、核心活动大规模特殊或犯罪数据。另核本地扩展及通知渠道。","同时查必须评估和可免清单。留存适用条件逐项比对，功能变动重新判断。",["CZ","czd","eu5","gd","dpo"],"DPIA posouzení vlivu Czech Republic","EEA"],
+["DK","丹麦","欧盟 / EEA","Datatilsynet","按 GDPR 第35条先核适用范围、三类典型情形与总体高风险。另查当地必须评估、可免清单和部门法。","逐项核第37条公共机关、核心活动大规模定期系统监测、核心活动大规模特殊或犯罪数据。另核本地扩展及通知渠道。","学校应用先查儿童画像、第三方分析和市政采购要求，向校方索要处理说明。",["DK","eu4","gd","dpo"],"Konsekvensanalyse Denmark","EEA"],
+["EE","爱沙尼亚","欧盟 / EEA","AKI","按 GDPR 第35条先核适用范围、三类典型情形与总体高风险。另查当地必须评估、可免清单和部门法。","逐项核第37条公共机关、核心活动大规模定期系统监测、核心活动大规模特殊或犯罪数据。另核本地扩展及通知渠道。","区分身份验证和行为分析。核跨系统标识符能否把不同服务的记录拼在一起。",["EE","eu4","gd","dpo"],"Andmekaitsealane mõjuhinnang Estonia","EEA"],
+["FI","芬兰","欧盟 / EEA","数据保护专员办公室","按 GDPR 第35条先核适用范围、三类典型情形与总体高风险。另查当地必须评估、可免清单和部门法。","逐项核第37条公共机关、核心活动大规模定期系统监测、核心活动大规模特殊或犯罪数据。另核本地扩展及通知渠道。","对照影响评估清单，单列位置跟踪频次及雇员是否有实际拒绝空间。",["FI","fid","eu4","gd","dpo"],"Vaikutustenarviointi Finland","EEA"],
+["FR","法国","欧盟 / EEA","CNIL","按 GDPR 第35条先核适用范围、三类典型情形与总体高风险。另查当地必须评估、可免清单和部门法。","逐项核第37条公共机关、核心活动大规模定期系统监测、核心活动大规模特殊或犯罪数据。另核本地扩展及通知渠道。","同时核必须及豁免清单。员工持续监测与普通考勤分开。可用 CNIL PIA 做深入评估。",["FR","cnil:1","fra","eu4","gd","dpo"],"AIPD analyse impact France","EEA"],
+["DE","德国","欧盟 / EEA","联邦及各州机关","按 GDPR 第35条先核适用范围、三类典型情形与总体高风险。另查当地必须评估、可免清单和部门法。","逐项核第37条公共机关、核心活动大规模定期系统监测、核心活动大规模特殊或犯罪数据。另核本地扩展及通知渠道。","先按行业和州确定主管机关。BDSG §38 另核通常至少 20 人持续从事自动处理，或须做 DPIA 等不论人数情形。",["DE","de","dsk","eu4","gd","dpo"],"DSFA Datenschutzbeauftragter Germany","EEA"],
+["GR","希腊","欧盟 / EEA","HDPA","按 GDPR 第35条先核适用范围、三类典型情形与总体高风险。另查当地必须评估、可免清单和部门法。","逐项核第37条公共机关、核心活动大规模定期系统监测、核心活动大规模特殊或犯罪数据。另核本地扩展及通知渠道。","酒店大堂与客房通道画面分开，核监控范围、员工影响、告知和调阅权限。",["GR","eu4","gd","dpo"],"Εκτίμηση αντικτύπου Greece","EEA"],
+["HU","匈牙利","欧盟 / EEA","NAIH","按 GDPR 第35条先核适用范围、三类典型情形与总体高风险。另查当地必须评估、可免清单和部门法。","逐项核第37条公共机关、核心活动大规模定期系统监测、核心活动大规模特殊或犯罪数据。另核本地扩展及通知渠道。","车辆定位先比对下班停采与仅事件定位，记录员工代表意见和本地清单。",["HU","eu5","gd","dpo"],"Hatásvizsgálat Hungary","EEA"],
+["IS","冰岛","欧盟 / EEA","Persónuvernd","按 GDPR 第35条先核适用范围、三类典型情形与总体高风险。另查当地必须评估、可免清单和部门法。","逐项核第37条公共机关、核心活动大规模定期系统监测、核心活动大规模特殊或犯罪数据。另核本地扩展及通知渠道。","旅游服务地理轨迹先查规模、保存和旅客能否拒绝，与 EDPB 冰岛清单交叉核对。",["IS","eu4","gd","dpo"],"Mat á áhrifum Iceland","EEA"],
+["IE","爱尔兰","欧盟 / EEA","DPC","按 GDPR 第35条先核适用范围、三类典型情形与总体高风险。另查当地必须评估、可免清单和部门法。","逐项核第37条公共机关、核心活动大规模定期系统监测、核心活动大规模特殊或犯罪数据。另核本地扩展及通知渠道。","按 DPC 清单逐项筛查，跨多个成员国时先查实际决策地点和牵头机关。",["IE","ie","eu5","gd","dpo"],"DPIA Ireland","EEA"],
+["IT","意大利","欧盟 / EEA","Garante","按 GDPR 第35条先核适用范围、三类典型情形与总体高风险。另查当地必须评估、可免清单和部门法。","逐项核第37条公共机关、核心活动大规模定期系统监测、核心活动大规模特殊或犯罪数据。另核本地扩展及通知渠道。","对照 Garante 清单，拆分生产监控与雇员行为分析，另查劳动程序。",["IT","it","eu4","gd","dpo"],"Valutazione impatto Italy","EEA"],
+["LV","拉脱维亚","欧盟 / EEA","DVI","按 GDPR 第35条先核适用范围、三类典型情形与总体高风险。另查当地必须评估、可免清单和部门法。","逐项核第37条公共机关、核心活动大规模定期系统监测、核心活动大规模特殊或犯罪数据。另核本地扩展及通知渠道。","把监控录像与无需识别的统计分开，核位置、持续时间及公开区域条件。",["LV","eu4","gd","dpo"],"Novērtējums par ietekmi Latvia","EEA"],
+["LI","列支敦士登","欧盟 / EEA","DSS","按 GDPR 第35条先核适用范围、三类典型情形与总体高风险。另查当地必须评估、可免清单和部门法。","逐项核第37条公共机关、核心活动大规模定期系统监测、核心活动大规模特殊或犯罪数据。另核本地扩展及通知渠道。","金融客户反欺诈要核自动拒绝交易的后果、人工申诉通道和行业保密。",["LI","eu5","gd","dpo"],"Datenschutz-Folgenabschätzung Liechtenstein","EEA"],
+["LT","立陶宛","欧盟 / EEA","VDAI","按 GDPR 第35条先核适用范围、三类典型情形与总体高风险。另查当地必须评估、可免清单和部门法。","逐项核第37条公共机关、核心活动大规模定期系统监测、核心活动大规模特殊或犯罪数据。另核本地扩展及通知渠道。","核信贷评分与名单合并范围，保留人工干预记录并对照 VDAI 清单。",["LT","eu4","gd","dpo"],"Poveikio duomenų apsaugai Lithuania","EEA"],
+["LU","卢森堡","欧盟 / EEA","CNPD","按 GDPR 第35条先核适用范围、三类典型情形与总体高风险。另查当地必须评估、可免清单和部门法。","逐项核第37条公共机关、核心活动大规模定期系统监测、核心活动大规模特殊或犯罪数据。另核本地扩展及通知渠道。","核金融集团共享、专业保密与供应商运维。对照本地清单留存访问矩阵。",["LU","eu5","gd","dpo"],"AIPD Luxembourg","EEA"],
+["MT","马耳他","欧盟 / EEA","IDPC","按 GDPR 第35条先核适用范围、三类典型情形与总体高风险。另查当地必须评估、可免清单和部门法。","逐项核第37条公共机关、核心活动大规模定期系统监测、核心活动大规模特殊或犯罪数据。另核本地扩展及通知渠道。","线上平台拆开年龄核验、风控及广告跟踪，逐项核行业规则和 DPIA 清单。",["MT","eu4","gd","dpo"],"DPIA Malta","EEA"],
+["NL","荷兰","欧盟 / EEA","AP","按 GDPR 第35条先核适用范围、三类典型情形与总体高风险。另查当地必须评估、可免清单和部门法。","逐项核第37条公共机关、核心活动大规模定期系统监测、核心活动大规模特殊或犯罪数据。另核本地扩展及通知渠道。","对照 AP 强制清单，核设备是否长期在公共场所追踪个人和关联不同位置。",["NL","nl","eu4","gd","dpo"],"DPIA Netherlands","EEA"],
+["NO","挪威","欧盟 / EEA","Datatilsynet","按 GDPR 第35条先核适用范围、三类典型情形与总体高风险。另查当地必须评估、可免清单和部门法。","逐项核第37条公共机关、核心活动大规模定期系统监测、核心活动大规模特殊或犯罪数据。另核本地扩展及通知渠道。","先核位置追踪与员工控制措施的必要性，再按挪威清单检查高风险条件。",["NO","nord","eu4","gd","dpo"],"Vurdering av personvernkonsekvenser Norway","EEA"],
+["PL","波兰","欧盟 / EEA","UODO","按 GDPR 第35条先核适用范围、三类典型情形与总体高风险。另查当地必须评估、可免清单和部门法。","逐项核第37条公共机关、核心活动大规模定期系统监测、核心活动大规模特殊或犯罪数据。另核本地扩展及通知渠道。","逐行核对 UODO 清单的条件及示例，重点查员工评价与跨库合并。",["PL","pl","eu4","gd","dpo"],"Ocena skutków Poland","EEA"],
+["PT","葡萄牙","欧盟 / EEA","CNPD","按 GDPR 第35条先核适用范围、三类典型情形与总体高风险。另查当地必须评估、可免清单和部门法。","逐项核第37条公共机关、核心活动大规模定期系统监测、核心活动大规模特殊或犯罪数据。另核本地扩展及通知渠道。","围绕地理定位、雇员和弱势群体查当地强制清单，单独核处理依据。",["PT","ptd:3","eu4","gd","dpo"],"Avaliação de impacto Portugal","EEA"],
+["RO","罗马尼亚","欧盟 / EEA","ANSPDCP","按 GDPR 第35条先核适用范围、三类典型情形与总体高风险。另查当地必须评估、可免清单和部门法。","逐项核第37条公共机关、核心活动大规模定期系统监测、核心活动大规模特殊或犯罪数据。另核本地扩展及通知渠道。","核工位监控的替代方案和留存依据，确认工作人员获知及访问限制。",["RO","eu4","gd","dpo"],"Evaluarea impactului Romania","EEA"],
+["SK","斯洛伐克","欧盟 / EEA","数据保护办公室","按 GDPR 第35条先核适用范围、三类典型情形与总体高风险。另查当地必须评估、可免清单和部门法。","逐项核第37条公共机关、核心活动大规模定期系统监测、核心活动大规模特殊或犯罪数据。另核本地扩展及通知渠道。","把自动筛选求职者与辅助搜索区分开，核拒聘决定和人工复核。",["SK","eu5","gd","dpo"],"Posúdenie vplyvu Slovakia","EEA"],
+["SI","斯洛文尼亚","欧盟 / EEA","IP","按 GDPR 第35条先核适用范围、三类典型情形与总体高风险。另查当地必须评估、可免清单和部门法。","逐项核第37条公共机关、核心活动大规模定期系统监测、核心活动大规模特殊或犯罪数据。另核本地扩展及通知渠道。","门禁和访客登记分开建档，先核生物识别是否另受地方限制。",["SI","eu5","gd","dpo"],"Ocena učinka Slovenia","EEA"],
+["ES","西班牙","欧盟 / EEA","AEPD","按 GDPR 第35条先核适用范围、三类典型情形与总体高风险。另查当地必须评估、可免清单和部门法。","逐项核第37条公共机关、核心活动大规模定期系统监测、核心活动大规模特殊或犯罪数据。另核本地扩展及通知渠道。","用 AEPD 的 EIPD 指引核风险组合与当地清单，另查 LOPDGDD 第34条行业任命条件。",["ES","es","esd","eu4","gd","dpo"],"EIPD evaluación impacto Spain","EEA"],
+["SE","瑞典","欧盟 / EEA","IMY","按 GDPR 第35条先核适用范围、三类典型情形与总体高风险。另查当地必须评估、可免清单和部门法。","逐项核第37条公共机关、核心活动大规模定期系统监测、核心活动大规模特殊或犯罪数据。另核本地扩展及通知渠道。","拆分顾客与员工监控，核视野遮挡、音频默认状态和人工调阅理由。",["SE","sed","eu4","gd","dpo"],"Konsekvensbedömning Sweden","EEA"],
+["UK","英国","欧洲单列","ICO · UK GDPR","高风险处理前做 DPIA，包括重大自动决策、大规模敏感或犯罪数据、大规模系统监控公共区域。另查 ICO 清单、法例更新及豁免。","公共机构（法院司法活动例外）、核心活动大规模定期系统监测或大规模处理特殊类别及犯罪数据时核任命。英国代表另查。","按 ICO 步骤存评估和 DPO 意见。缓解后仍高风险，启动前咨询 ICO。另核英国跨境安排和登记费。",["uk","ico","ukd:1","gb"],"英国 UK GB United Kingdom","专项"],
+["CH","瑞士","欧洲单列","FDPIC · FADP 22–23","可能对人格或基本权利造成高风险时预先评估，特别核大规模敏感数据或系统监测大片公共区域。另查法定例外。","私营控制者可核符合条件的数据保护顾问。联邦机关另查，不能照搬欧盟任命门槛。","措施后仍高风险须在处理前咨询 FDPIC。私营控制者已咨询符合法定条件的顾问时查第23条第4款例外并留证。",["ch"],"Switzerland Swiss","专项"],
+["TR","土耳其","欧洲单列","KVKK · 第6698号法","未从通用法确认普遍适用的欧式 DPIA 程序。按活动做内部影响评估，另查敏感信息、行业和欧盟法独立适用性。","分开核 VERBİS 境内联系人、境外控制者代表与人员认证。未据此认定有通用 GDPR 式 DPO 任命义务。","开始前先核登记范围、豁免决定、代表文件和告知。区外传输另查第9条及申报手续。认证人员不能替企业完成登记。",["tur","tr","tr:1","tr3","tr2:3"],"Turkey Türkiye VERBIS","专项"],
+["US","美国 · 各州筛查","美国","联邦行业与州法双查","按消费者居住州、业务门槛、非营利或行业豁免、广告、出售、敏感数据和画像列清单。逐州比对。","先指派负责人。不要用统一 DPO 阈值。医疗等受监管主体另核 HIPAA 安全风险分析及责任安排。","下设加州、科罗拉多、弗吉尼亚、康涅狄格和得州入口。其他州保留待查，核生效日、评估更新、签署、报告和调取。",["feds","usca","co","va","ny2","tx2"],"USA United States 美国全部 州法","待核"],
+["CA","美国 · 加利福尼亚州","美国","CalPrivacy · 规则 §§7150–7157","先核 CCPA 适用性。出售或共享、特定敏感信息、重大决定中的自动化技术等逐项比对触发和例外。","核评估参与人、业务负责人和向监管方确认提交的签字权限。另查隐私权请求联系人。","2026年起新增适用活动先评估。此前已开始且持续的活动最晚2027年12月31日完成首次评估。首批规定信息最晚2028年4月1日提交，另按规则保存完整报告。",["usca","ca2"],"加州 California CPRA CCPA","专项"],
+["CO","美国 · 科罗拉多州","美国","CPA §6-1-1309 / Rule 8","对达到法定较高损害风险的处理做书面评估。核定向广告、出售、特定画像和敏感数据。","记录内部、外部参与者及决策人。单凭触发本项不能推定须任命 GDPR 式 DPO。","启动前比较收益和对个人的直接间接影响，留存措施和更新记录，准备按总检察长要求提供。",["co"],"Colorado","专项"],
+["VA","美国 · 弗吉尼亚州","美国","VCDPA §59.1-580","定向广告、出售、规定画像、敏感数据或其他较高损害风险活动分别评估。","由控制者记录评估。分清处理者协助及权利申请联络岗位。","保留收益、风险、去标识化和合理预期分析，核时间适用范围。相近业务合并须论证，备主管机关调取。",["va"],"Virginia","专项"],
+["CT","美国 · 康涅狄格州","美国","CTDPA · 州法修订文本","核适用门槛、较高风险活动及画像，按活动日期复核2026年修订的评估范围。","落实控制者的书面责任，单查相关行业岗位要求。","另核儿童或青少年及影响评估规定，列出适用日期与总检察长调取材料。",["ny2"],"Connecticut","专项"],
+["TX","美国 · 得克萨斯州","美国","TDPSA · Texas AG","核个人或家庭场景、主体豁免和小企业特别规则。按 §541.105 回查销售、广告、画像、敏感处理。","由业务负责人准备评估记录，另查本机构和行业是否要求专员。","核州法现行条文、请求响应及执法调取要求，留存豁免判断。",["tx2","tx"],"Texas 德州 得州","待核"],
+["SG","新加坡","东南亚","PDPC · PDPA","官方 DPIA 指引可用于新项目和重大变化。核适用例外及专项要求，不能推定每笔业务都要送审。","适用 PDPA 的组织须指定至少一名负责个人数据保护的人员，公开至少一名相关人员的业务联系方式。","落实负责人、数据清单和风险台账。按 PDPC 指引评估并留整改证据。有采购需求可查自愿 DPTM 与 SS 714:2025。",["sg4","pol","dpo2","sg6"],"Singapore DPTM","专项"],
+["MY","马来西亚","东南亚","JPDP · PDPA 与 DPIA 指南","按指南第7节，预计处理超过2万人，或敏感数据含金融信息超过1万人时开展。未达到也要评估定性风险。","DPO 单独核超过2万人、敏感含财务数据超过1万人、或需定期系统监测。核控制者与处理者各自范围。","保存人数计算依据、DPO 的定性筛查、管理层报告，任命后另核向专员通知的时限与登记凭证。",["my3","my2","my2:2"],"Malaysia","专项"],
+["ID","印度尼西亚","东南亚","PDP Law 27/2022 第34、53条","潜在高风险处理须评估，核重大自动决定、特定数据、大规模、系统监控、合并、新技术及限制权利等。","公共服务、大规模定期系统监测、核心活动大规模特定或犯罪数据分支分别查。按宪法法院 151/PUU 对连接词的解释，不要求全部同时成立。","先核控制者及处理者各自岗位义务。留存评估、任命和跨境机制，核配套细则。",["id2","id"],"Indonesia 印尼","专项"],
+["PH","菲律宾","东南亚","NPC · PIA 与登记","先核 Circular 2023-06 及 2026-01 第4节适用清单和过渡。包括高风险技术、行为追踪等。新系统在启用前安排 PIA。","指定合规负责人，DPO 与处理系统登记另核。250名雇员、至少1000名个人的敏感数据或风险等条件逐项看，不能作任命免除线。","PIC 负责，PIP 协助。留风险与 DPO 审阅及批准记录。2026-01 规定报纸刊登15个日历日后生效，须核刊登及过渡时间。",["ph3","ph:2","ph:3"],"Philippines","专项"],
+["VN","越南","东南亚","第91/2025/QH15号法及第356/2025号令","处理影响评估与跨境传输影响评估分两套。核主体、数据流向、第20至22条及例外，不只筛高风险。","核第33条人员、部门或服务安排及资格。按第38条逐项排查小微及初创过渡，敏感、大量或处理服务等会影响例外。","适用时从首日处理或首次跨境分别起算60日，向主管机关提交相应档案。先建档并核接收口、表格、更新义务。",["vn5","vns","vn3","vn4"],"Vietnam","专项"],
+["TH","泰国","东南亚","PDPC · PDPA 第41条","先做内部高风险评估，另核评估专项规则。未用任命触发条件替代强制 DPIA 依据。","核公告指定公权机关、因大量数据须定期监测，以及核心活动涉及第26条信息等分支。控制者及处理者分别判断。","查第41条配套通知及例外，核任命、联络公开、向办公室通知、境外传输和行业条件。",["thg","th3","th"],"Thailand","专项"],
+["BN","文莱","东南亚","AITI · PDPO 2025","按该令核组织范围和实施日期，先做内部评估，逐一排查特定处理依据的附加评估条件。","按 AITI 指引指定负责合规的人员并核对对外联系方式。","留任命、培训和投诉渠道证据，核分阶段生效和监管登记。",["bn","bn:1"],"Brunei","专项"],
+["KH","柬埔寨","东南亚","待核 · 草案与行业规则","所列资料含草案。先核有无正式公布和施行，再判 DPIA。","核本行业是否需当地负责人，草案不直接设为强制任务。","向当地律师索正式公报及过渡表，并查电商、通信与金融规定。",["kh"],"Cambodia","待核"],
+["LA","老挝","东南亚","待核 · 电子数据保护","先查电子数据分类、许可、跨境和行业规则。通用 DPIA 结论待核。","索当地主体责任及岗位条款。","准备电子数据清单和传输图，核本地批准及接收方安排。",["la"],"Laos","待核"],
+["MM","缅甸","东南亚","待核 · 电子交易与网络安全","按业务种类核电子交易、平台和网络安全要求，评估义务留待核法。","先确定响应负责人，再查本地登记及岗位要求。","记录系统覆盖地区、服务类型和存储地，索现行本地规则与许可条件。",["mm:2"],"Myanmar","待核"],
+["TL","东帝汶","东南亚","待核 · 当地法律检索","先核宪法隐私保障及通信、金融、医疗等部门规则。通用评估义务待核。","先设内部联系人，法定岗位和通知待核。","由当地律师补原文、效力日期及主管机关，不能从资料不足推出豁免。",["tl:1"],"Timor-Leste","待核"],
+["CN","中国大陆","其他市场","个人信息保护法第52、55、56条","敏感信息、自动化决策、委托、向其他处理者提供、公开、出境及其他重大影响等事项事前评估。","核达到国家网信部门规定数量的处理者是否须指定个人信息保护负责人，另查行业要求。","报告和记录至少保存三年。另核出境路径、例外及备案，不与欧洲文件混同。",["cnpia"],"China PIPIA","专项"],
+["HK","中国香港","其他市场","PCPD 私隐管理指引","对新系统或重大变更安排私隐影响评估。","核私隐管理岗位和行业守则。","保留风险分析、供应商管理和投诉响应记录，另核是否强制。",["hk"],"Hong Kong","专项"],
+["JP","日本","其他市场","PPC · PIA 资料","按 PPC 资料研究 PIA。涉及个人编号或公共事务另核特定评估制度。","查安全管理组织及行业要求。","核适用的编号、管理主体与对外公布程序。",["jp"],"Japan","专项"],
+["KR","韩国","其他市场","PIPA 第33条","达到条件的公共机构信息系统核强制影响评估及指定评估机构，商业项目另查。","依第31条另核隐私负责人、规模及资格。","核系统门槛、指定机构、评估报告与整改提交。",["kr","kr2"],"Korea","专项"],
+["IN","印度","其他市场","DPDP 法与2025年规则","特别核重要数据受托人指定、定期影响评估及分期生效日期。","被指定时核驻印度 DPO 及独立审计。","先核公告与实施时点，再排评估和审计，勿提前当作普遍义务。",["india","inda"],"India","专项"],
+["AU","澳大利亚","其他市场","OAIC · 政府机构准则","澳政府适用机构的高隐私风险项目先查 PIA，企业另核部门法。","核适用机构隐私官与治理分工。","核评估登记及公开目录，区分内部原件与公开摘要。",["au2"],"Australia","专项"],
+["NZ","新西兰","其他市场","隐私专员办公室","按官方工具包设范围、识别风险并记录控制。","核组织指定隐私官及职责。","保留决定与跟踪表，核是否有专项强制要求。",["nz2","nz3"],"New Zealand","专项"],
+["QC","加拿大 · 魁北克","其他市场","私营部门个人信息法 P-39.1","核涉及个人资料的信息系统或电子服务项目及向省外传送的评估。","确认最高负责人及书面委派，邀请隐私负责人参与。","调取第3.1、3.3及17条。省际、联邦与其他省另核。",["qc"],"Canada Quebec","专项"],
+["BR","巴西","其他市场","ANPD · RIPD","核高风险、监管要求及报告范围。","核 encarregado 和小型主体等例外。","按风险准备 RIPD，确认 ANPD 要求和交付方式。",["br","br2"],"Brazil","专项"],
+["AE","阿联酋","其他市场","联邦个人数据保护法","核高风险新技术、画像和敏感数据评估。","查法定任命条件与岗位独立性。","先分联邦、DIFC 和 ADGM，再核实施规定与行业例外。",["ae"],"Dubai UAE 迪拜","专项"],
+["AL","阿尔巴尼亚","欧洲及周边","第124/2024号法","高风险活动开始前核影响评估，已任命官员时征询意见。","查任命情形和事前咨询条件。","先索现行法与实施细则，确认主管机关、触发条件、办理时点及本地语言。按客户所在行业补查，未核清前仅作内部评估。",["countryAL"],"AL","待核"],
+["AD","安道尔","欧洲及周边","Llei 29/2021","核新技术和高风险处理、当地影响评估清单。","核公私机构适用条件、集团可达性及向 APDA 通知时限。","先索现行法与实施细则，确认主管机关、触发条件、办理时点及本地语言。按客户所在行业补查，未核清前仅作内部评估。",["countryAD"],"AD","待核"],
+["AM","亚美尼亚","欧洲及周边","司法部个人数据保护法文本","核特殊类别数据、跨境及监督机关条件，另查新修法。","区分政府与商业项目，勿将修法建议当成企业义务。","先索现行法与实施细则，确认主管机关、触发条件、办理时点及本地语言。按客户所在行业补查，未核清前仅作内部评估。",["countryAM:3"],"AM","待核"],
+["AZ","阿塞拜疆","欧洲及周边","个人数据法","先核系统登记和跨境条件，评估条款待回查。","核运营者、所有者和本地登记责任。","先索现行法与实施细则，确认主管机关、触发条件、办理时点及本地语言。按客户所在行业补查，未核清前仅作内部评估。",["countryAZ:3","countryAZ"],"AZ","待核"],
+["BA","波黑","欧洲及周边","2025年个人数据保护法","按新法复核高风险评估、适用日和过渡期。","调取主管机关关于 DPO 与咨询的现行指引。","先索现行法与实施细则，确认主管机关、触发条件、办理时点及本地语言。按客户所在行业补查，未核清前仅作内部评估。",["countryBA:1"],"BA","待核"],
+["BY","白俄罗斯","欧洲及周边","第99-Z号法","先核处理合法性、授权处理关系及出境。","查内部监督人员、组织措施和培训义务。","先索现行法与实施细则，确认主管机关、触发条件、办理时点及本地语言。按客户所在行业补查，未核清前仅作内部评估。",["countryBY:2"],"BY","待核"],
+["GE","格鲁吉亚","欧洲及周边","个人数据保护法第31条","高风险事前评估。核最新监管机构变动。","另核第33条适用主体及报告路径。","先索现行法与实施细则，确认主管机关、触发条件、办理时点及本地语言。按客户所在行业补查，未核清前仅作内部评估。",["countryGE"],"GE","待核"],
+["KZ","哈萨克斯坦","欧洲及周边","个人数据及保护法","先画数据库位置与境外访问路径，核本地化及同意。","查法人内部个人数据负责人及职责。","先索现行法与实施细则，确认主管机关、触发条件、办理时点及本地语言。按客户所在行业补查，未核清前仅作内部评估。",["countryKZ:1"],"KZ","待核"],
+["XK","科索沃","欧洲及周边","Law 06/L-082","核高风险评估、处理前咨询及主管机关清单。","已任命时征询 DPO，另查法定分支。","先索现行法与实施细则，确认主管机关、触发条件、办理时点及本地语言。按客户所在行业补查，未核清前仅作内部评估。",["countryXK"],"XK","待核"],
+["MD","摩尔多瓦","欧洲及周边","第195/2024号法","核2026年新法施行与衔接。逐个比对既有系统、新项目和评估清单。","就现行法定任命条件和报送机关取书面意见。","先索现行法与实施细则，确认主管机关、触发条件、办理时点及本地语言。按客户所在行业补查，未核清前仅作内部评估。",["countryMD:1","countryMD"],"MD","待核"],
+["MC","摩纳哥","欧洲及周边","Loi 1.565","区分高风险影响分析与特定授权，另核向境外提供数据。","查 DPO 任命和向 APDP 通知。","先索现行法与实施细则，确认主管机关、触发条件、办理时点及本地语言。按客户所在行业补查，未核清前仅作内部评估。",["countryMC"],"MC","待核"],
+["ME","黑山","欧洲及周边","当地法核验线索","核自动化档案登记、风险审查和修法进展。","查自动化档案负责人及相关员工人数例外。","先索现行法与实施细则，确认主管机关、触发条件、办理时点及本地语言。按客户所在行业补查，未核清前仅作内部评估。",["countryME"],"ME","待核"],
+["MK","北马其顿","欧洲及周边","个人数据保护法","按当地高风险条件核评估，残余风险高时查 APPD 咨询。","查法定岗位、通知及人员资格。","先索现行法与实施细则，确认主管机关、触发条件、办理时点及本地语言。按客户所在行业补查，未核清前仅作内部评估。",["countryMK"],"MK","待核"],
+["RS","塞尔维亚","欧洲及周边","个人数据保护法第54条起","高风险处理先评估，核主管机关清单及事前意见程序。","核公共机构及核心活动分支，记录独立性。","先索现行法与实施细则，确认主管机关、触发条件、办理时点及本地语言。按客户所在行业补查，未核清前仅作内部评估。",["countryRS:2","countryRS:1"],"RS","待核"],
+["RU","俄罗斯","欧洲及周边","联邦第152-ФЗ号法","优先核损害评估、数据库本地化、监管通知和境外提供。","核法人指定个人数据处理责任人的义务。","先索现行法与实施细则，确认主管机关、触发条件、办理时点及本地语言。按客户所在行业补查，未核清前仅作内部评估。",["countryRU:3","countryRU:2"],"RU","待核"],
+["SM","圣马力诺","欧洲及周边","第171/2018号法","从第36条核评估及后续咨询安排。","查 DPO 指定条件及与当地机关的沟通渠道。","先索现行法与实施细则，确认主管机关、触发条件、办理时点及本地语言。按客户所在行业补查，未核清前仅作内部评估。",["countrySM:2","countrySM:1"],"SM","待核"],
+["UA","乌克兰","欧洲及周边","个人数据保护法","特别风险处理先核向监察专员通知的独立义务。","核责任单位、联络人及通知变更。","先索现行法与实施细则，确认主管机关、触发条件、办理时点及本地语言。按客户所在行业补查，未核清前仅作内部评估。",["countryUA"],"UA","待核"],
+["VC","梵蒂冈城","欧洲及周边","第 DCLVII 号法令","核城国机构、外包关系和适用主体，勿套用意大利清单。","核机构指定的 DPO 与供应商配合渠道。","先索现行法与实施细则，确认主管机关、触发条件、办理时点及本地语言。按客户所在行业补查，未核清前仅作内部评估。",["countryVA"],"VC","待核"],
+["FO","法罗群岛","欧洲及周边","独立核法地区","区分丹麦本土与群岛适用法，核高风险评估。","向当地机关核岗位及联络义务。","先索现行法与实施细则，确认主管机关、触发条件、办理时点及本地语言。按客户所在行业补查，未核清前仅作内部评估。",["countryFO"],"FO","待核"],
+["GI","直布罗陀","欧洲及周边","GRA 专项指南","查本地高风险 DPIA 和事前咨询。","按本地法查岗位，勿直接沿用英国通知。","先索现行法与实施细则，确认主管机关、触发条件、办理时点及本地语言。按客户所在行业补查，未核清前仅作内部评估。",["countryGI"],"GI","待核"],
+["IM","马恩岛","欧洲及周边","Applied GDPR","核本地适用版本及评估条文。","核岛内监管联系人、例外及通知。","先索现行法与实施细则，确认主管机关、触发条件、办理时点及本地语言。按客户所在行业补查，未核清前仅作内部评估。",["imd"],"IM","待核"],
+["JE","泽西岛","欧洲及周边","JOIC 评估指引","打开本地 DPIA 工具筛查风险。","将本地登记和 DPO 资格分开。","先索现行法与实施细则，确认主管机关、触发条件、办理时点及本地语言。按客户所在行业补查，未核清前仅作内部评估。",["countryJE"],"JE","待核"],
+["GG","根西岛","欧洲及周边","ODPA 大规模处理指南","按规模与情境筛查，另查事前咨询。","核大规模指标是否同时影响岗位。","先索现行法与实施细则，确认主管机关、触发条件、办理时点及本地语言。按客户所在行业补查，未核清前仅作内部评估。",["countryGG"],"GG","待核"]
+])markets[code]={code,name,region,authority,assessment,dpo,action,keys,keyword,tier};
+
+'use strict';
+// One story, one decision and one work product per step. No client's records.
+const course=[
+ ['划定范围','要卖到法国，签单前就得交 DPIA 吗？','先画清谁在什么地方做什么。市场、产品名、服务器地址单独都不能决定。评估对象是一项具体处理活动。','产品经理圈出版本、功能、地点和首次使用真数据的日期。用模拟数据做早期演示。','查适用法、角色和任务边界。把试点、上线和二次训练拆开，写出哪些事实会改变结论。','拿酒店配送做例子。只用临时任务码送物品，和长期保存走廊录像训练模型，应分成两项。','项目范围单、责任分工和国家清单','新订单写着“进入法国”，当前能确定什么？','直接向 CNIL 备案','先核处理活动及适用条件',1,'地域是调查起点。先确认谁处理什么信息、为了什么目的。','gd eu3','A03'],
+ ['追踪数据','哪些信息要画进数据流？','从采集、使用、传出到销毁，逐个写明系统、能看的人和保存时间。临时读取、远程调阅也需要核实。','拿一条模拟订单沿设备、接口、后台、工单和备份走一遍。只存字段名与证据编号。','核控制者决定的目的与主要方式、受托指令及各方独立用途，识别新的接收主体。','派单系统只给设备任务码，售后却可能从截图读出房号。把截图路径单列。','带字段、系统、主体、国家、权限、期限的流程图','服务器在当地，境外服务商能远程看截图，下一步呢？','核对账号所属主体和能看到的字段','只记服务器所在国',0,'核部署地点和实际访问主体。跨境判断还需逐段核各方身份和适用法。','gd uk','A03'],
+ ['筛查 DPIA 与 DPO','什么时候必须评估？谁来做？','DPIA 是处理开始前识别对人影响并降低风险的工作。DPO 是独立提供意见、监督和联络的岗位。两者分开判断。','统计覆盖人数、频率、时长和人群，记录监控功能是否默认开启。','查第35条、当地清单和例外。再分别查第37条、成员国扩展和通知。受托者协助，控制者负责。','某连锁酒店计划在公众可进入的大堂持续、大规模跟踪访客。即使未任命 DPO，也应先查是否必须评估。','筛查结论、不开展理由或评估任务书、岗位意见','已经有 DPO，能跳过高风险评估吗？','可以','不能，仍按活动独立判断',1,'岗位不能替代评估。已指定 DPO 时，控制者开展评估应征求其意见。','gd dpia dpo','D01'],
+ ['论证必要性','可以收集，是否就得收集？','先核适用的处理依据，再问能否少收、晚收、早删、限制访问或完全不用个人数据。必要性和相称性要能说明。','做两次测试。一次保留原字段，一次改成短期令牌。比较送达、投诉处理和删除结果。','按每个目的核依据。特殊数据、犯罪数据和员工场景另核条件，审查告知、权利和跨境保障。','若设备只需任务号，长期保存完整房号须给出单独理由。改短保存期后还要查日志和备份。','原方案与替代方案对照、权益保障和意见记录','合同写着可以留存录像就足够吗？','仍要核依据、范围和更少侵入的办法','合同有字样即可',0,'合同不能单独解决对个人影响、留存期限和弱势群体的问题。','gd uk','D03'],
+ ['识别人的风险','风险怎么写才具体？','按“谁在什么条件下受到何种损害”记录。先估发生可能性和后果严重程度，再说明依据与不确定性。','取一条正常流程和一条故障流程，让现场、客服和信息安全人员分别指出异常。','从个人角度核对暴露、歧视、误拒、失去控制、寒蝉效应及救济困难。适当时征求相关个人或代表意见。','工单转发截屏含房号与姓名，授权外人员可能据此定位住客。公司罚款不能替代对住客的伤害分析。','每个危害一条风险、起因、人群、可能性和严重度','哪一个更适合写入风险台账？','企业品牌形象受损','就诊轨迹暴露，患者可能受到歧视',1,'描述个人的具体后果，才能判断什么措施真正改变风险。','gd cnil:1','D02'],
+ ['整改与复测','怎样证明措施有效？','为每项风险明确责任人、期限、改法、复测步骤和证据。只有计划时，剩余风险仍待核。','用合成账号提交一张含测试标记的工单。对比脱敏前后，并让无权角色尝试正常查看。','审查样本、失败分支及例外留存，写明措施后可能性、严重度、剩余风险和不同意见。','关闭截图上传后还要看旧附件和备份。技术人员提交配置版本和一次成功、一次拒绝的测试记录。','整改工单、复测证据、剩余风险与理由','供应商答应下周修，今天怎么记录？','计划中，复测与剩余风险待核','已通过',0,'承诺与实测分别留证。复测不通过就回到整改。','uk gd','D02'],
+ ['决定与咨询','谁签字，哪些情况要找监管机关？','由控制者负责决定并留痕。DPO 提供独立意见。律师可以组织评估、复核和起草，盖章不等于监管批准。','列清准备启用、暂缓和关闭的功能。给负责人看仍可能发生的损害和可替代方案。','适用 GDPR 且采取措施仍有高风险时，在处理前咨询主管机关。记录适用法、职责、措施、DPO 联系方式及评估，另查专项许可。','试点仍需持续识别访客且无法控制二次使用时，先停相关功能，再判断是否需咨询。','控制者决定、DPO 意见及分歧、咨询或暂缓记录','适用 GDPR，缓解后仍有高风险怎么办？','先运行再备案','暂停相关处理并启动事前咨询',1,'不能靠内部签字放行。可以重新设计并复评，仍有高风险则按第36条处理。','gd ico','D05'],
+ ['复审与背书','客户要一份合规证明，能给什么？','先问证明对象是具体处理、组织管理体系、人员能力还是合同义务。不同证据的范围不能互换。','提供脱敏摘要、适用版本、措施和复测索引。核对对方是否接受，再决定是否采购认证。','核认证方案、认可范围、发证机构、有效期和排除事项。登记版本变化、到期日和风险复审条件。','客户想知道配送数据是否出境。先交访问流向和测试摘要，单独确认其是否要求指定认证。','客户摘要、证据目录、合作范围和复查日','取得管理体系证书就能免 DPIA 吗？','仍逐项筛查，并核认证范围','所有业务自动豁免',0,'GDPR 认证自愿且不减轻责任。涉及范围、技术或风险变化要复评。','gd cert iso sg6','D02']
+];
+const examples=[
+ ['酒店配送','配送、故障诊断、训练模型分开。','住客、访客和员工','任务码 → 设备 → 远程工单 → 备份','截图泄露房号，住客行踪暴露','改用短期令牌并默认关闭截图。核日志、导出和删除结果。'],
+ ['医院送药','核送物是否必须知道药名或患者身份。','患者、陪护和医护','药房 → 调度系统 → 设备屏幕 → 维护日志','旁观者从屏幕推知病情','改用一次性取件码。复查通知、屏幕、失败重试及技术日志。'],
+ ['养老照护','区分跌倒告警与日常持续观察。','住户与护理人员','传感器 → 本地识别 → 护理站 → 家属端','误报造成干预，卧室影像外泄','限事件告警、分区遮挡、人工确认，检查断网与误报。'],
+ ['写字楼门禁','区分门禁核验与绩效追踪。','员工、临时访客','门禁 → 出入记录 → 管理后台','门禁记录被用来推断员工行为','比较访客码与人脸方案，核无生物识别通道及离职删除。'],
+ ['商场巡检','确认只检测障碍还是持续跟踪人脸。','访客、儿童和商户','摄像头 → 边缘处理 → 运营看板','跨店跟踪形成个人消费轨迹','禁用持久标识、缩小视野，查抓取和跨时段关联结果。'],
+ ['校园服务','区分送餐与学生日常行为分析。','学生、教师和监护人','预约端 → 调度 → 取件通知','同学可推断宿舍及作息，儿童难以拒绝','隐藏姓名与寝室号，核替代渠道、误领和监护人沟通。'],
+ ['外贸询价','只回复报价与广告再营销分别评估。','采购联系人','表单 → 邮箱 → CRM → 报价跟进','超范围共享邮箱造成骚扰或画像','分离营销开关，拒绝追踪后再提交，核对请求、收件及退订。'],
+ ['应用与 SaaS','区分提供服务、诊断和自用训练。','账户用户与租户管理员','客户端 → 云服务 → 日志 → 子处理者','支持人员能看见其他租户记录','用两个合成租户复核工单可见性、授权到期与日志删除。']
+];
+const badges=[
+ ['客户要证明一个功能','先提供删减后的评估摘要、数据流向、功能配置、复测记录及未决限制。客户确认接受标准后再报价。','gd'],
+ ['欧盟处理活动认证','在 EDPB 名录按国家、评估对象和范围找批准的机制，再向认可范围匹配的机构核资格、费用、审核及续期。第42条证书最长三年，可按条件续期。','cert gd'],
+ ['组织隐私管理体系','按 ISO/IEC 27701:2025 先圈定组织、场所和系统，做差距分析、制度落地、内审与管理评审，再核认证机构的认可范围和转换安排。','iso'],
+ ['新加坡 DPTM','查 IMDA 与 SS 714:2025 的适用对象，准备个人数据清单、问责、投诉及保护证据，向合适的认证机构核申请和监督安排。','sg6'],
+ ['委任 DPO 或采购当地法律服务','先核法定条件，再核资历、利益冲突、响应语言、独立汇报和通知。合同列交付物、报价、工期、数据访问边界、分包与退出。','dpo ukd:1'],
+ ['注册、备案或事前咨询','按国家页确认机关与时限。保存提交内容、授权、回执和后续要求。不要把收件回执宣传为认证。','gd ico tr']
+];
+
+'use strict';
+const glossary=[
+ ['DPIA 是什么，什么时候做','数据保护影响评估 PIA 为什么 触发 条件 要不要 什么时候 必须 谁做','在设计阶段筛查，可能对个人权利和自由造成高风险时，在开始相关处理前评估。看处理内容、必要性、个人风险和措施。仅在某国销售不能单独决定。',2,'gd dpia'],
+ ['刚签约，试点也要做吗','试用 测试 POC 真数据 最晚 时间','看什么时候开始处理真实个人数据。测试和试点也可能触发。可先用不含个人信息的合成样本，记录切换到真实数据的条件。',0,'gd'],
+ ['DPO 是谁，和律师有什么区别','数据保护官 任命 是否需要 独立 人数 人员 资质 岗位 外包 利益冲突','DPO 提供意见并监督，向最高管理层汇报，可按条件外聘。决定业务目的或主要方式的岗位有冲突风险。欧盟指定后公开联络方式并通知监管机关。律师执业资格不会自动构成任命。',2,'dpo gd'],
+ ['控制者、处理者和共同控制者','委托 受托 谁负责 controller processor 供应商 谁签字','谁决定为什么做、主要怎么做，谁承担控制者相应责任。按指令代为处理的服务商通常是处理者。双方共同决定时查共同控制。不同用途逐项核，合同名称不能替代事实。',0,'gd'],
+ ['个人数据和特殊类别怎么区分','敏感 人脸 生物识别 摄像头 录像 医疗 犯罪','能直接或间接关联个人的资料先入清单。普通图像不必然是特殊类别，若为唯一识别使用相应生物特征另核第9条。健康信息和犯罪数据分别核第9、10条。',1,'gd'],
+ ['去标识化就可以不管吗','匿名 假名化 加密 编号 令牌','留有对应表或能合理重新识别时仍按个人数据分析。核谁取得密钥、谁能拼接日志、重识别需要多少资源。',1,'gd'],
+ ['高风险的九个线索是什么','两项 两条 九项 高风险 标准 创新 儿童 监控 画像','评估评分、重大自动决定、系统监控、敏感或高度私人数据、大规模、合并数据、弱势人群、新技术、限制权利或服务。两项常提示需要评估，单项也可能触发。另核法律直列和当地清单。',2,'dpia gd'],
+ ['大规模有没有统一人数','多少人 规模 阈值 人数','欧盟按人数或比例、资料种类和数量、持续时间和地理范围判断。不要把德国任命人数或马来西亚门槛当作通用标准。',2,'dpo my3 de'],
+ ['DPA 指协议还是监管机关','委托合同 数据处理协议 第28条 处理者合同','签 DPA 通常指处理协议，约定指令、保密、安全、分包、协助和返还删除等。咨询 DPA 则可能指监管机关。先看上下文。',1,'gd'],
+ ['RoPA 有什么用','台账 处理活动记录 数据地图 第30条','逐项记目的、涉及人群、数据、接收方、传输、期限和安全等。可供评估引用，仍需另写风险、必要性和决定。',1,'gd'],
+ ['LIA 和 DPIA 有何区别','正当利益 合法 依据 同意 必要性 相称性','LIA 围绕正当利益核目的、必要性与利益平衡。DPIA 围绕可能对个人造成的高风险。可同时需要。完成评估不能创造合法依据。',3,'gd'],
+ ['SCC 和 TIA 何时另外做','ACC 跨境 合同 标准合同条款 传输影响评估 中国 远程 访问','先确认是否向不同主体跨境提供，再核充分性及适用传输机制。采用欧盟标准合同条款时查模块、当地法律与实践及补充措施。与整体活动风险分别记录，详看模板 E11。',1,'gd sccfaq'],
+ ['DPIA 要备案、认证或律师盖章吗','盖章 签字 认证 批准 监管 报送 备案 证书 签发 背书','通常由控制者保存 GDPR 评估，不能把律师签字当作批准。仍有高风险时查事前咨询。客户要证书时先界定证明对象。越南等市场另核提交要求。',6,'gd cert vn5'],
+ ['什么是事前咨询','高风险 咨询 第36条 监管机构 残余 风险','GDPR 下，采取措施仍有高风险，要在处理前咨询。交代角色、目的、方式、保障、评估、适用时的 DPO 联络等。咨询期间不要自行放行。',6,'gd ico'],
+ ['怎么写风险和剩余风险','风险分级 可能性 严重程度 评分 残余 风险 样例','先描述谁会怎样受害。分别估发生机会和后果，写判断依据。验证措施后重新估计，把仍未消除的损害交给决策人。数字只作排序参考。',4,'uk'],
+ ['如何证明已经整改','证据 验收 复测 测试 整改','留下版本、配置位置、测试身份类型、输入、预期与实测、失败分支、测试日期及保管人。工单关单或口头承诺不足以验证效果。',5,'uk'],
+ ['什么时候重做或更新','复审 复评 重大变化 到期 多个国家 复用','相似处理且风险相近时可核能否共同评估。新用途、接收方、识别能力、部署地点、泄露事件或风险变化时重新筛查。成员国额外规则仍须逐项核。',7,'gd'],
+ ['欧盟代表和 DPO 可以互换吗','代表 第27条 境外企业 GDPR 适用范围','代表负责在区内接受联络，按第3、27条查域外适用和例外。DPO 依据第37条另判。先分别列明职责、可达性及利益冲突。',2,'gd dpo'],
+ ['DPIA 报告最少写什么','模板 怎么写 步骤 报告 内容 要素 第35条','系统说明处理和目的、必要性与相称性、对个人的风险、拟采取的应对和证明合规的措施。补意见、复测、决定和复审触发条件。',3,'gd uk'],
+ ['怎样找第三方合作','合作 机构 背书 开展 外包 报价 证书','先问客户接受哪项标准、对象和有效期，再向机构索取获认可范围、验证链接、交付物、报价及续期安排。先共享删减摘要，原始底稿另核授权。',7,'cert iso'],
+ ['如果决定不做怎么办','豁免 不开展 免做 无需 例外','记清事实、筛查条款、当地清单及版本、未触发或适用例外的理由、负责人和复查条件。未知不能填否，变化时重筛。',2,'gd eu4'],
+ ['怎么征求意见','征询 个人 代表 员工 受影响 DPO 意见','已指定 DPO 时征询并记录对建议的处理。适当时听取个人或代表意见，考虑商业、公利益和安全保护。未征询需记录理由。',3,'gd uk'],
+ ['处理者怎样配合评估','供应商 拒绝 受托 数据流 分包 商业秘密','索系统边界、指令、分包链、日志期限、运维地和已有测试。可先用删减证明，未能核实的事项列入合同交付和上线限制。',1,'gd'],
+ ['没有找到当地规则，如何核实','找法源 不确定 外国 咨询 问题','先确认国家和行业，查法条及监管清单的实施日期、主管机关和例外。向当地律师发送具体处理路径、未决问题和所需书面交付，保留原文链接。',0,'eu3']
+];
+
+'use strict';
+const prompts=[
+ [['scope','这次核哪项功能','产品、版本、地点、处理目的、启用日期及不在范围内的功能'],['actors','谁作决定，谁按指令办','控制者、处理者、合作方和项目责任人'],['law','适用哪套规则，为什么','法条、有效日期、主体、行业、属地或域外联系与例外']],
+ [['flow','从哪里到哪里','谁的信息、来源、字段、数量、频率、系统、接收方、国家、远程访问'],['life','保存、备份和销毁','期限依据、删除动作、备份轮换、受托方和跨境安排'],['flowProof','核对了什么','流程图编号、配置版本或字段表、核对日期及仍未确认的路径']],
+ [['rule','筛查结论与理由','写出当地清单名称、版本与证据。做、暂缓或不做分别说明，不能用勾选取代论证'],['officer','负责人或 DPO 怎么安排','任命条件、资格、利益冲突、公开联系及通知。无需任命也写依据']],
+ [['basis','为什么可以处理','逐个目的对应依据，特殊条件另列。说明告知、权利、委托和传输安排'],['less','能否少用一点数据','比较至少一种替代方案，记录效果、必要性和对人的影响是否相称'],['voices','听过谁的意见','DPO、受影响的人或代表。写出采纳情况、分歧和未征求时的理由']],
+ [],[],
+ [['consult','有没有主管机关程序','咨询、备案、批准或无需办理的依据，负责人、期限及回执编号'],['limit','决定与限制','明确停用、整改或拟允许的范围，说明谁承担哪些后续任务。未决事项不得写成通过'],['signed','谁复核了哪一版','控制者决策人、日期、版本及意见索引。这里只登记，不能代签']],
+ [['review','何时重评','定期复查日期、负责人及新用途、范围扩大、供应商变化、投诉等触发点'],['proof','客户可以看到什么','脱敏范围、控制措施及证据编号。需要证书时列标准、对象、机构与有效期'],['partner','还要委托谁','未决问题、所需当地资格、交付件、预算、期限及可分享范围。无需外部合作时写理由']]
+];
+const checks={
+ listed:'当地规则或行业清单明确要求评估？',overall:'考虑整体情境，处理可能导致高风险？',localDpo:'当地任命规则另有要求且已触发？'
+};
+const signals=['评估或打分','重大自动决定','系统监控','高度私人或敏感数据','大规模处理','合并不同数据集','儿童、雇员等弱势群体','创新技术或组织方式','限制权利、服务或合同机会'];
+const hotkeys=['scoring','publicArea','special','scale','core','gov','monitor'];
+const riskPrompts=[
+ [['harm','谁会怎样受伤害','风险来源、会发生的事、对人的后果和现有保护'],['likelihood','发生机会'],['severity','后果程度'],['before','初始风险依据','频率、暴露范围、最坏后果、不确定性']],
+ [['measure','改什么','预防、检测与补救措施'],['owner','谁负责、何时完成','责任人及期限'],['retest','复测证据','日期、版本、步骤、预期和实际结果、证据编号'],['test','复测结果'],['afterChance','措施后发生机会'],['afterHarm','措施后后果程度'],['residual','剩余风险判断'],['why','判断理由','措施改变了什么，还有什么影响及不确定性']]
+];
+const tri={u:'待核实',yes:'是',no:'否'},levels={u:'待判断',low:'低',medium:'中',high:'高'};
+const riskOpts={likelihood:levels,severity:levels,afterChance:levels,afterHarm:levels,residual:levels,test:{u:'待复测',pass:'复测通过',fail:'未通过'}};
+const newRisk=()=>Object.fromEntries(riskPrompts.flat().map(([k])=>[k,riskOpts[k]?'u':'']));
+const draftLab=()=>({market:'',stage:0,notes:Object.fromEntries(prompts.flat().map(([k])=>[k,''])),answers:Object.fromEntries(Object.keys(checks).map(k=>[k,'u'])),signals:[],quiz:{},risks:[newRisk()],stale:false});
+function cleanStudio(x){
+ const out=draftLab();
+ const fail=()=>{throw Error('DPIA 项目字段无效，原项目保留')};
+ if(!x||typeof x.market!=='string'||x.market&&!has(markets,x.market)||!Number.isInteger(x.stage)||!course[x.stage]||typeof x.stale!=='boolean')fail();
+ for(const k of ['market','stage','stale'])out[k]=x[k];
+ const copy=(dest,src,opts={})=>{
+  for(const k in dest){
+   const v=src?.[k];if(typeof v!=='string'||v.length>1200||(opts[k]&&!has(opts[k],v)))fail();
+   dest[k]=v;
+  }return dest;
+ };
+ copy(out.notes,x.notes);copy(out.answers,x.answers,Object.fromEntries(Object.keys(checks).map(k=>[k,tri])));
+ if(!Array.isArray(x.signals)||new Set(x.signals).size!==x.signals.length||x.signals.some(i=>!Number.isInteger(i)||!signals[i]))fail();
+ out.signals=x.signals;
+ if(!Array.isArray(x.risks)||x.risks.length<1||x.risks.length>20)fail();
+ out.risks=x.risks.map(r=>copy(newRisk(),r,riskOpts));
+ if(!x.quiz||typeof x.quiz!=='object')fail();
+ for(const [k,v] of Object.entries(x.quiz)){
+  if(!/^[0-7]$/.test(k)||![0,1].includes(v))fail();
+  out.quiz[k]=v;
+ }
+ return out;
+}
+function countryQuestions(m){
+ const eu=m.tier==='EEA';
+ return [
+ ['一　刚进入市场就要交报告吗',eu?'先核 GDPR 第3条联系与行业，再看实际处理。销售地本身不足以决定。':'先核当地适用范围、主体、行业、生效与过渡期。另判是否也适用 GDPR。'],
+ ['二　先看哪些依据',m.authority+'。'+(eu?'GDPR 第35–39条，另核当地法律。查找词　'+m.keyword:'打开下方原件，区分法规、指南与检索线索。')],
+ ['三　何时启动影响评估',m.assessment],
+ ['四　怎样查事实',m.action],
+ ['五　如何整改复测','用模拟样本测最少数据、权限、留存和删除。逐条记影响、负责人、截止日、复测及剩余风险。'],
+ ['六　谁负责，DPO 怎么安排',m.dpo],
+ ['七　最晚何时处理',eu?'在相关处理开始前评估。缓解后仍高风险时先向主管机关咨询。风险改变时复审。':'试点前先查本地起算事件、期限、例外、过渡及后续更新。按上列本地说明核对，不套用欧盟时点。'],
+ ['八　要盖章、认证或报送吗',eu?'控制者负责并留档。通常无需例行提交，另查事前咨询、特定许可和行业要求。自愿认证不能代替评估。':'先核当地提交、登记、咨询或授权程序及回执。律师意见和自愿证书不能替代法定程序。']
+ ];
+}
+function diagnose(d,project){return assessLab(d,project||s)}
+function assessLab(d,s){
+ const m=markets[d.market],a=d.answers,eu=m?.tier==='EEA',high=s.scoring==='yes'||s.publicArea==='yes'||s.special==='yes'&&s.scale==='yes';
+ const dpo=s.gov==='yes'||s.monitor==='yes'||s.special==='yes'&&s.scale==='yes'&&s.core==='yes';
+ const unanswered=hotkeys.filter(k=>!(s.special==='no'&&['core','scale'].includes(k))&&s[k]==='u');
+ const direct=high?'命中 GDPR 第35条第3款的典型情形。若适用且无例外，处理前开展 DPIA。':'未识别到三类典型情形，仍核总体高风险与当地清单。';
+ const line=!m?'先选项目市场并核适用法。':a.listed==='yes'?'填报显示当地规则要求评估，立即按当地规定办理。':a.overall==='yes'?'可能高风险，启动评估并核当地程序。':eu&&high?direct:d.signals.length>=2?'已有多项风险线索，优先完整评估。':a.listed==='u'||a.overall==='u'||eu&&unanswered.length?'仍有待核问题，暂不作免评估判断。':'请记录筛查理由及例外，交当地负责人复核。';
+ const role=m?.code==='DE'&&high?'如属德国 BDSG 第38条范围且活动须做 DPIA，任命另有触发条件，不只看人数。':a.localDpo==='yes'?'已填报当地任命条件触发，核任命及通知。':eu&&dpo?'若 GDPR 适用，优先办理 DPO 任命并核例外。':eu?'复核第37条与当地扩展条件，不能只看评估结果。':m?.dpo||'按当地规则核实岗位。';
+ const issues=[];
+ const add=(i,k)=>issues.push({i,k});
+ if(!m)add(0,'确定项目市场');
+ if(m?.code==='DE'&&high&&a.localDpo==='no')add(2,'德国另核 BDSG 第38条，不以人数单独排除任命');
+ if(eu&&high&&a.overall==='no')add(2,'典型情形与整体风险回答不一致，请复核');
+ if(eu&&s.special==='no'&&(s.core==='yes'||s.scale==='yes'))add(2,'特殊数据与规模或核心活动回答矛盾，请更正');
+ if(m?.tier==='待核')add(0,'该市场仅有检索线索，请附现行规则及属地意见');
+ prompts.forEach((rows,i)=>rows.forEach(([k,v])=>{if(!d.notes[k].trim())add(i,v)}));
+ if(eu)unanswered.forEach(k=>add(2,questionsAll[k]));
+ for(const k of Object.keys(a))if(a[k]==='u')add(2,checks[k]);
+ d.risks.forEach((r,j)=>riskPrompts.forEach((sect,z)=>sect.forEach(([k,n])=>{
+  if(!r[k].trim()||riskOpts[k]&&r[k]==='u')add(4+z,'风险 '+(j+1)+' · '+n);
+ })));
+ const remaining=d.risks.some(r=>r.residual==='high');
+ const failed=d.risks.some(r=>r.test==='fail');
+ if(d.stale)add(6,'内容变更，请重新记录复核');
+ if(failed)add(5,'复测未通过，先整改再验证');
+ if(remaining)add(6,'剩余高风险，核事前咨询或停止该处理');
+ const verdict=remaining?(eu?'暂缓相关处理。若 GDPR 适用且仍有高风险，按第36条事前咨询。':'暂缓相关处理，按当地规则核咨询、报送或变更方案。'):failed?'复测未通过，先整改。':issues.length?'资料待补或待核，不作放行结论。':'已记录，交控制者核实并决定。';
+ return {line,role,issues,verdict,direct};
+}
+function labLines(d,s){
+ const m=markets[d.market],r=diagnose(d,s),rows=[['范围',(s.name||'未命名项目')+'　/　'+(m?.name||'市场待核')+'　/　内部工作稿，未核实的记录不能视为合规证明。'],['当前处理建议',[r.line,r.role,r.verdict,d.stale?'原复核已失效':''].filter(Boolean).join('\n')]];
+ const pair=(items,obj,opts={})=>items.map(([k,n])=>n+'　'+(opts[k]?.[obj[k]]||obj[k].trim()||'【待填】')).join('\n');
+ for(let i=0;i<course.length;i++){
+  if(i===4||i===5){d.risks.forEach((risk,j)=>rows.push([course[i][0]+' · 风险 '+(j+1),pair(riskPrompts[i-4],risk,riskOpts)]));continue}
+  let body=pair(prompts[i],d.notes);
+  if(i===2)body+='\n'+Object.entries(checks).map(([k,q])=>q+'　'+tri[d.answers[k]]).join('\n')+'\n已选线索　'+(d.signals.map(i=>signals[i]).join('、')||'暂无记录')+(m?.tier==='EEA'?'\n'+hotkeys.filter(k=>!(['core','scale'].includes(k)&&s.special==='no')).map(k=>questionsAll[k]+'　'+tri[s[k]]).join('\n'):'');
+  rows.push([(i+1)+'　'+course[i][0],body]);
+ }
+ if(m)rows.push(...countryQuestions(m),['参考入口 · 2026-12-13',m.keys.map(k=>authorities[k].join('　')).join('\n')]);
+ rows.push(['待办与未决事项',r.issues.map(x=>(x.i+1)+'　'+x.k).join('\n')||'请核原件、版本、职责和签署。']);
+ return rows;
+}
+function assessmentDoc(project,short=false){
+ const d=project.studio;
+ let lines=labLines(d,project);
+ if(short)lines=[...lines.slice(0,5),['筛查边界','本表仅供判断是否启动。确认适用法、例外、DPO 安排和重新筛查条件，未核清时不得凭本表免评估。'],...lines.filter(([k])=>k.startsWith('参考入口'))];
+ return {id:short?'D01':'D02',group:templateById('D02').group,name:short?'影响评估与岗位筛查记录':'个人数据影响评估及行动记录',handoff:true,lines,links:[],when:'内部使用。',how:'请核适用法、事实和复测记录。',law:'按当地制度复核，不能替代法定程序。'};
+}
+function reportDPIA(short=false){
+ const t=assessmentDoc(s,short);
+ download(wordDoc(t,s),t.name+'.docx','application/vnd.openxmlformats-officedocument.wordprocessingml.document',true);
+}
+
+'use strict';
+function workedExample(){
+ const d=draftLab();d.market='FR';
+ Object.assign(d.notes,{
+ scope:'教学假设 · 法国某连锁酒店拟在 36 家门店大堂部署配送机器人。只评估持续记录访客影像用于排障的功能。日志再训练另案。拟用真实数据前先评估。',
+ actors:'酒店集团决定记录目的和范围，服务商仅按书面指令维护。若服务商独自留样训练，另行核定角色与依据。',
+ law:'假设法国机构活动适用 GDPR。核第35条第3款(c)、第36、37条和 CNIL 清单。另查当地视频、劳动及场所许可。示例没有取得许可。',
+ flow:'公开大堂访客及员工 → 摄像头连续采集影像 → 本地设备 → 工单附件 → 限定维修席位。假设全天监测、每店日均数百人。人数为练习设定。',
+ life:'原提案保留完整影像 30 天，理由不足。拟只留故障代码，关闭原图和云端备份。核外包账号和跨境访问后另作决定。',
+ flowProof:'教学索引 EX-F01 数据流示意、EX-C02 合成工单。无真实住客记录。',
+ rule:'按题设已达到大规模系统监控公众可进入区域，完整评估须先于实施。查当地清单只作补充。尚未排除专门许可。',
+ officer:'分别核酒店与维护方的核心活动及任命义务。不能因大堂监控触发评估就推定客房经营的核心业务是监控。题设酒店已有 DPO，已征询。',
+ basis:'拟核正当利益与利益平衡。目前未证明录像必要性。需另备显著提示、详细告知、查阅与反对入口、受托协议和留存规则。不得按此提案直接运行。',
+ less:'用无图错误码可处理多数故障。建议先取消常态录像，只有无法重现的故障才论证个别、限时、遮挡的采集。新方案另测。',
+ voices:'模拟 DPO 建议取消全时记录。模拟前台员工反对保留人脸。采纳停用建议，待访客代表意见及替代方案测试。',
+ consult:'旧方案停止。若仍拟开展且采取措施后仍有高风险，处理前按第36条咨询主管机关。当前未提交、无监管回执。',
+ limit:'不开放真实旅客录像。只允许隔离环境合成测试。重启条件为新方案复评、权限复测、法源核实和控制者书面决定。',
+ signed:'模拟控制者项目负责人 · 教学版 01 · 2026-12-13 · 仅记录暂缓决定。',
+ review:'演示排期 2026-12-20 由产品与隐私负责人复查。新增远程访问、训练或场所变化即重新筛查。',
+ proof:'可给采购方一页删减说明，写明停用的功能和已测版本。不得对外称已获认证。',
+ partner:'请法国律师核场所监控与劳动程序，明确许可时点及材料。仅交脱敏数据流和待核问题，先约定工作范围及费用。'
+ });
+ d.signals=[2,4,6];d.answers={listed:'u',overall:'yes',localDpo:'u'};
+ d.risks=[{harm:'支持人员转发原始截图，持有者可据此定位住客。',likelihood:'high',severity:'high',before:'覆盖多店并连续采集，所有工单都可能复制附件。',measure:'遮挡人脸与房号，关闭默认截图并缩小权限。',owner:'运维负责人 · 试点前完成',retest:'演示 EX-T03，2026-12-13。使用合成画面，普通查看已遮挡，历史导出样本仍见原图。',test:'fail',afterChance:'medium',afterHarm:'high',residual:'high',why:'旧导出路径仍复现。暂停原方案，清理历史副本并重新测。'},
+ {harm:'员工手机通知显示客户姓名，旁人能看到住宿信息。',likelihood:'medium',severity:'high',before:'工单通知会在锁屏重复出现。',measure:'锁屏只显示任务码，登录后按角色显示详情。',owner:'客户端负责人 · 模拟版 01',retest:'演示 EX-T04，合成账号收到消息，只见任务码。无权限账号打不开详情。',test:'pass',afterChance:'low',afterHarm:'medium',residual:'low',why:'两条测试路径均不显示姓名。仍需每次升级后回归。'}];
+ return d;
+}
+function marketText(list){
+ const out=['DataPass · 各地影响评估与岗位核查 · 2026-12-13','按项目实际适用法核对。待核仅提供检索线索。链接按核对日记录，非实时更新。'];
+ for(const m of list)out.push('\n# '+m.name+' · '+m.tier,...countryQuestions(m).map(([q,a])=>q+'\n'+a),...m.keys.map(k=>authorities[k].join('　')));
+ return out.join('\r\n\r\n');
+}
+function studioBundle(){
+ const files={},all=Object.values(markets);
+ files['00 从哪开始.txt']=fflate.strToU8('\uFEFF先读 01 的法国酒店演练。按 02 查市场，按 03 完成筛查和岗位核对。需要完整评估再用 04，残余高风险另核 05。完整课程、逐项填写和保存请用 index.html。示例纯属虚构，请勿交客户充当实际证明。\\r\\n参考 CNIL PIA、英国 ICO 步骤和 EDPB 指引。均为独立起草的内部工作稿。'.replace(/\\r\\n/g,'\r\n'));
+ const example={};example.name='教学案例 · 法国酒店配送与排障';example.studio=workedExample();
+ Object.assign(example,{publicArea:'yes',special:'no',scoring:'no',gov:'no',monitor:'u'});
+ files['01 教学案例 法国酒店排障.docx']=wordDoc(assessmentDoc(example),null);
+ files['02 各市场八问及来源.txt']=fflate.strToU8('\uFEFF'+marketText(all));
+ for(const [id,file] of [['D01','03 评估筛查'],['D02','04 影响评估报告'],['D05','05 事前咨询']])files[file+'.docx']=wordDoc(templateById(id),null);
+ files['06 合作与背书.txt']=fflate.strToU8('\uFEFF'+badges.map(([t,b,keys])=>[t,b,...keys.split(' ').map(k=>authorities[k].join('　'))].join('\r\n')).join('\r\n\r\n'));
+ return archiveDocs(files,0,null);
+}
+
+'use strict';
+const labInitial=()=>({tab:'home',stage:0,lesson:0,country:'',query:'',region:'',example:0,lookup:''});
+let lab=labInitial();
+const labTabs={home:'从零学习',map:'查国家',work:'做评估',search:'搜索 / 提问',trust:'认证与合作'};
+const citeList=keys=>'<div class="lab-links">'+[...new Set(typeof keys==='string'?keys.split(' '):keys)].map(k=>anchor(authorities[k][1],authorities[k][0])).join('')+'</div>';
+const labButton=(a,n,c='border')=>btn('lab-'+a,n,c);
+const num=i=>String(i+1).padStart(2,'0');
+function syncLab(){
+ s.studio??=draftLab();
+ if(lab.tab==='work')s.studio.stage=lab.stage;
+}
+function tour(d){
+ const n=course.filter((x,i)=>d.quiz[i]===x[10]).length;
+ return `<div class="lesson-grid"><aside class="lab-menu"><strong>已答对 ${n} / 8 题</strong><progress value="${n}" max="8"></progress>
+ ${course.map(([title],i)=>labButton('lesson-'+i,(d.quiz[i]===course[i][10]?'✓ ':num(i)+'　')+title,lab.lesson===i?'active':'')).join('')}</aside><div>
+ ${lesson(d,lab.lesson)}
+ <section><h2>换个场景看一遍</h2><p>下面是虚构的访谈示范。选一个场景查看，填写前请用实际情况替换。</p>
+ <div class="lab-actions">${examples.map(([title],i)=>labButton('example-'+i,title,lab.example===i?'active':'border')).join('')}</div>
+ <div class="lab-soft">${examples[lab.example].slice(1).map((v,i)=>`<p><b>${['先问','影响谁','数据流','具体风险','怎么验证'][i]}　</b>${v}</p>`).join('')}</div>
+ ${labButton('sample','用这个场景练习','primary')}<small>会新建带演示标记的练习。已有工作可先保存。</small></section></div></div>`;
+}
+function lesson(d,i){
+ const [title,q,answer,company,lawyer,story,result,test,a,b,right,why,links,id]=course[i],choice=d.quiz[i];
+ return `<section class="lesson-content"><div class="kicker">第 ${num(i)} 课　 /　${title}</div><h2>${q}</h2><p>${answer}</p>
+ <div class="lab-soft"><strong>举个例子</strong><p>${story}</p></div>
+ <div class="two-tips"><div><b>企业先做</b><p>${company}</p></div><div><b>律师再核</b><p>${lawyer}</p></div></div>
+ <p><b>这一步要交出　</b>${result}</p>
+ <div class="practice"><b>随堂练习　${test}</b><div class="lab-actions">${[a,b].map((v,j)=>labButton('answer-'+j,v,choice===j?'active':'border')).join('')}</div>
+ ${choice===undefined?'':`<p role="status"><strong>${choice===right?'回答正确':'再想一想'}</strong>　${why}</p>`}</div>
+ <div class="between">${labButton('stage-'+i,'去填这一步') }${labButton('form-'+id,'看 '+id+' 模板','link')}${labButton(i<7?'lesson-'+(i+1):'work',i<7?'下一课 →':'回到评估','primary')}</div>
+ ${citeList(links)}</section>`;
+}
+const normalize=x=>x.toLowerCase().replace(/[\s?？。，､、!！/·-]/g,'');
+function marketHits(q,filter=''){
+ const v=normalize(q);
+ return Object.values(markets).filter(m=>(!filter||m.region===filter)&&(!v||[m.name,m.code,m.keyword,m.authority,m.region].some(x=>normalize(x).includes(v))));
+}
+function marketList(){
+ const list=marketHits(lab.lookup,lab.region);
+ return `<p>找到 ${list.length} 个入口</p><div class="market-grid">${list.map(m=>labButton('country-'+m.code,`<b>${m.name}</b><small>${m.region} · ${m.tier==='EEA'?'共同规则':m.tier}</small>`)).join('')||'没有匹配。请换用国家全名、州名或重置区域。'}</div>`;
+}
+function mapPage(d){
+ const m=markets[lab.country];
+ if(m)return `<section><div class="between">${labButton('map','← 全部市场','link')}<small>2026-12-13　/　${m.region}</small></div><h2>${m.name} · 逐国八问</h2>
+ <p>${m.authority}</p><div class="lab-actions">${labButton('apply-'+m.code,d.market===m.code?'继续本地评估':'选作评估市场','primary')}${labButton('export','下载这张国家卡')}</div>
+ ${m.tier==='待核'?'<p class="lab-warn">检索入口，尚缺完整现行法核验。请向属地人员取得适用条文、例外、生效日和办理要求。</p>':m.tier==='EEA'?'<p class="lab-soft">共同规则加本地核查提示。主管机关名录与历史清单仅作定位，须再查当地最新版。</p>':'<p class="lab-soft">按下列专项核查，另查最新修订、行业和主体例外。</p>'}
+ ${countryQuestions(m).map(([q,a])=>`<div class="qa"><b>${q}</b><p>${a}</p></div>`).join('')}
+ <h3>查原件</h3>${citeList(m.keys)}<small>外部资料点击后联网打开。域名、有效版本及主管机关受理范围须复核。</small></section>`;
+ return `<section><div class="between"><h2>按落地市场查要求</h2>${labButton('all','下载全部国家卡')}</div>
+ <p>先选市场，再核实际业务。美国按州分列。EEA 使用共同规则与本地检索提示，待核市场保留需问当地律师的问题。</p>
+ <div class="grid"><label>国家、州或代码<input type="search" id="country-q" value="${esc(lab.lookup)}" placeholder="例如 德国、加州、越南、SG"></label>
+ <label>区域<select id="region">${optionsHtml(Object.fromEntries(['',...new Set(Object.values(markets).map(m=>m.region))].map(k=>[k,k||'所有区域'])),lab.region)}</select></label></div>
+ <div id="market-results">${marketList()}</div></section>`;
+}
+function matches(){
+ const v=normalize(lab.query);
+ if(!v)return `<p>试着问</p><div class="lab-actions">${['法国什么时候做 DPIA','DPO 和律师有什么区别','越南要备案吗','客户要认证怎么办','风险怎么写','谁签字'].map((q,i)=>labButton('ask-'+i,q)).join('')}</div><p>知识目录</p>`+glossary.map(answerRow).join('');
+ const country=Object.values(markets).filter(m=>[m.name,m.name.split(' · ').pop(),...m.keyword.split(' ').filter(t=>['加州','印尼','德州','迪拜','得州'].includes(t))].some(x=>v.includes(normalize(x)))||v===m.code.toLowerCase()||v===normalize(m.keyword)||m.keyword.toLowerCase().split(' ').includes(v));
+ const str=v.replace(/请问|如何|怎么|需要|什么|企业|可以|要求|是否|这个|我们|应该|的|吗|做|了/g,'');
+ const rank=glossary.map(([q,t],i)=>{
+  const full=normalize(q+t),parts=t.toLowerCase().split(' ');
+  let pts=parts.reduce((r,x)=>r+(v.includes(x)?x.length*2:0),0)+(v.includes(normalize(q))?50:0);
+  if(str.length>1&&full.includes(str))pts+=12;
+  for(let j=1;j<str.length;j++)if(full.includes(str.slice(j-1,j+1)))pts+=1;
+  return {i,pts};
+ }).filter(o=>o.pts>=2).sort((a,b)=>b.pts-a.pts).slice(0,5);
+ const countries=country.slice(0,8).map(m=>`<div class="qa"><b>${m.name} · ${m.authority}</b><p>${/dpo|任命|保护官/.test(v)?m.dpo:m.assessment}</p><p>${m.action}</p>${labButton('country-'+m.code,'看完整八问和来源')}</div>`).join('');
+ const body=rank.map(({i})=>answerRow(glossary[i],i)).join('');
+ return countries+(countries&&body?'<h3>通用知识 · 先核适用法</h3>':'')+body||'<p class="lab-warn">知识库暂未收录这个问题。试试国家名或关键词。需要属地复核时，可在第 8 步记录问题。</p>'+labButton('stage-7','登记待核问题');
+}
+function answerRow([q,t,a,i,keys]){
+ return `<div class="qa"><b>${q}</b><p>${a}</p><div class="between">${labButton('lesson-'+i,'学第 '+(i+1)+' 课','link')}${labButton('stage-'+i,'去写底稿','link')}</div>${citeList(keys)}</div>`;
+}
+function searchPage(){
+ return `<section><h2>想先弄清什么？</h2><p>离线匹配已核对的问答和市场资料。输入问题就能查，不发送你的底稿。通用法律问答以 GDPR 为主。</p><label>问题或关键词<input id="ask" autocomplete="off" type="search" value="${esc(lab.query)}" placeholder="例如　越南要备案吗？DPO 是谁？"></label>
+ <div class="between">${labButton('clear','清空','link')}${labButton('find','查找答案','primary')}</div><div id="answers" aria-live="polite">${matches()}</div></section>`;
+}
+function trust(){
+ return `<section><h2>先确定客户接受什么证明</h2><p>向客户索取招标条款、适用主体和接受的证据形式。按对象选路径，避免承诺“通过 DPIA 认证”。</p>
+ ${badges.map(([q,a,k])=>`<div class="qa"><b>${q}</b><p>${a}</p>${citeList(k)}</div>`).join('')}
+ <div class="lab-actions">${labButton('stage-7','起草交付与合作范围','primary')}${labButton('partner','下载合作询问清单')}</div></section>`;
+}
+function labRender(){
+ const d=s.studio;
+ return `<div class="lab"><div class="between lab-heading"><div><div class="kicker">数据保护影响评估　 /　${esc(s.name||'当前项目')}</div><h1>${labTabs[lab.tab]}</h1></div>
+ <div class="lab-actions">${labButton('bundle','下载案例与空白表')}${labButton('role',lawyer()?'律师视角 · 切至企业':'企业视角 · 切至律师')}${labButton('report','导出评估 Word','primary')}</div></div>
+ <div class="lab-tabs">${Object.entries(labTabs).map(([k,v])=>labButton(k,v,lab.tab===k?'active':'')).join('')}</div>
+ ${{home:()=>tour(d),map:()=>mapPage(d),work:()=>assessmentPage(d),search:searchPage,trust}[lab.tab]()}</div>`;
+}
+function renderLab(){syncLab();$('app').innerHTML=labRender()}
+
+'use strict';
+function stepFields(pairs,values,j){
+ return pairs.map(([k,n,h])=>{
+  const attr=`data-note="${k}" ${j==null?'':'data-risk="'+j+'"'}`;
+  return `<label>${n}${riskOpts[k]?`<select ${attr}>${optionsHtml(riskOpts[k],values[k])}</select>`:`<textarea rows="2" ${attr} maxlength="1200" placeholder="${h}">${esc(values[k])}</textarea>`}</label>`;
+ }).join('');
+}
+function labRisk(d,i){
+ return d.risks.map((r,j)=>`<fieldset><legend>风险 ${j+1}</legend>${i===5?`<p>${esc(r.harm||'先回到第 5 步描述对人的损害。')}</p>`:''}
+ ${stepFields(riskPrompts[i-4],r,j)}${d.risks.length>1?labButton('remove-'+j,'删除这一条','link'):''}</fieldset>`).join('')+labButton('add','＋ 再记一条风险');
+}
+function screenFields(d,m){
+ return `<div class="screen">
+ ${m?.tier==='EEA'?`<p>以下问题和「分步填报」共用答案，请按同一项活动填写。第35、37条分别筛查。</p>${hotkeys.map(k=>`<label>${questionsAll[k]}<select data-base="${k}">${optionsHtml(tri,s[k])}</select></label>`).join('')}`:'<p>按市场原文核对问题。此处不会把欧盟触发规则直接套到其他市场。</p>'}
+ ${Object.entries(checks).map(([k,v])=>`<label>${v}<select data-local-rule="${k}">${optionsHtml(tri,d.answers[k])}</select></label>`).join('')}</div>
+ <h3>高风险线索</h3><p>以下九项用于访谈。欧盟指引下两项常提示需要评估，单项也可能触发。没勾选只代表尚未记入。</p>
+ <div class="signal-list">${signals.map((n,i)=>`<label><input type="checkbox" data-signal="${i}" ${d.signals.includes(i)?'checked':''}>${n}</label>`).join('')}</div>
+ <div id="diagnosis" class="lab-soft">${diagnosisText(d)}</div>${labButton('screen','只导出筛查 Word')}`;
+}
+function diagnosisText(d){
+ const r=diagnose(d);
+ return `<b>是否启动评估</b><p>${r.line}</p><b>DPO 单独判断</b><p>${r.role}</p>`;
+}
+function statusPane(d){
+ const r=diagnose(d);
+ return `<b>${r.verdict}</b><p>待处理 ${r.issues.length} 项。仅检查填报情况与明确的风险信号，不评判证据真伪。</p>
+ ${d.stale?'<p class="lab-warn">原复核已失效。内容有变化，旧记录仅供追溯。请复核后在第 7 步更新复核人、日期和版本。</p>':''}
+ <details><summary>查看全部缺口并跳转</summary>${r.issues.map(x=>labButton('stage-'+x.i,(x.i+1)+'　'+x.k,'link')).join('<br>')||'未发现空项，仍需核实。'}</details>`;
+}
+function assessmentPage(d){
+ const i=lab.stage,c=course[i],m=markets[d.market];
+ return `<div class="lesson-grid"><aside class="lab-menu"><strong>一项活动 · 一个市场</strong>
+ ${course.map(([title],j)=>labButton('stage-'+j,num(j)+'　'+title,i===j?'active':'')).join('')}
+ ${labButton('report','导出评估 Word','border')}${labButton('todo','下载待办清单','border')}</aside><div>
+ <section class="lab-fields"><div class="between"><div class="kicker">第 ${i+1} / 8 步　·　${lawyer()?'律师复核':'企业填报'}</div>${labButton('lesson-'+i,'不会填？看本课','link')}</div>
+ <h2>${c[0]}</h2><p>${c[lawyer()?4:3]}</p><div class="lab-soft"><b>本步交付　</b>${c[5]}</div>
+ ${i===0?`<label>项目名<input data-key="name" maxlength="300" value="${esc(s.name)}" placeholder="如 试点项目 · 版本 1"></label>
+ <label>评估市场（单独选择，不改变原有 GDPR 初筛市场）<select id="select-market">${optionsHtml({'':'请选择',...Object.fromEntries(Object.entries(markets).map(([k,v])=>[k,v.name]))},d.market)}</select></label>`:''}
+ <div class="between"><b>${m?.name||'评估市场待选'}</b>${labButton(m?'country-'+m.code:'map',m?'对照当地八问和原文':'查看市场','link')}</div>
+ ${m&&[0,2,6].includes(i)?`<p class="lab-warn">${m.tier==='待核'?'当地结论待核。':''}${i===0?m.action:i===2?m.assessment:m.dpo}</p>`:''}
+ ${i===1?`<details><summary>查看原项目的字段和路径</summary><p>${esc(s.origin)}　${esc(s.from)} → ${esc(s.to)}</p><p>${esc(s.fields.map(v=>v.label).join('、')||'暂无字段')}</p>${btn('jump-1','回项目核对字段','link')}</details>`:''}
+ ${i===2?screenFields(d,m):''}
+ ${i===4||i===5?labRisk(d,i):stepFields(prompts[i],d.notes)}
+ ${i===6?'<p>第 7 步仅记录人工意见。仍有高风险时，应核实当地咨询程序，先暂缓相关处理。</p>':''}
+ ${i===7?`<div class="lab-actions">${labButton('trust','查看认证和合作')}${labButton('partner','导出合作询问清单')}</div>`:''}
+ <div class="between">${i?labButton('stage-'+(i-1),'← 上一步'):labButton('home','先学一遍')}${labButton('form-'+c[13],'参考模板 '+c[13],'link')}${i<7?labButton('stage-'+(i+1),'下一步 →','primary'):labButton('report','导出评估 Word','primary')}</div></section>
+ <section><div id="lab-status" role="status">${statusPane(d)}</div><div class="between">${btn('save','保存可续填项目','border')}${labButton('stage-0','重新核对范围 ↺','link')}</div></section></div></div>`;
+}
+function markLab(k){
+ const d=s.studio;
+ if(k==='signed')d.stale=false;
+ else if(d.notes.signed.trim())d.stale=true;
+ dirty=true;invalidate(s,'lab');
+}
+function chooseRegion(code){
+ const d=s.studio;
+ if(d.market===code)return true;
+ if(d.market&&(!confirm('切换市场会清空本项目的当地筛查、意见和决定，保留技术事实与风险供重新核查。建议先另存项目。继续？')))return false;
+ if(d.market){
+  for(const k of ['law','rule','officer','basis','voices','consult','limit','signed','review','partner','proof'])d.notes[k]='';
+  d.answers=draftLab().answers;d.stale=false;
+ }
+ d.market=code;markLab();return true;
+}
+function exportCards(list){
+ download('\uFEFF'+marketText(list),(list.length===1?list[0].name:'全部市场')+'-八问.txt','text/plain',true);
+}
+function labAction(a){
+ if(!a.startsWith('lab-'))return false;
+ const action=a.slice(4);
+ if(!s.studio&&view==='home'&&!s.name&&!dirty&&!s.materials&&s.origin.startsWith('预设示例'))s=blank('custom');
+ const d=s.studio??=draftLab();
+ if(view!=='lab')lab=labInitial();
+ const [op,x]=action.split('-'),j=Number(x);
+ if(has(labTabs,action)){
+  lab.tab=action;
+  if(action==='map')lab.country='';
+  if(action==='work')lab.stage=d.stage;
+ }else if(op==='lesson'){lab.tab='home';lab.lesson=j}
+ else if(op==='example'){lab.example=j}
+ else if(op==='answer'){d.quiz[lab.lesson]=j;dirty=true}
+ else if(op==='stage'){lab.tab='work';lab.stage=j}
+ else if(op==='role'){s.guide.audience=lawyer()?'company':'lawyer';dirty=true}
+ else if(op==='country'){lab.tab='map';lab.country=x}
+ else if(op==='apply'){
+  if(!chooseRegion(x))return true;
+  lab.tab='work';lab.stage=d.stage;
+ }else if(op==='form'){
+  openDesk();desk.current=x;desk.lang='source';paintCatalog();$('preview').scrollIntoView();return true;
+ }else if(op==='sample'){
+  if(!replaceOK())return true;
+  const row=examples[lab.example];
+  const learning={...d.quiz},audience=s.guide.audience;
+  s=Object.assign(blank('custom'),{name:'虚构练习 · '+row[0],purpose:row[1],people:row[2],origin:'仅供教学 · 模拟数据',studio:draftLab()});
+  s.guide.audience=audience;s.studio.quiz=learning;s.studio.notes.scope=row[1];s.studio.notes.flow=row[3];s.studio.risks[0].harm=row[4];s.studio.risks[0].measure=row[5];
+  dirty=true;lab.tab='work';lab.stage=0;
+ }else if(op==='report'||op==='screen'){reportDPIA(op==='screen');return true}
+ else if(op==='bundle'){download(studioBundle(),'DPIA.zip','application/zip',true);return true}
+ else if(op==='todo'){
+  const r=diagnose(d);
+  download('\uFEFF'+['DPIA 待办清单',s.name,markets[d.market]?.name||'待选',r.verdict,...r.issues.map(x=>'□ '+course[x.i][0]+' · '+x.k+'　负责人____　期限____　证据____')].join('\r\n'),'待办.txt','text/plain',true);return true;
+ }else if(op==='partner'){
+  download('\uFEFF'+['合作询问清单 · 对外发送前审阅',markets[d.market]?.name||'【市场】','业务与技术边界　【填写脱敏摘要】','需要确认的问题　【填写，不附原始日志】','请引用当地有效原文、实施日期和例外，明确评估、岗位、认证和报送路径。','请说明资质、独立性、语言、交付样本、收费、工期、信息保护和删除安排。',...badges.map(x=>x[0]+'　'+x[1])].join('\r\n\r\n'),'合作询问清单.txt','text/plain',true);return true;
+ }else if(op==='export'){exportCards([markets[lab.country]]);return true}
+ else if(op==='all'){exportCards(Object.values(markets));return true}
+ else if(op==='add'){
+  if(d.risks.length===20){hint('当前最多登记 20 项，超出部分请另分项目。');return true}
+  d.risks.push(newRisk());markLab();
+ }else if(op==='remove'){
+  if(d.risks.length>1&&confirm('删除这条风险及对应复测内容？')){d.risks.splice(j,1);markLab()}
+ }else if(['ask','clear','find'].includes(op)){
+  if(op==='ask')lab.query=document.querySelectorAll('#answers button[data-act^="lab-ask-"]')[j].textContent;
+  if(op==='clear')lab.query='';
+  $('ask').value=lab.query;$('answers').innerHTML=matches();return true;
+ }
+ view='lab';render(!['answer','role','add','remove','example'].includes(op));
+ if(op==='example')$('app').querySelector('[data-act="'+a+'"]')?.scrollIntoView({block:'center'});
+ return true;
+}
+document.addEventListener('input',e=>{
+ if(view!=='lab')return;
+ const el=e.target,d=s.studio,k=el.dataset.note;
+ if(el.id==='ask'){lab.query=el.value;$('answers').innerHTML=matches();return}
+ if(el.id==='country-q'){lab.lookup=el.value;$('market-results').innerHTML=marketList();return}
+ if(k){
+  const j=el.dataset.risk;
+  const obj=j===undefined?d.notes:d.risks[Number(j)];
+  obj[k]=el.value;
+  if(j!==undefined&&['harm','measure','before','severity','likelihood'].includes(k)){
+   obj.test='u';obj.residual='u';
+   for(const field of ['test','residual']){const found=document.querySelector(`[data-risk="${j}"][data-note="${field}"]`);if(found)found.value='u'}
+  }
+  markLab(k);
+ }
+ if($('lab-status'))$('lab-status').innerHTML=statusPane(d);
+});
+document.addEventListener('change',e=>{
+ if(view!=='lab')return;
+ const el=e.target,d=s.studio,a=el.dataset;
+ if(el.id==='region'){lab.region=el.value;$('market-results').innerHTML=marketList();return}
+ if(el.id==='select-market'){chooseRegion(el.value);render();return}
+ if(a.localRule)d.answers[a.localRule]=el.value;
+ else if(a.base){s[a.base]=el.value;changed()}
+ else if(a.signal!==undefined){d.signals=el.checked?[...d.signals,Number(a.signal)]:d.signals.filter(k=>k!==Number(a.signal))}
+ else return;
+ markLab();$('diagnosis').innerHTML=diagnosisText(d);$('lab-status').innerHTML=statusPane(d);
+});
+
+'use strict';
+// Browser history carries only an opaque position. Keep drafts and routes in this tab.
+let navToken=String(Math.random()),sandbox=null,practiceMode=false;
+let trail=[],cursor=0,resumable=null;
+function position(){
+ const g=s.guide;
+ return {practiceMode,view,page,filter,mode,step:g.step,screen:g.screen,sheet:g.sheet,y:scrollY,desk:{...desk},lab:{...lab},
+ list:$('mat-list')?.scrollTop||0,open:[...document.querySelectorAll('#app details[open]')].map(x=>[...document.querySelectorAll('#app details')].indexOf(x))};
+}
+function identity(x){
+ if(x.view==='lab')return [x.view,x.lab.tab,x.lab.stage,x.lab.country,x.lab.lesson,x.lab.example].join('/');
+ if(x.view==='materials')return [x.view,x.desk.group,x.desk.current,x.desk.lang||'source'].join('/');
+ if(x.view==='guide')return [x.view,x.step,x.step===6?x.sheet:0].join('/');
+ return x.view+(x.view==='classic'?x.page:'');
+}
+function pathButtons(){
+ const hide=view==='home';
+ $('routebar').hidden=hide;
+ const label={guide:'分步填报',classic:page===3?'初筛报告':'快捷填表',materials:'模板库',lab:'DPIA 实务',home:'首页'};
+ $('place').textContent=(practiceMode?'虚构演练 · ':'')+label[view];
+ $('routeback').textContent=cursor?'← 返回上一页':'← 返回首页';
+}
+function stamp(){return {dp:navToken,pos:cursor}}
+function resetPath(){
+ navToken=String(Math.random());practiceMode=false;sandbox=null;
+ trail=[position()];cursor=0;resumable=null;
+ history.replaceState(stamp(),'');pathButtons();
+}
+function remember(before){
+ const after=position();
+ if(identity(before)===identity(after))return;
+ trail[cursor]=before;trail.splice(++cursor);trail.push(after);
+ history.pushState(stamp(),'');pathButtons();
+}
+function returnTo(x){
+ if(!x)return;
+ if(sandbox&&!!x.practiceMode!==practiceMode){
+  const prior=sandbox;sandbox={s,dirty,resumable};s=prior.s;dirty=prior.dirty;resumable=prior.resumable;practiceMode=!!x.practiceMode;
+ }
+ view=x.view;page=x.page;mode=x.mode;filter=x.filter;desk={...x.desk};lab={...x.lab};
+ Object.assign(s.guide,{step:x.step,screen:x.screen,sheet:x.sheet});
+ if(view==='lab')syncLab();
+ render();pathButtons();
+ if($('mat-list'))$('mat-list').scrollTop=x.list;
+ document.querySelectorAll('#app details').forEach((d,i)=>{d.open=x.open.includes(i)});
+ window.scrollTo(0,x.y);
+}
+function toHomepage(){
+ if(view==='home')return;
+ if(practiceMode&&sandbox){
+  const main=sandbox;const example={s,dirty,resumable};
+  practiceMode=false;s=main.s;dirty=main.dirty;resumable=main.resumable;sandbox=example;
+ }else resumable=position();
+ view='home';render(true);
+}
+function dispatch(a){
+ if(a==='route-back'){
+  if(cursor>0){history.back();return}
+  const here=position();toHomepage();remember(here);return;
+ }
+ const before=position(),old=s,wasDirty=dirty,previous=resumable;
+ const example=a==='demo'||a==='lab-sample';
+ if(example&&!practiceMode){sandbox={s,dirty,resumable};practiceMode=true;dirty=false;resumable=null}
+ if(a==='route-home')toHomepage();
+ else if(a==='route-continue'&&resumable)returnTo(resumable);
+ else if(!labAction(a))act(a);
+ if(a==='new'&&old!==s){resetPath();return}
+ if(example&&old===s&&!before.practiceMode){dirty=wasDirty;resumable=previous;practiceMode=false;sandbox=null}
+ if(old!==s&&(a==='company'||a==='lawyer')){
+  resumable=null;navToken=String(Math.random());trail=[before];cursor=0;history.replaceState(stamp(),'');
+ }
+ if(view==='home'&&before.view!=='home'&&before.practiceMode) {
+  if(practiceMode){view=before.view;toHomepage()}
+ }else if(view==='home'&&before.view!=='home')resumable=before;
+ remember(before);
+}
+window.addEventListener('popstate',e=>{
+ if(e.state?.dp!==navToken||!trail[e.state.pos]){
+  if(view!=='home')toHomepage();
+  const last=resumable;resetPath();resumable=last;render();return;
+ }
+ const here=position();
+ trail[cursor]=here;
+ cursor=e.state.pos;
+ if(trail[cursor].view==='home'&&view!=='home'&&!practiceMode)resumable=here;
+ returnTo(trail[cursor]);
+});
+
+'use strict';
 let savedView=null;
 const go=n=>{view='classic';s.guide.screen=n===3?'report':'classic';s.guide.step=n===3?7:n;page=n;filter='all';mode='all';render(true)};
 function download(data,name,type,anonymous=false){
@@ -2580,7 +3431,7 @@ function fieldDialog(action){
  modal(action==='paste'?'添加字段':'替换为自己的字段',`<p>一行一个字段名，也可用逗号分隔。不要粘贴用户资料。</p><textarea id="names" rows="6" placeholder="姓名，工作邮箱，订单号"></textarea><p>${btn(action==='paste'?'merge':'overwrite','确认','primary')}</p>`);
 }
 function save(){
- const payload=JSON.stringify({...s,checks:Object.fromEntries(assess(s).filter(t=>s.checks[t.id]).map(t=>[t.id,s.checks[t.id]]))},null,2);
+ const payload=JSON.stringify({...s,studioOpen:view==='lab',checks:Object.fromEntries(assess(s).filter(t=>s.checks[t.id]).map(t=>[t.id,s.checks[t.id]]))},null,2);
  if(new Blob([payload]).size>4*1024*1024)throw Error('超过项目文件容量，请缩短长段说明。');
  restore(payload);download(payload,'项目.json','application/json');dirty=false;hint('已请求下载项目文件，关闭前请确认文件已保存。');
 }
@@ -2604,7 +3455,7 @@ function act(a){
  case 'next': go(page+1);break;
  case 'prev': go(page-1);break;
  case 'demo':if(replaceOK())demo();break;
- case 'new':if(replaceOK()){s=blank();dirty=false;view='home';render(true)}break;
+ case 'new':if((!sandbox||!sandbox.dirty||confirm('新建会离开练习并替换未保存的原项目。继续？'))&&replaceOK()){s=blank();dirty=false;view='home';render(true)}break;
  case 'resources':resources();break;
  case 'close':$('dialog').close();break;
  case 'load':$('projectfile').click();break;
@@ -2627,7 +3478,7 @@ function act(a){
 }
 document.addEventListener('click',e=>{
  const button=e.target.closest('button[data-act]');if(!button)return;
- try{act(button.dataset.act)}catch(err){if($('dialog').open)alert(err.message);else hint(err.message)}
+ try{dispatch(button.dataset.act)}catch(err){if($('dialog').open)alert(err.message);else hint(err.message)}
 });
 document.addEventListener('input',e=>{
  const el=e.target,k=el.dataset.key;
@@ -2667,7 +3518,7 @@ document.addEventListener('change',async e=>{
   if(el.id==='projectfile'){
    if(file.size>4*1024*1024)throw Error('项目文件超过 4 MB');
    const b=restore(await file.text());
-   if(replaceOK())resume(b);
+   if((!practiceMode||!sandbox?.dirty||confirm('打开文件将替换未保存的原项目，是否继续？'))&&replaceOK())resume(b);
    return;
   }
   const html=/\.html?$/i.test(file.name);
@@ -2690,7 +3541,8 @@ window.addEventListener('afterprint',()=>{
  if(!savedView)return;
  mode=savedView.mode;render();document.querySelectorAll('.task').forEach(d=>d.open=savedView.opened.includes(d.dataset.task));savedView=null;
 });
-window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
-render();
+window.addEventListener('beforeunload',e=>{if(dirty||practiceMode&&sandbox?.dirty){e.preventDefault();e.returnValue=''}});
+render();resetPath();
+if(['#dpia','#markets'].includes(location.hash))dispatch(location.hash==='#markets'?'lab-map':'lab-home');
 
 })();</script></body></html>

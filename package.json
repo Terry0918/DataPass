@@ -1,13 +1,13 @@
 {
   "name": "datapass-gdpr",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "private": true,
   "description": "Offline GDPR intake, working papers and evidence review in Chinese.",
   "license": "MIT",
   "engines": { "node": ">=22" },
   "scripts": {
     "build": "node build.cjs",
-    "test": "node tests/rules.cjs && node tests/templates.cjs && node tests/languages.cjs",
-    "test:browser": "python tests/browser.py reports/classic && python tests/guided.py reports/guided && python tests/materials.py reports/materials && python tests/languages.py reports/languages && python tests/privacy.py reports/privacy"
+    "test": "node tests/rules.cjs && node tests/templates.cjs && node tests/languages.cjs && node tests/studio.cjs",
+    "test:browser": "python tests/browser.py reports/classic && python tests/guided.py reports/guided && python tests/materials.py reports/materials && python tests/languages.py reports/languages && python tests/privacy.py reports/privacy && python tests/studio.py reports/studio"
   }
 }

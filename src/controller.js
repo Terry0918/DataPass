@@ -25,7 +25,7 @@ function fieldDialog(action){
  modal(action==='paste'?'添加字段':'替换为自己的字段',`<p>一行一个字段名，也可用逗号分隔。不要粘贴用户资料。</p><textarea id="names" rows="6" placeholder="姓名，工作邮箱，订单号"></textarea><p>${btn(action==='paste'?'merge':'overwrite','确认','primary')}</p>`);
 }
 function save(){
- const payload=JSON.stringify({...s,checks:Object.fromEntries(assess(s).filter(t=>s.checks[t.id]).map(t=>[t.id,s.checks[t.id]]))},null,2);
+ const payload=JSON.stringify({...s,studioOpen:view==='lab',checks:Object.fromEntries(assess(s).filter(t=>s.checks[t.id]).map(t=>[t.id,s.checks[t.id]]))},null,2);
  if(new Blob([payload]).size>4*1024*1024)throw Error('超过项目文件容量，请缩短长段说明。');
  restore(payload);download(payload,'项目.json','application/json');dirty=false;hint('已请求下载项目文件，关闭前请确认文件已保存。');
 }
@@ -49,7 +49,7 @@ function act(a){
  case 'next': go(page+1);break;
  case 'prev': go(page-1);break;
  case 'demo':if(replaceOK())demo();break;
- case 'new':if(replaceOK()){s=blank();dirty=false;view='home';render(true)}break;
+ case 'new':if((!sandbox||!sandbox.dirty||confirm('新建会离开练习并替换未保存的原项目。继续？'))&&replaceOK()){s=blank();dirty=false;view='home';render(true)}break;
  case 'resources':resources();break;
  case 'close':$('dialog').close();break;
  case 'load':$('projectfile').click();break;
@@ -72,7 +72,7 @@ function act(a){
 }
 document.addEventListener('click',e=>{
  const button=e.target.closest('button[data-act]');if(!button)return;
- try{act(button.dataset.act)}catch(err){if($('dialog').open)alert(err.message);else hint(err.message)}
+ try{dispatch(button.dataset.act)}catch(err){if($('dialog').open)alert(err.message);else hint(err.message)}
 });
 document.addEventListener('input',e=>{
  const el=e.target,k=el.dataset.key;
@@ -112,7 +112,7 @@ document.addEventListener('change',async e=>{
   if(el.id==='projectfile'){
    if(file.size>4*1024*1024)throw Error('项目文件超过 4 MB');
    const b=restore(await file.text());
-   if(replaceOK())resume(b);
+   if((!practiceMode||!sandbox?.dirty||confirm('打开文件将替换未保存的原项目，是否继续？'))&&replaceOK())resume(b);
    return;
   }
   const html=/\.html?$/i.test(file.name);
@@ -135,5 +135,6 @@ window.addEventListener('afterprint',()=>{
  if(!savedView)return;
  mode=savedView.mode;render();document.querySelectorAll('.task').forEach(d=>d.open=savedView.opened.includes(d.dataset.task));savedView=null;
 });
-window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
-render();
+window.addEventListener('beforeunload',e=>{if(dirty||practiceMode&&sandbox?.dirty){e.preventDefault();e.returnValue=''}});
+render();resetPath();
+if(['#dpia','#markets'].includes(location.hash))dispatch(location.hash==='#markets'?'lab-map':'lab-home');
