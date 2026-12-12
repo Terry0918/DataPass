@@ -106,7 +106,9 @@ function renderEdition(t,ed,s){
    missing.add(k);return token;
   })];
  });
- return {id:t.id,name:ed.name,local:ed,lines,missing:[...missing],stale:[...stale],links:[]};
+ const doc={id:t.id,name:ed.name,local:ed,lines,missing:[...missing],stale:[...stale],links:[]};
+ doc.grid=policyGrid(t,ed,s,doc.missing,doc.stale);
+ return doc;
 }
 function editionFor(t,s,k){
  const plan=languagePlan(s);
@@ -123,7 +125,9 @@ function documentPurpose(t){
 function translationSheet(t,s,lang){
  const p=languagePlan(s);
  const source=p.us&&editions.get('us-en/'+t.id);
- const rows=source?renderEdition(t,source,s).lines:compose(t,s).lines;
+ const base=source?renderEdition(t,source,s):compose(t,s);
+ const rows=[...base.lines];
+ if(base.grid)rows.push([base.grid.heading,gridAsText(base.grid).slice(1).join('\n\n')]);
  const note=source?'以美国英语工作稿为参考，先补全当地事实。':p.us?'本库没有该文件的美国底本。下列中文仅供梳理事实，先按适用州法重新起草。':'中文工作底稿仅供核对。先按当地要求修改文本。';
  return {...t,name:'翻译核对单 · '+t.name,lines:[['交接范围',p.region+' / '+p.label(lang)+'。'+note+documentPurpose(t)],...rows.map(([h,body],i)=>[(i+1)+'　'+h,body+'\n译文　【译文】\n核对　【偏差及理由】']),['复核与交付','请逐项核对主体、目的、期限、撤回与救济、链接、金额及强制条款。记录【源版日期】、【译者】、【复核人】和【上线位置】。']],when:'内部翻译任务，含项目事实。',how:'不可直接发布。提交外部译者前先脱敏。',law:'本表仅用于交接。',links:[],handoff:true};
 }

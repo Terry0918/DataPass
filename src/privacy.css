@@ -1,0 +1,19 @@
+.policy-editor,.policy-sources{padding:11px 14px;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:#fafcfb}
+.policy-editor summary,.policy-sources summary{color:var(--deep);font-weight:650;font-size:14px}
+.source-entry{border-top:1px solid var(--line);padding:9px 0}
+.source-entry a{font-size:14px}
+.source-entry small{color:var(--green);padding-left:6px}
+.desk .source-entry p{margin:2px 0}
+.purpose-picks{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.purpose-picks button{font-size:13px;padding:6px 9px}
+.policy-editor fieldset{min-width:0;padding:12px;border:1px solid var(--line);border-radius:8px;margin:16px 0 0}
+.policy-editor legend{font-weight:650}
+.purpose-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.desk .purpose-fields label{margin:0;display:block;border:none;padding:0;min-width:0}
+.purpose-fields label:first-child{grid-column:1/-1}
+.purpose-fields small{display:block}
+.policy-scroll{max-width:100%;overflow:auto}
+.policy-scroll table{min-width:520px;table-layout:fixed;border-collapse:collapse;width:100%}
+.policy-scroll th,.policy-scroll td{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;padding:8px;vertical-align:top;border:1px solid var(--line);text-align:left}
+.policy-scroll th{background:var(--soft);color:var(--deep)}
+@media(max-width:760px){.purpose-fields{grid-template-columns:1fr}.desk .policy-editor{padding:10px}}

@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
 process.chdir(require('node:path').join(__dirname,'..'));
 const fflate=require('../vendor/fflate.js');
 const ctx=vm.createContext({fflate,assert,console,Uint8Array,Papa:require('../vendor/papaparse.min.js'),taxonomy:{}});
-const files=['model','hints','rules','kit','output','assessment','library','agreements','transfers','operations','template-engine','word'];
+const files=['model','hints','rules','kit','output','assessment','library','agreements','transfers','operations','template-engine','language','local-en','local-fr','local-de','local-es','local-us','privacy','policy-table','word'];
 vm.runInContext(files.map(n=>fs.readFileSync('src/'+n+'.js','utf8')).join('\n')+String.raw`
 const s=blank('custom');s.materials=materialDraft();
 const a=s.materials.answers,ids=()=>recommend(s).ids;

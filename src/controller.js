@@ -36,7 +36,7 @@ function demo(){
  dirty=true;go(3);
 }
 function act(a){
- if(languageAction(a)||materialAction(a))return;
+ if(policyAction(a)||languageAction(a)||materialAction(a))return;
  if(navigate(a))return;
  if(a.startsWith('step-')){go(Number(a.slice(5)));return}
  if(a.startsWith('scene-')){

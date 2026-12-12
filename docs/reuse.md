@@ -1,6 +1,6 @@
 # GitHub 选型笔记
 
-核对日 2026-12-12。以官方仓库、README、许可证和分类文件为依据。检索词包括 GDPR compliance、records of processing、RoPA GDPR、privacy engineering、PIA、consent management。选取九个项目覆盖分类、识别、记录、影响评估、同意和文件交换。只有最前三项随本项目运行，其他六项未安装或运行，未开展生产安全审计。
+核对日 2026-12-12。以官方仓库、README、许可证和分类文件为依据。检索词包括 GDPR compliance、records of processing、RoPA GDPR、privacy engineering、PIA、consent management。选取十二个项目，前三项随本项目运行，六项为技术参考，最后三项供对照公开法律文本。未开展生产安全审计。
 
 | 项目与许可 | 值得学习 | 取舍与接入方式 |
 |---|---|---|
@@ -13,6 +13,11 @@
 | [GDPR Registry](https://github.com/pluribus-one/gdpr-registry-app) · [AGPL-3.0-or-later](https://github.com/pluribus-one/gdpr-registry-app/blob/master/LICENSE) | 按层级组织处理活动、生成报告。 | 本版采用一项目一活动、分角色导出。团队共享时先梳理资产和授权，若修改或部署其代码需按具体用法核对 AGPL 义务。 |
 | [GLPI GDPRRoPA](https://github.com/yild/gdprropa) · [GPL-3.0](https://github.com/yild/gdprropa/blob/master/LICENSE) | 让处理活动贴近现有资产管理。 | 适合已有 GLPI 的企业评估。按资产编号维护系统负责人，导入前复核插件版本和字段语义。 |
 | [Fides](https://github.com/ethyca/fides) · [根目录 Apache-2.0](https://github.com/ethyca/fides/blob/main/LICENSE) | 用机器可读清单表达隐私行为，从数据地图延展到流程执行。 | GitHub 页面显示 2026-08-28 归档。本版独立使用 Fideslang，免去平台部署和服务依赖。许可证结论仅限核对的仓库文件。 |
+| [General Legal, PC](https://github.com/General-Legal/legal-templates) · [CC0 1.0](https://github.com/General-Legal/legal-templates/blob/bac15c1ec456f813e806907bcbcb1d469ddab256/LICENSE) | 对照 GDPR 和美国政策的两套表格 | 分开欧洲用途与依据、美国的披露与出售或共享。核实企业所在地和受众 |
+| [Automattic](https://github.com/Automattic/legalmattic) · [CC BY-SA 4.0](https://github.com/Automattic/legalmattic/blob/79db26dbedd0d7fc61f55b0f730f9f06898fbc65/README.md) | 数据按来源和可见范围组织 | B01 分开主动提交、自动采集、间接来源和用户公开内容 |
+| [Basecamp](https://github.com/basecamp/policies) · [CC BY 4.0](https://github.com/basecamp/policies/blob/05fb1f9ddaaf604fc5816990fa66f3ffd7f0a462/LICENSE.md) | 产品政策中的账户和备份 | 在 B01 核对权限、注销与备份清理的实际承诺 |
+
+[公开范本对照](privacy-sources.md)列出这三组上游材料的固定版本、两份 CNIL 示例和法规依据。
 
 ## 学习顺序
 

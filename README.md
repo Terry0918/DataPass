@@ -4,11 +4,19 @@
 
 [下载当前项目 ZIP](https://github.com/Terry0918/DataPass/archive/refs/heads/main.zip) · [下载 42 份外文 Word](https://github.com/Terry0918/DataPass/raw/refs/heads/main/DataPass-42-Languages.zip) · [下载 50 份中文 Word](https://github.com/Terry0918/DataPass/raw/refs/heads/main/DataPass-50-Word.zip) · [选型和起草指南](docs/templates.md) · [版本记录](CHANGELOG.md)
 
-当前主分支为 **1.2.0**。解压后双击 `index.html`。历史发行版 v1.0.0 不含模板库。
+当前主分支为 **1.3.0**。解压后双击 `index.html`。历史发行版 v1.0.0 不含模板库。
 
 无需安装或登录。建议用桌面版 Chrome 或 Edge 打开，页面离线运行。
 
 ![DataPass 企业填报与律师访谈入口](docs/start.png)
+
+## 只想先看隐私政策？
+
+[下载 7 份完整政策和 7 份表单短告知](https://github.com/Terry0918/DataPass/raw/refs/heads/main/DataPass-Privacy.zip) · [逐项对照公开范本、许可和适用条件](docs/privacy-sources.md)
+
+打开「模板库」的 B01，填第一项用途，再展开「按用途补充明细表」选择订单、营销等业务。中文及欧洲工作稿列数据、依据、接收方与保存期限。美国工作稿区分商业目的披露和出售或共享。下载 Word 后还能直接修改表格。
+
+点「对照收集时短告知」检查 B03 的表单提示。两份材料都有「对照公开范本与法规」入口。专包从下方两套 Word 中选出 14 份空白稿，不包含当前项目的填写内容。
 
 ## 去美国还是欧洲，该准备哪种语言？
 
@@ -104,6 +112,10 @@
 
 感谢 [CNIL PIA](https://github.com/LINCnil/pia) 的影响评估实践、[Klaro](https://github.com/kiprotect/klaro) 的同意管理思路、[Presidio](https://github.com/data-privacy-stack/presidio) 的内容识别方法、[GDPR Registry](https://github.com/pluribus-one/gdpr-registry-app) 和 [GLPI GDPRRoPA](https://github.com/yild/gdprropa) 的活动记录设计，以及 [Fides](https://github.com/ethyca/fides) 的隐私工程实践。这六个项目未打包或接入运行环境，致谢不表示其作者为本项目背书。
 
+### 隐私政策的公开范本
+
+感谢 [General Legal, PC](https://github.com/General-Legal/legal-templates) 以 CC0 公开 GDPR 及美国模板，感谢 [Automattic](https://github.com/Automattic/legalmattic) 和 [Basecamp](https://github.com/basecamp/policies) 公开产品政策，以及法国 [CNIL](https://www.cnil.fr/fr/exemples-de-formulaire-de-collecte-de-donnees-caractere-personnel) 提供告知实例。我们借鉴了章节组织、按用途对照和分层提示的做法。草稿由 DataPass 自行起草，未经上述机构审定。详见[原件、许可证和采用范围](docs/privacy-sources.md)。
+
 原创代码采用 [MIT](LICENSE)。第三方数据及代码保留各自许可，详见 [NOTICE](NOTICE.md)、[源文件与哈希](vendor/sources.json)。离线页面的「开源与依据」也可查看许可原文。
 
 ## 本地开发与验证
@@ -124,8 +136,9 @@ python tests/browser.py reports/classic
 python tests/guided.py reports/guided
 python tests/materials.py reports/materials
 python tests/languages.py reports/languages
+python tests/privacy.py reports/privacy
 ~~~
 
-构建器校验第三方文件，生成 index.html、DataPass-50-Word.zip 和 DataPass-42-Languages.zip。语言规则见 src/language.js，外文工作稿见 src/local-*.js。选型规则见 src/template-engine.js，文档导出见 src/word.js。规则见 src/rules.js，初筛和复核状态见 src/assessment.js，工作底稿见 src/kit.js，用户引导见 src/guide.js 与 src/navigation.js。请修改源文件后重新构建。CI 校验构建一致性和规则，浏览器测试由发布前本地执行。
+构建器校验第三方文件，生成 index.html、DataPass-50-Word.zip、DataPass-42-Languages.zip 和 DataPass-Privacy.zip。隐私政策表格和来源见 src/privacy.js。语言规则见 src/language.js，外文工作稿见 src/local-*.js。选型规则见 src/template-engine.js，文档导出见 src/word.js。规则见 src/rules.js，初筛和复核状态见 src/assessment.js，工作底稿见 src/kit.js，用户引导见 src/guide.js 与 src/navigation.js。请修改源文件后重新构建。CI 校验构建一致性和规则，浏览器测试由发布前本地执行。
 
 欢迎贡献有来源、地域和核对日期的规则，附触发条件、反例、未知输入处理和测试。请阅读 [贡献说明](CONTRIBUTING.md)。

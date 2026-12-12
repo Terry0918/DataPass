@@ -390,13 +390,33 @@ progress::-webkit-progress-bar{background:#dce9e0}progress::-webkit-progress-val
  .desk .tongues label{font-size:13px}
  .quick-langs button{padding:6px}
 }
+
+.policy-editor,.policy-sources{padding:11px 14px;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:#fafcfb}
+.policy-editor summary,.policy-sources summary{color:var(--deep);font-weight:650;font-size:14px}
+.source-entry{border-top:1px solid var(--line);padding:9px 0}
+.source-entry a{font-size:14px}
+.source-entry small{color:var(--green);padding-left:6px}
+.desk .source-entry p{margin:2px 0}
+.purpose-picks{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.purpose-picks button{font-size:13px;padding:6px 9px}
+.policy-editor fieldset{min-width:0;padding:12px;border:1px solid var(--line);border-radius:8px;margin:16px 0 0}
+.policy-editor legend{font-weight:650}
+.purpose-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.desk .purpose-fields label{margin:0;display:block;border:none;padding:0;min-width:0}
+.purpose-fields label:first-child{grid-column:1/-1}
+.purpose-fields small{display:block}
+.policy-scroll{max-width:100%;overflow:auto}
+.policy-scroll table{min-width:520px;table-layout:fixed;border-collapse:collapse;width:100%}
+.policy-scroll th,.policy-scroll td{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;padding:8px;vertical-align:top;border:1px solid var(--line);text-align:left}
+.policy-scroll th{background:var(--soft);color:var(--deep)}
+@media(max-width:760px){.purpose-fields{grid-template-columns:1fr}.desk .policy-editor{padding:10px}}
 </style></head>
 <body>
 <header><div class="wrap top">
 <div class="brand"><svg viewBox="0 0 38 38" width="36" height="36" aria-hidden="true"><rect width="38" height="38" rx="11" fill="#124f45"/><path d="M7 14h11a6 6 0 1 1 0 12H9m10-7H6m18-8 5 3-5 3" stroke="#d4fb9b" stroke-width="2.8" stroke-linecap="round" fill="none"/></svg>渡数 <b>DataPass</b></div>
 <nav><button data-act="materials">模板库</button><button data-act="new">新建</button><button data-act="load">打开项目</button><button data-act="resources">开源与依据</button><button class="border" data-act="save">保存项目</button></nav>
 </div></header>
-<main class="wrap" id="app" tabindex="-1"></main><footer class="wrap">渡数 DataPass　·　v1.2.0　<span>离线运行，关闭前请保存项目。文件由你自行保管。</span></footer>
+<main class="wrap" id="app" tabindex="-1"></main><footer class="wrap">渡数 DataPass　·　v1.3.0　<span>离线运行，关闭前请保存项目。文件由你自行保管。</span></footer>
 <dialog id="dialog"><div id="panel"></div></dialog><div id="notice" role="status" hidden></div>
 <input type="file" id="projectfile" accept=".json" hidden><input type="file" id="datafile" accept=".csv,.tsv,.html,.htm" hidden>
 <script>!function(f){typeof module!='undefined'&&typeof exports=='object'?module.exports=f():typeof define!='undefined'&&define.amd?define(f):(typeof self!='undefined'?self:this).fflate=f()}(function(){var _e={};"use strict";var t=(typeof module!='undefined'&&typeof exports=='object'?function(_f){"use strict";var e,t=";var __w=require('worker_threads');__w.parentPort.on('message',function(m){onmessage({data:m})}),postMessage=function(m,t){__w.parentPort.postMessage(m,t)},close=process.exit;self=global";try{e=require("worker_threads").Worker}catch(e){}exports.default=e?function(r,n,o,a,s){var u=!1,i=new e(r+t,{eval:!0}).on("error",(function(e){return s(e,null)})).on("message",(function(e){return s(null,e)})).on("exit",(function(e){e&&!u&&s(Error("exited with code "+e),null)}));return i.postMessage(o,a),i.terminate=function(){return u=!0,e.prototype.terminate.call(i)},i}:function(e,t,r,n,o){setImmediate((function(){return o(Error("async operations unsupported - update to Node 12+ (or Node 10-11 with the --experimental-worker CLI flag)"),null)}));var a=function(){};return{terminate:a,postMessage:a}};return _f}:function(_f){"use strict";var e={};_f.default=function(r,t,s,a,n){var o=new Worker(e[t]||(e[t]=URL.createObjectURL(new Blob([r+';addEventListener("error",function(e){e=e.error;postMessage({$e$:[e.message,e.code,e.stack]})})'],{type:"text/javascript"}))));return o.onmessage=function(e){var r=e.data,t=r.$e$;if(t){var s=Error(t[0]);s.code=t[1],s.stack=t[2],n(s,null)}else n(null,r)},o.postMessage(s,a),o};return _f})({}),n=Uint8Array,r=Uint16Array,e=Int32Array,i=new n([0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0,0,0,0]),o=new n([0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,0,0]),s=new n([16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15]),a=function(t,n){for(var i=new r(31),o=0;o<31;++o)i[o]=n+=1<<t[o-1];var s=new e(i[30]);for(o=1;o<30;++o)for(var a=i[o];a<i[o+1];++a)s[a]=a-i[o]<<5|o;return{b:i,r:s}},u=a(i,2),h=u.b,f=u.r;h[28]=258,f[258]=28;for(var l=a(o,0),c=l.b,p=l.r,v=new r(32768),d=0;d<32768;++d){var g=(43690&d)>>1|(21845&d)<<1;v[d]=((65280&(g=(61680&(g=(52428&g)>>2|(13107&g)<<2))>>4|(3855&g)<<4))>>8|(255&g)<<8)>>1}var y=function(t,n,e){for(var i=t.length,o=0,s=new r(n);o<i;++o)t[o]&&++s[t[o]-1];var a,u=new r(n);for(o=1;o<n;++o)u[o]=u[o-1]+s[o-1]<<1;if(e){a=new r(1<<n);var h=15-n;for(o=0;o<i;++o)if(t[o])for(var f=o<<4|t[o],l=n-t[o],c=u[t[o]-1]++<<l,p=c|(1<<l)-1;c<=p;++c)a[v[c]>>h]=f}else for(a=new r(i),o=0;o<i;++o)t[o]&&(a[o]=v[u[t[o]-1]++]>>15-t[o]);return a},m=new n(288);for(d=0;d<144;++d)m[d]=8;for(d=144;d<256;++d)m[d]=9;for(d=256;d<280;++d)m[d]=7;for(d=280;d<288;++d)m[d]=8;var b=new n(32);for(d=0;d<32;++d)b[d]=5;var w=y(m,9,0),x=y(m,9,1),z=y(b,5,0),k=y(b,5,1),M=function(t){for(var n=t[0],r=1;r<t.length;++r)t[r]>n&&(n=t[r]);return n},S=function(t,n,r){var e=n/8|0;return(t[e]|t[e+1]<<8)>>(7&n)&r},A=function(t,n){var r=n/8|0;return(t[r]|t[r+1]<<8|t[r+2]<<16)>>(7&n)},T=function(t){return(t+7)/8|0},D=function(t,r,e){return(null==r||r<0)&&(r=0),(null==e||e>t.length)&&(e=t.length),new n(t.subarray(r,e))};_e.FlateErrorCode={UnexpectedEOF:0,InvalidBlockType:1,InvalidLengthLiteral:2,InvalidDistance:3,StreamFinished:4,NoStreamHandler:5,InvalidHeader:6,NoCallback:7,InvalidUTF8:8,ExtraFieldTooLong:9,InvalidDate:10,FilenameTooLong:11,StreamFinishing:12,InvalidZipData:13,UnknownCompressionMethod:14};var C=["unexpected EOF","invalid block type","invalid length/literal","invalid distance","stream finished","no stream handler",,"no callback","invalid UTF-8 data","extra field too long","date not in range 1980-2099","filename too long","stream finishing","invalid zip data"],I=function(t,n,r){var e=Error(n||C[t]);if(e.code=t,Error.captureStackTrace&&Error.captureStackTrace(e,I),!r)throw e;return e},U=function(t,r,e,a){var u=t.length,f=a?a.length:0;if(!u||r.f&&!r.l)return e||new n(0);var l=!e,p=l||2!=r.i,v=r.i;l&&(e=new n(3*u));var d=function(t){var r=e.length;if(t>r){var i=new n(Math.max(2*r,t));i.set(e),e=i}},g=r.f||0,m=r.p||0,b=r.b||0,w=r.l,z=r.d,C=r.m,U=r.n,F=8*u;do{if(!w){g=S(t,m,1);var E=S(t,m+1,3);if(m+=3,!E){var Z=t[(J=T(m)+4)-4]|t[J-3]<<8,q=J+Z;if(q>u){v&&I(0);break}p&&d(b+Z),e.set(t.subarray(J,q),b),r.b=b+=Z,r.p=m=8*q,r.f=g;continue}if(1==E)w=x,z=k,C=9,U=5;else if(2==E){var O=S(t,m,31)+257,G=S(t,m+10,15)+4,L=O+S(t,m+5,31)+1;m+=14;for(var H=new n(L),j=new n(19),N=0;N<G;++N)j[s[N]]=S(t,m+3*N,7);m+=3*G;var P=M(j),B=(1<<P)-1,Y=y(j,P,1);for(N=0;N<L;){var J,K=Y[S(t,m,B)];if(m+=15&K,(J=K>>4)<16)H[N++]=J;else{var Q=0,R=0;for(16==J?(R=3+S(t,m,3),m+=2,Q=H[N-1]):17==J?(R=3+S(t,m,7),m+=3):18==J&&(R=11+S(t,m,127),m+=7);R--;)H[N++]=Q}}var V=H.subarray(0,O),W=H.subarray(O);C=M(V),U=M(W),w=y(V,C,1),z=y(W,U,1)}else I(1);if(m>F){v&&I(0);break}}p&&d(b+131072);for(var X=(1<<C)-1,$=(1<<U)-1,_=m;;_=m){var tt=(Q=w[A(t,m)&X])>>4;if((m+=15&Q)>F){v&&I(0);break}if(Q||I(2),tt<256)e[b++]=tt;else{if(256==tt){_=m,w=null;break}var nt=tt-254;tt>264&&(nt=S(t,m,(1<<(it=i[N=tt-257]))-1)+h[N],m+=it);var rt=z[A(t,m)&$],et=rt>>4;if(rt||I(3),m+=15&rt,W=c[et],et>3){var it=o[et];W+=A(t,m)&(1<<it)-1,m+=it}if(m>F){v&&I(0);break}p&&d(b+131072);var ot=b+nt;if(b<W){var st=f-W,at=Math.min(W,ot);for(st+b<0&&I(3);b<at;++b)e[b]=a[st+b]}for(;b<ot;++b)e[b]=e[b-W]}}r.l=w,r.p=_,r.b=b,r.f=g,w&&(g=1,r.m=C,r.d=z,r.n=U)}while(!g);return b!=e.length&&l?D(e,0,b):e.subarray(0,b)},F=function(t,n,r){var e=n/8|0;t[e]|=r<<=7&n,t[e+1]|=r>>8},E=function(t,n,r){var e=n/8|0;t[e]|=r<<=7&n,t[e+1]|=r>>8,t[e+2]|=r>>16},Z=function(t,e){for(var i=[],o=0;o<t.length;++o)t[o]&&i.push({s:o,f:t[o]});var s=i.length,a=i.slice();if(!s)return{t:N,l:0};if(1==s){var u=new n(i[0].s+1);return u[i[0].s]=1,{t:u,l:1}}i.sort((function(t,n){return t.f-n.f})),i.push({s:-1,f:25001});var h=i[0],f=i[1],l=0,c=1,p=2;for(i[0]={s:-1,f:h.f+f.f,l:h,r:f};c!=s-1;)h=i[i[l].f<i[p].f?l++:p++],f=i[l!=c&&i[l].f<i[p].f?l++:p++],i[c++]={s:-1,f:h.f+f.f,l:h,r:f};var v=a[0].s;for(o=1;o<s;++o)a[o].s>v&&(v=a[o].s);var d=new r(v+1),g=q(i[c-1],d,0);if(g>e){o=0;var y=0,m=g-e,b=1<<m;for(a.sort((function(t,n){return d[n.s]-d[t.s]||t.f-n.f}));o<s;++o){var w=a[o].s;if(!(d[w]>e))break;y+=b-(1<<g-d[w]),d[w]=e}for(y>>=m;y>0;){var x=a[o].s;d[x]<e?y-=1<<e-d[x]++-1:++o}for(;o>=0&&y;--o){var z=a[o].s;d[z]==e&&(--d[z],++y)}g=e}return{t:new n(d),l:g}},q=function(t,n,r){return-1==t.s?Math.max(q(t.l,n,r+1),q(t.r,n,r+1)):n[t.s]=r},O=function(t){for(var n=t.length;n&&!t[--n];);for(var e=new r(++n),i=0,o=t[0],s=1,a=function(t){e[i++]=t},u=1;u<=n;++u)if(t[u]==o&&u!=n)++s;else{if(!o&&s>2){for(;s>138;s-=138)a(32754);s>2&&(a(s>10?s-11<<5|28690:s-3<<5|12305),s=0)}else if(s>3){for(a(o),--s;s>6;s-=6)a(8304);s>2&&(a(s-3<<5|8208),s=0)}for(;s--;)a(o);s=1,o=t[u]}return{c:e.subarray(0,i),n:n}},G=function(t,n){for(var r=0,e=0;e<n.length;++e)r+=t[e]*n[e];return r},L=function(t,n,r){var e=r.length,i=T(n+2);t[i]=255&e,t[i+1]=e>>8,t[i+2]=255^t[i],t[i+3]=255^t[i+1];for(var o=0;o<e;++o)t[i+o+4]=r[o];return 8*(i+4+e)},H=function(t,n,e,a,u,h,f,l,c,p,v){F(n,v++,e),++u[256];for(var d=Z(u,15),g=d.t,x=d.l,k=Z(h,15),M=k.t,S=k.l,A=O(g),T=A.c,D=A.n,C=O(M),I=C.c,U=C.n,q=new r(19),H=0;H<T.length;++H)++q[31&T[H]];for(H=0;H<I.length;++H)++q[31&I[H]];for(var j=Z(q,7),N=j.t,P=j.l,B=19;B>4&&!N[s[B-1]];--B);var Y,J,K,Q,R=p+5<<3,V=G(u,m)+G(h,b)+f,W=G(u,g)+G(h,M)+f+14+3*B+G(q,N)+2*q[16]+3*q[17]+7*q[18];if(c>=0&&R<=V&&R<=W)return L(n,v,t.subarray(c,c+p));if(F(n,v,1+(W<V)),v+=2,W<V){Y=y(g,x,0),J=g,K=y(M,S,0),Q=M;var X=y(N,P,0);for(F(n,v,D-257),F(n,v+5,U-1),F(n,v+10,B-4),v+=14,H=0;H<B;++H)F(n,v+3*H,N[s[H]]);v+=3*B;for(var $=[T,I],_=0;_<2;++_){var tt=$[_];for(H=0;H<tt.length;++H)F(n,v,X[rt=31&tt[H]]),v+=N[rt],rt>15&&(F(n,v,tt[H]>>5&127),v+=tt[H]>>12)}}else Y=w,J=m,K=z,Q=b;for(H=0;H<l;++H){var nt=a[H];if(nt>255){var rt;E(n,v,Y[257+(rt=nt>>18&31)]),v+=J[rt+257],rt>7&&(F(n,v,nt>>23&31),v+=i[rt]);var et=31&nt;E(n,v,K[et]),v+=Q[et],et>3&&(E(n,v,nt>>5&8191),v+=o[et])}else E(n,v,Y[nt]),v+=J[nt]}return E(n,v,Y[256]),v+J[256]},j=new e([65540,131080,131088,131104,262176,1048704,1048832,2114560,2117632]),N=new n(0),P=function(t,s,a,u,h,l){var c=l.z||t.length,v=new n(u+c+5*(1+Math.ceil(c/7e3))+h),d=v.subarray(u,v.length-h),g=l.l,y=7&(l.r||0);if(s){y&&(d[0]=l.r>>3);for(var m=j[s-1],b=m>>13,w=8191&m,x=(1<<a)-1,z=l.p||new r(32768),k=l.h||new r(x+1),M=Math.ceil(a/3),S=2*M,A=function(n){return(t[n]^t[n+1]<<M^t[n+2]<<S)&x},C=new e(25e3),I=new r(288),U=new r(32),F=0,E=0,Z=l.i||0,q=0,O=l.w||0,G=0;Z+2<c;++Z){var N=A(Z),P=32767&Z,B=k[N];if(z[P]=B,k[N]=P,O<=Z){var Y=c-Z;if((F>7e3||q>24576)&&(Y>423||!g)){y=H(t,d,0,C,I,U,E,q,G,Z-G,y),q=F=E=0,G=Z;for(var J=0;J<286;++J)I[J]=0;for(J=0;J<30;++J)U[J]=0}var K=2,Q=0,R=w,V=P-B&32767;if(Y>2&&N==A(Z-V))for(var W=Math.min(b,Y)-1,X=Math.min(32767,Z),$=Math.min(258,Y);V<=X&&--R&&P!=B;){if(t[Z+K]==t[Z+K-V]){for(var _=0;_<$&&t[Z+_]==t[Z+_-V];++_);if(_>K){if(K=_,Q=V,_>W)break;var tt=Math.min(V,_-2),nt=0;for(J=0;J<tt;++J){var rt=Z-V+J&32767,et=rt-z[rt]&32767;et>nt&&(nt=et,B=rt)}}}V+=(P=B)-(B=z[P])&32767}if(Q){C[q++]=268435456|f[K]<<18|p[Q];var it=31&f[K],ot=31&p[Q];E+=i[it]+o[ot],++I[257+it],++U[ot],O=Z+K,++F}else C[q++]=t[Z],++I[t[Z]]}}for(Z=Math.max(Z,O);Z<c;++Z)C[q++]=t[Z],++I[t[Z]];y=H(t,d,g,C,I,U,E,q,G,Z-G,y),g||(l.r=7&y|d[y/8|0]<<3,y-=7,l.h=k,l.p=z,l.i=Z,l.w=O)}else{for(Z=l.w||0;Z<c+g;Z+=65535){var st=Z+65535;st>=c&&(d[y/8|0]=g,st=c),y=L(d,y+1,t.subarray(Z,st))}l.i=c}return D(v,0,u+T(y)+h)},B=function(){for(var t=new Int32Array(256),n=0;n<256;++n){for(var r=n,e=9;--e;)r=(1&r&&-306674912)^r>>>1;t[n]=r}return t}(),Y=function(){var t=-1;return{p:function(n){for(var r=t,e=0;e<n.length;++e)r=B[255&r^n[e]]^r>>>8;t=r},d:function(){return~t}}},J=function(){var t=1,n=0;return{p:function(r){for(var e=t,i=n,o=0|r.length,s=0;s!=o;){for(var a=Math.min(s+2655,o);s<a;++s)i+=e+=r[s];e=(65535&e)+15*(e>>16),i=(65535&i)+15*(i>>16)}t=e,n=i},d:function(){return(255&(t%=65521))<<24|(65280&t)<<8|(255&(n%=65521))<<8|n>>8}}},K=function(t,r,e,i,o){if(!o&&(o={l:1},r.dictionary)){var s=r.dictionary.subarray(-32768),a=new n(s.length+t.length);a.set(s),a.set(t,s.length),t=a,o.w=s.length}return P(t,null==r.level?6:r.level,null==r.mem?o.l?Math.ceil(1.5*Math.max(8,Math.min(13,Math.log(t.length)))):20:12+r.mem,e,i,o)},Q=function(t,n){var r={};for(var e in t)r[e]=t[e];for(var e in n)r[e]=n[e];return r},R=function(t,n,r){for(var e=t(),i=""+t,o=i.slice(i.indexOf("[")+1,i.lastIndexOf("]")).replace(/\s+/g,"").split(","),s=0;s<e.length;++s){var a=e[s],u=o[s];if("function"==typeof a){n+=";"+u+"=";var h=""+a;if(a.prototype)if(-1!=h.indexOf("[native code]")){var f=h.indexOf(" ",8)+1;n+=h.slice(f,h.indexOf("(",f))}else for(var l in n+=h,a.prototype)n+=";"+u+".prototype."+l+"="+a.prototype[l];else n+=h}else r[u]=a}return n},V=[],W=function(t){var n=[];for(var r in t)t[r].buffer&&n.push((t[r]=new t[r].constructor(t[r])).buffer);return n},X=function(n,r,e,i){if(!V[e]){for(var o="",s={},a=n.length-1,u=0;u<a;++u)o=R(n[u],o,s);V[e]={c:R(n[a],o,s),e:s}}var h=Q({},V[e].e);return(0,t.default)(V[e].c+";onmessage=function(e){for(var k in e.data)self[k]=e.data[k];onmessage="+r+"}",e,h,W(h),i)},$=function(){return[n,r,e,i,o,s,h,c,x,k,v,C,y,M,S,A,T,D,I,U,Tt,it,ot]},_=function(){return[n,r,e,i,o,s,f,p,w,m,z,b,v,j,N,y,F,E,Z,q,O,G,L,H,T,D,P,K,kt,it]},tt=function(){return[pt,gt,ct,Y,B]},nt=function(){return[vt,dt]},rt=function(){return[yt,ct,J]},et=function(){return[mt]},it=function(t){return postMessage(t,[t.buffer])},ot=function(t){return t&&{out:t.size&&new n(t.size),dictionary:t.dictionary}},st=function(t,n,r,e,i,o){var s=X(r,e,i,(function(t,n){s.terminate(),o(t,n)}));return s.postMessage([t,n],n.consume?[t.buffer]:[]),function(){s.terminate()}},at=function(t){return t.ondata=function(t,n){return postMessage([t,n],[t.buffer])},function(n){n.data.length?(t.push(n.data[0],n.data[1]),postMessage([n.data[0].length])):t.flush()}},ut=function(t,n,r,e,i,o,s){var a,u=X(t,e,i,(function(t,r){t?(u.terminate(),n.ondata.call(n,t)):Array.isArray(r)?1==r.length?(n.queuedSize-=r[0],n.ondrain&&n.ondrain(r[0])):(r[1]&&u.terminate(),n.ondata.call(n,t,r[0],r[1])):s(r)}));u.postMessage(r),n.queuedSize=0,n.push=function(t,r){n.ondata||I(5),a&&n.ondata(I(4,0,1),null,!!r),n.queuedSize+=t.length,u.postMessage([t,a=r],[t.buffer])},n.terminate=function(){u.terminate()},o&&(n.flush=function(){u.postMessage([])})},ht=function(t,n){return t[n]|t[n+1]<<8},ft=function(t,n){return(t[n]|t[n+1]<<8|t[n+2]<<16|t[n+3]<<24)>>>0},lt=function(t,n){return ft(t,n)+4294967296*ft(t,n+4)},ct=function(t,n,r){for(;r;++n)t[n]=r,r>>>=8},pt=function(t,n){var r=n.filename;if(t[0]=31,t[1]=139,t[2]=8,t[8]=n.level<2?4:9==n.level?2:0,t[9]=3,0!=n.mtime&&ct(t,4,Math.floor(new Date(n.mtime||Date.now())/1e3)),r){t[3]=8;for(var e=0;e<=r.length;++e)t[e+10]=r.charCodeAt(e)}},vt=function(t){31==t[0]&&139==t[1]&&8==t[2]||I(6,"invalid gzip data");var n=t[3],r=10;4&n&&(r+=2+(t[10]|t[11]<<8));for(var e=(n>>3&1)+(n>>4&1);e>0;e-=!t[r++]);return r+(2&n)},dt=function(t){var n=t.length;return(t[n-4]|t[n-3]<<8|t[n-2]<<16|t[n-1]<<24)>>>0},gt=function(t){return 10+(t.filename?t.filename.length+1:0)},yt=function(t,n){var r=n.level,e=0==r?0:r<6?1:9==r?3:2;if(t[0]=120,t[1]=e<<6|(n.dictionary&&32),t[1]|=31-(t[0]<<8|t[1])%31,n.dictionary){var i=J();i.p(n.dictionary),ct(t,2,i.d())}},mt=function(t,n){return(8!=(15&t[0])||t[0]>>4>7||(t[0]<<8|t[1])%31)&&I(6,"invalid zlib data"),(t[1]>>5&1)==+!n&&I(6,"invalid zlib data: "+(32&t[1]?"need":"unexpected")+" dictionary"),2+(t[1]>>3&4)};function bt(t,n){return"function"==typeof t&&(n=t,t={}),this.ondata=n,t}var wt=function(){function t(t,r){if("function"==typeof t&&(r=t,t={}),this.ondata=r,this.o=t||{},this.s={l:0,i:32768,w:32768,z:32768},this.b=new n(98304),this.o.dictionary){var e=this.o.dictionary.subarray(-32768);this.b.set(e,32768-e.length),this.s.i=32768-e.length}}return t.prototype.p=function(t,n){this.ondata(K(t,this.o,0,0,this.s),n)},t.prototype.push=function(t,r){this.ondata||I(5),this.s.l&&I(4);var e=t.length+this.s.z;if(e>this.b.length){if(e>2*this.b.length-32768){var i=new n(-32768&e);i.set(this.b.subarray(0,this.s.z)),this.b=i}var o=this.b.length-this.s.z;this.b.set(t.subarray(0,o),this.s.z),this.s.z=this.b.length,this.p(this.b,!1),this.b.set(this.b.subarray(-32768)),this.b.set(t.subarray(o),32768),this.s.z=t.length-o+32768,this.s.i=32766,this.s.w=32768}else this.b.set(t,this.s.z),this.s.z+=t.length;this.s.l=1&r,(this.s.z>this.s.w+8191||r)&&(this.p(this.b,r||!1),this.s.w=this.s.i,this.s.i-=2)},t.prototype.flush=function(){this.ondata||I(5),this.s.l&&I(4),this.p(this.b,!1),this.s.w=this.s.i,this.s.i-=2},t}();_e.Deflate=wt;var xt=function(){return function(t,n){ut([_,function(){return[at,wt]}],this,bt.call(this,t,n),(function(t){var n=new wt(t.data);onmessage=at(n)}),6,1)}}();function zt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[_],(function(t){return it(kt(t.data[0],t.data[1]))}),0,r)}function kt(t,n){return K(t,n||{},0,0)}_e.AsyncDeflate=xt,_e.deflate=zt,_e.deflateSync=kt;var Mt=function(){function t(t,r){"function"==typeof t&&(r=t,t={}),this.ondata=r;var e=t&&t.dictionary&&t.dictionary.subarray(-32768);this.s={i:0,b:e?e.length:0},this.o=new n(32768),this.p=new n(0),e&&this.o.set(e)}return t.prototype.e=function(t){if(this.ondata||I(5),this.d&&I(4),this.p.length){if(t.length){var r=new n(this.p.length+t.length);r.set(this.p),r.set(t,this.p.length),this.p=r}}else this.p=t},t.prototype.c=function(t){this.s.i=+(this.d=t||!1);var n=this.s.b,r=U(this.p,this.s,this.o);this.ondata(D(r,n,this.s.b),this.d),this.o=D(r,this.s.b-32768),this.s.b=this.o.length,this.p=D(this.p,this.s.p/8|0),this.s.p&=7},t.prototype.push=function(t,n){this.e(t),this.c(n)},t}();_e.Inflate=Mt;var St=function(){return function(t,n){ut([$,function(){return[at,Mt]}],this,bt.call(this,t,n),(function(t){var n=new Mt(t.data);onmessage=at(n)}),7,0)}}();function At(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[$],(function(t){return it(Tt(t.data[0],ot(t.data[1])))}),1,r)}function Tt(t,n){return U(t,{i:2},n&&n.out,n&&n.dictionary)}_e.AsyncInflate=St,_e.inflate=At,_e.inflateSync=Tt;var Dt=function(){function t(t,n){this.c=Y(),this.l=0,this.v=1,wt.call(this,t,n)}return t.prototype.push=function(t,n){this.c.p(t),this.l+=t.length,wt.prototype.push.call(this,t,n)},t.prototype.p=function(t,n){var r=K(t,this.o,this.v&&gt(this.o),n&&8,this.s);this.v&&(pt(r,this.o),this.v=0),n&&(ct(r,r.length-8,this.c.d()),ct(r,r.length-4,this.l)),this.ondata(r,n)},t.prototype.flush=function(){wt.prototype.flush.call(this)},t}();_e.Gzip=Dt,_e.Compress=Dt;var Ct=function(){return function(t,n){ut([_,tt,function(){return[at,wt,Dt]}],this,bt.call(this,t,n),(function(t){var n=new Dt(t.data);onmessage=at(n)}),8,1)}}();function It(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[_,tt,function(){return[Ut]}],(function(t){return it(Ut(t.data[0],t.data[1]))}),2,r)}function Ut(t,n){n||(n={});var r=Y(),e=t.length;r.p(t);var i=K(t,n,gt(n),8),o=i.length;return pt(i,n),ct(i,o-8,r.d()),ct(i,o-4,e),i}_e.AsyncGzip=Ct,_e.AsyncCompress=Ct,_e.gzip=It,_e.compress=It,_e.gzipSync=Ut,_e.compressSync=Ut;var Ft=function(){function t(t,n){this.v=1,this.r=0,Mt.call(this,t,n)}return t.prototype.push=function(t,r){if(Mt.prototype.e.call(this,t),this.r+=t.length,this.v){var e=this.p.subarray(this.v-1),i=e.length>3?vt(e):4;if(i>e.length){if(!r)return}else this.v>1&&this.onmember&&this.onmember(this.r-e.length);this.p=e.subarray(i),this.v=0}Mt.prototype.c.call(this,r),!this.s.f||this.s.l||r||(this.v=T(this.s.p)+9,this.s={i:0},this.o=new n(0),this.push(new n(0),r))},t}();_e.Gunzip=Ft;var Et=function(){return function(t,n){var r=this;ut([$,nt,function(){return[at,Mt,Ft]}],this,bt.call(this,t,n),(function(t){var n=new Ft(t.data);n.onmember=function(t){return postMessage(t)},onmessage=at(n)}),9,0,(function(t){return r.onmember&&r.onmember(t)}))}}();function Zt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[$,nt,function(){return[qt]}],(function(t){return it(qt(t.data[0],t.data[1]))}),3,r)}function qt(t,r){var e=vt(t);return e+8>t.length&&I(6,"invalid gzip data"),U(t.subarray(e,-8),{i:2},r&&r.out||new n(dt(t)),r&&r.dictionary)}_e.AsyncGunzip=Et,_e.gunzip=Zt,_e.gunzipSync=qt;var Ot=function(){function t(t,n){this.c=J(),this.v=1,wt.call(this,t,n)}return t.prototype.push=function(t,n){this.c.p(t),wt.prototype.push.call(this,t,n)},t.prototype.p=function(t,n){var r=K(t,this.o,this.v&&(this.o.dictionary?6:2),n&&4,this.s);this.v&&(yt(r,this.o),this.v=0),n&&ct(r,r.length-4,this.c.d()),this.ondata(r,n)},t.prototype.flush=function(){wt.prototype.flush.call(this)},t}();_e.Zlib=Ot;var Gt=function(){return function(t,n){ut([_,rt,function(){return[at,wt,Ot]}],this,bt.call(this,t,n),(function(t){var n=new Ot(t.data);onmessage=at(n)}),10,1)}}();function Lt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[_,rt,function(){return[Ht]}],(function(t){return it(Ht(t.data[0],t.data[1]))}),4,r)}function Ht(t,n){n||(n={});var r=J();r.p(t);var e=K(t,n,n.dictionary?6:2,4);return yt(e,n),ct(e,e.length-4,r.d()),e}_e.AsyncZlib=Gt,_e.zlib=Lt,_e.zlibSync=Ht;var jt=function(){function t(t,n){Mt.call(this,t,n),this.v=t&&t.dictionary?2:1}return t.prototype.push=function(t,n){if(Mt.prototype.e.call(this,t),this.v){if(this.p.length<6&&!n)return;this.p=this.p.subarray(mt(this.p,this.v-1)),this.v=0}n&&(this.p.length<4&&I(6,"invalid zlib data"),this.p=this.p.subarray(0,-4)),Mt.prototype.c.call(this,n)},t}();_e.Unzlib=jt;var Nt=function(){return function(t,n){ut([$,et,function(){return[at,Mt,jt]}],this,bt.call(this,t,n),(function(t){var n=new jt(t.data);onmessage=at(n)}),11,0)}}();function Pt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[$,et,function(){return[Bt]}],(function(t){return it(Bt(t.data[0],ot(t.data[1])))}),5,r)}function Bt(t,n){return U(t.subarray(mt(t,n&&n.dictionary),-4),{i:2},n&&n.out,n&&n.dictionary)}_e.AsyncUnzlib=Nt,_e.unzlib=Pt,_e.unzlibSync=Bt;var Yt=function(){function t(t,n){this.o=bt.call(this,t,n)||{},this.G=Ft,this.I=Mt,this.Z=jt}return t.prototype.i=function(){var t=this;this.s.ondata=function(n,r){t.ondata(n,r)}},t.prototype.push=function(t,r){if(this.ondata||I(5),this.s)this.s.push(t,r);else{if(this.p&&this.p.length){var e=new n(this.p.length+t.length);e.set(this.p),e.set(t,this.p.length)}else this.p=t;this.p.length>2&&(this.s=31==this.p[0]&&139==this.p[1]&&8==this.p[2]?new this.G(this.o):8!=(15&this.p[0])||this.p[0]>>4>7||(this.p[0]<<8|this.p[1])%31?new this.I(this.o):new this.Z(this.o),this.i(),this.s.push(this.p,r),this.p=null)}},t}();_e.Decompress=Yt;var Jt=function(){function t(t,n){Yt.call(this,t,n),this.queuedSize=0,this.G=Et,this.I=St,this.Z=Nt}return t.prototype.i=function(){var t=this;this.s.ondata=function(n,r,e){t.ondata(n,r,e)},this.s.ondrain=function(n){t.queuedSize-=n,t.ondrain&&t.ondrain(n)}},t.prototype.push=function(t,n){this.queuedSize+=t.length,Yt.prototype.push.call(this,t,n)},t}();function Kt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),31==t[0]&&139==t[1]&&8==t[2]?Zt(t,n,r):8!=(15&t[0])||t[0]>>4>7||(t[0]<<8|t[1])%31?At(t,n,r):Pt(t,n,r)}function Qt(t,n){return 31==t[0]&&139==t[1]&&8==t[2]?qt(t,n):8!=(15&t[0])||t[0]>>4>7||(t[0]<<8|t[1])%31?Tt(t,n):Bt(t,n)}_e.AsyncDecompress=Jt,_e.decompress=Kt,_e.decompressSync=Qt;var Rt=function(t,r,e,i){for(var o in t){var s=t[o],a=r+o,u=i;Array.isArray(s)&&(u=Q(i,s[1]),s=s[0]),s instanceof n?e[a]=[s,u]:(e[a+="/"]=[new n(0),u],Rt(s,a,e,i))}},Vt="undefined"!=typeof TextEncoder&&new TextEncoder,Wt="undefined"!=typeof TextDecoder&&new TextDecoder,Xt=0;try{Wt.decode(N,{stream:!0}),Xt=1}catch(t){}var $t=function(t){for(var n="",r=0;;){var e=t[r++],i=(e>127)+(e>223)+(e>239);if(r+i>t.length)return{s:n,r:D(t,r-1)};i?3==i?(e=((15&e)<<18|(63&t[r++])<<12|(63&t[r++])<<6|63&t[r++])-65536,n+=String.fromCharCode(55296|e>>10,56320|1023&e)):n+=String.fromCharCode(1&i?(31&e)<<6|63&t[r++]:(15&e)<<12|(63&t[r++])<<6|63&t[r++]):n+=String.fromCharCode(e)}},_t=function(){function t(t){this.ondata=t,Xt?this.t=new TextDecoder:this.p=N}return t.prototype.push=function(t,r){if(this.ondata||I(5),r=!!r,this.t)return this.ondata(this.t.decode(t,{stream:!0}),r),void(r&&(this.t.decode().length&&I(8),this.t=null));this.p||I(4);var e=new n(this.p.length+t.length);e.set(this.p),e.set(t,this.p.length);var i=$t(e),o=i.s,s=i.r;r?(s.length&&I(8),this.p=null):this.p=s,this.ondata(o,r)},t}();_e.DecodeUTF8=_t;var tn=function(){function t(t){this.ondata=t}return t.prototype.push=function(t,n){this.ondata||I(5),this.d&&I(4),this.ondata(nn(t),this.d=n||!1)},t}();function nn(t,r){if(r){for(var e=new n(t.length),i=0;i<t.length;++i)e[i]=t.charCodeAt(i);return e}if(Vt)return Vt.encode(t);var o=t.length,s=new n(t.length+(t.length>>1)),a=0,u=function(t){s[a++]=t};for(i=0;i<o;++i){if(a+5>s.length){var h=new n(a+8+(o-i<<1));h.set(s),s=h}var f=t.charCodeAt(i);f<128||r?u(f):f<2048?(u(192|f>>6),u(128|63&f)):f>55295&&f<57344?(u(240|(f=65536+(1047552&f)|1023&t.charCodeAt(++i))>>18),u(128|f>>12&63),u(128|f>>6&63),u(128|63&f)):(u(224|f>>12),u(128|f>>6&63),u(128|63&f))}return D(s,0,a)}function rn(t,n){if(n){for(var r="",e=0;e<t.length;e+=16384)r+=String.fromCharCode.apply(null,t.subarray(e,e+16384));return r}if(Wt)return Wt.decode(t);var i=$t(t),o=i.s;return(r=i.r).length&&I(8),o}_e.EncodeUTF8=tn,_e.strToU8=nn,_e.strFromU8=rn;var en=function(t){return 1==t?3:t<6?2:9==t?1:0},on=function(t,n){return n+30+ht(t,n+26)+ht(t,n+28)},sn=function(t,n,r){var e=ht(t,n+28),i=rn(t.subarray(n+46,n+46+e),!(2048&ht(t,n+8))),o=n+46+e,s=ft(t,n+20),a=r&&4294967295==s?an(t,o):[s,ft(t,n+24),ft(t,n+42)],u=a[0],h=a[1],f=a[2];return[ht(t,n+10),u,h,i,o+ht(t,n+30)+ht(t,n+32),f]},an=function(t,n){for(;1!=ht(t,n);n+=4+ht(t,n+2));return[lt(t,n+12),lt(t,n+4),lt(t,n+20)]},un=function(t){var n=0;if(t)for(var r in t){var e=t[r].length;e>65535&&I(9),n+=e+4}return n},hn=function(t,n,r,e,i,o,s,a){var u=e.length,h=r.extra,f=a&&a.length,l=un(h);ct(t,n,null!=s?33639248:67324752),n+=4,null!=s&&(t[n++]=20,t[n++]=r.os),t[n]=20,n+=2,t[n++]=r.flag<<1|(o<0&&8),t[n++]=i&&8,t[n++]=255&r.compression,t[n++]=r.compression>>8;var c=new Date(null==r.mtime?Date.now():r.mtime),p=c.getFullYear()-1980;if((p<0||p>119)&&I(10),ct(t,n,p<<25|c.getMonth()+1<<21|c.getDate()<<16|c.getHours()<<11|c.getMinutes()<<5|c.getSeconds()>>1),n+=4,-1!=o&&(ct(t,n,r.crc),ct(t,n+4,o<0?-o-2:o),ct(t,n+8,r.size)),ct(t,n+12,u),ct(t,n+14,l),n+=16,null!=s&&(ct(t,n,f),ct(t,n+6,r.attrs),ct(t,n+10,s),n+=14),t.set(e,n),n+=u,l)for(var v in h){var d=h[v],g=d.length;ct(t,n,+v),ct(t,n+2,g),t.set(d,n+4),n+=4+g}return f&&(t.set(a,n),n+=f),n},fn=function(t,n,r,e,i){ct(t,n,101010256),ct(t,n+8,r),ct(t,n+10,r),ct(t,n+12,e),ct(t,n+16,i)},ln=function(){function t(t){this.filename=t,this.c=Y(),this.size=0,this.compression=0}return t.prototype.process=function(t,n){this.ondata(null,t,n)},t.prototype.push=function(t,n){this.ondata||I(5),this.c.p(t),this.size+=t.length,n&&(this.crc=this.c.d()),this.process(t,n||!1)},t}();_e.ZipPassThrough=ln;var cn=function(){function t(t,n){var r=this;n||(n={}),ln.call(this,t),this.d=new wt(n,(function(t,n){r.ondata(null,t,n)})),this.compression=8,this.flag=en(n.level)}return t.prototype.process=function(t,n){try{this.d.push(t,n)}catch(t){this.ondata(t,null,n)}},t.prototype.push=function(t,n){ln.prototype.push.call(this,t,n)},t}();_e.ZipDeflate=cn;var pn=function(){function t(t,n){var r=this;n||(n={}),ln.call(this,t),this.d=new xt(n,(function(t,n,e){r.ondata(t,n,e)})),this.compression=8,this.flag=en(n.level),this.terminate=this.d.terminate}return t.prototype.process=function(t,n){this.d.push(t,n)},t.prototype.push=function(t,n){ln.prototype.push.call(this,t,n)},t}();_e.AsyncZipDeflate=pn;var vn=function(){function t(t){this.ondata=t,this.u=[],this.d=1}return t.prototype.add=function(t){var r=this;if(this.ondata||I(5),2&this.d)this.ondata(I(4+8*(1&this.d),0,1),null,!1);else{var e=nn(t.filename),i=e.length,o=t.comment,s=o&&nn(o),a=i!=t.filename.length||s&&o.length!=s.length,u=i+un(t.extra)+30;i>65535&&this.ondata(I(11,0,1),null,!1);var h=new n(u);hn(h,0,t,e,a,-1);var f=[h],l=function(){for(var t=0,n=f;t<n.length;t++)r.ondata(null,n[t],!1);f=[]},c=this.d;this.d=0;var p=this.u.length,v=Q(t,{f:e,u:a,o:s,t:function(){t.terminate&&t.terminate()},r:function(){if(l(),c){var t=r.u[p+1];t?t.r():r.d=1}c=1}}),d=0;t.ondata=function(e,i,o){if(e)r.ondata(e,i,o),r.terminate();else if(d+=i.length,f.push(i),o){var s=new n(16);ct(s,0,134695760),ct(s,4,t.crc),ct(s,8,d),ct(s,12,t.size),f.push(s),v.c=d,v.b=u+d+16,v.crc=t.crc,v.size=t.size,c&&v.r(),c=1}else c&&l()},this.u.push(v)}},t.prototype.end=function(){var t=this;2&this.d?this.ondata(I(4+8*(1&this.d),0,1),null,!0):(this.d?this.e():this.u.push({r:function(){1&t.d&&(t.u.splice(-1,1),t.e())},t:function(){}}),this.d=3)},t.prototype.e=function(){for(var t=0,r=0,e=0,i=0,o=this.u;i<o.length;i++)e+=46+(h=o[i]).f.length+un(h.extra)+(h.o?h.o.length:0);for(var s=new n(e+22),a=0,u=this.u;a<u.length;a++){var h;hn(s,t,h=u[a],h.f,h.u,-h.c-2,r,h.o),t+=46+h.f.length+un(h.extra)+(h.o?h.o.length:0),r+=h.b}fn(s,t,this.u.length,e,r),this.ondata(null,s,!0),this.d=2},t.prototype.terminate=function(){for(var t=0,n=this.u;t<n.length;t++)n[t].t();this.d=2},t}();function dn(t,r,e){e||(e=r,r={}),"function"!=typeof e&&I(7);var i={};Rt(t,"",i,r);var o=Object.keys(i),s=o.length,a=0,u=0,h=s,f=Array(s),l=[],c=function(){for(var t=0;t<l.length;++t)l[t]()},p=function(t,n){xn((function(){e(t,n)}))};xn((function(){p=e}));var v=function(){var t=new n(u+22),r=a,e=u-a;u=0;for(var i=0;i<h;++i){var o=f[i];try{var s=o.c.length;hn(t,u,o,o.f,o.u,s);var l=30+o.f.length+un(o.extra),c=u+l;t.set(o.c,c),hn(t,a,o,o.f,o.u,s,u,o.m),a+=16+l+(o.m?o.m.length:0),u=c+s}catch(t){return p(t,null)}}fn(t,a,f.length,e,r),p(null,t)};s||v();for(var d=function(t){var n=o[t],r=i[n],e=r[0],h=r[1],d=Y(),g=e.length;d.p(e);var y=nn(n),m=y.length,b=h.comment,w=b&&nn(b),x=w&&w.length,z=un(h.extra),k=0==h.level?0:8,M=function(r,e){if(r)c(),p(r,null);else{var i=e.length;f[t]=Q(h,{size:g,crc:d.d(),c:e,f:y,m:w,u:m!=n.length||w&&b.length!=x,compression:k}),a+=30+m+z+i,u+=76+2*(m+z)+(x||0)+i,--s||v()}};if(m>65535&&M(I(11,0,1),null),k)if(g<16e4)try{M(null,kt(e,h))}catch(t){M(t,null)}else l.push(zt(e,h,M));else M(null,e)},g=0;g<h;++g)d(g);return c}function gn(t,r){r||(r={});var e={},i=[];Rt(t,"",e,r);var o=0,s=0;for(var a in e){var u=e[a],h=u[0],f=u[1],l=0==f.level?0:8,c=(M=nn(a)).length,p=f.comment,v=p&&nn(p),d=v&&v.length,g=un(f.extra);c>65535&&I(11);var y=l?kt(h,f):h,m=y.length,b=Y();b.p(h),i.push(Q(f,{size:h.length,crc:b.d(),c:y,f:M,m:v,u:c!=a.length||v&&p.length!=d,o:o,compression:l})),o+=30+c+g+m,s+=76+2*(c+g)+(d||0)+m}for(var w=new n(s+22),x=o,z=s-o,k=0;k<i.length;++k){var M;hn(w,(M=i[k]).o,M,M.f,M.u,M.c.length);var S=30+M.f.length+un(M.extra);w.set(M.c,M.o+S),hn(w,o,M,M.f,M.u,M.c.length,M.o,M.m),o+=16+S+(M.m?M.m.length:0)}return fn(w,o,i.length,z,x),w}_e.Zip=vn,_e.zip=dn,_e.zipSync=gn;var yn=function(){function t(){}return t.prototype.push=function(t,n){this.ondata(null,t,n)},t.compression=0,t}();_e.UnzipPassThrough=yn;var mn=function(){function t(){var t=this;this.i=new Mt((function(n,r){t.ondata(null,n,r)}))}return t.prototype.push=function(t,n){try{this.i.push(t,n)}catch(t){this.ondata(t,null,n)}},t.compression=8,t}();_e.UnzipInflate=mn;var bn=function(){function t(t,n){var r=this;n<32e4?this.i=new Mt((function(t,n){r.ondata(null,t,n)})):(this.i=new St((function(t,n,e){r.ondata(t,n,e)})),this.terminate=this.i.terminate)}return t.prototype.push=function(t,n){this.i.terminate&&(t=D(t,0)),this.i.push(t,n)},t.compression=8,t}();_e.AsyncUnzipInflate=bn;var wn=function(){function t(t){this.onfile=t,this.k=[],this.o={0:yn},this.p=N}return t.prototype.push=function(t,r){var e=this;if(this.onfile||I(5),this.p||I(4),this.c>0){var i=Math.min(this.c,t.length),o=t.subarray(0,i);if(this.c-=i,this.d?this.d.push(o,!this.c):this.k[0].push(o),(t=t.subarray(i)).length)return this.push(t,r)}else{var s=0,a=0,u=void 0,h=void 0;this.p.length?t.length?((h=new n(this.p.length+t.length)).set(this.p),h.set(t,this.p.length)):h=this.p:h=t;for(var f=h.length,l=this.c,c=l&&this.d,p=function(){var t,n=ft(h,a);if(67324752==n){s=1,u=a,v.d=null,v.c=0;var r=ht(h,a+6),i=ht(h,a+8),o=2048&r,c=8&r,p=ht(h,a+26),d=ht(h,a+28);if(f>a+30+p+d){var g=[];v.k.unshift(g),s=2;var y,m=ft(h,a+18),b=ft(h,a+22),w=rn(h.subarray(a+30,a+=30+p),!o);4294967295==m?(t=c?[-2]:an(h,a),m=t[0],b=t[1]):c&&(m=-1),a+=d,v.c=m;var x={name:w,compression:i,start:function(){if(x.ondata||I(5),m){var t=e.o[i];t||x.ondata(I(14,"unknown compression type "+i,1),null,!1),(y=m<0?new t(w):new t(w,m,b)).ondata=function(t,n,r){x.ondata(t,n,r)};for(var n=0,r=g;n<r.length;n++)y.push(r[n],!1);e.k[0]==g&&e.c?e.d=y:y.push(N,!0)}else x.ondata(null,N,!0)},terminate:function(){y&&y.terminate&&y.terminate()}};m>=0&&(x.size=m,x.originalSize=b),v.onfile(x)}return"break"}if(l){if(134695760==n)return u=a+=12+(-2==l&&8),s=3,v.c=0,"break";if(33639248==n)return u=a-=4,s=3,v.c=0,"break"}},v=this;a<f-4&&"break"!==p();++a);if(this.p=N,l<0){var d=h.subarray(0,s?u-12-(-2==l&&8)-(134695760==ft(h,u-16)&&4):a);c?c.push(d,!!s):this.k[+(2==s)].push(d)}if(2&s)return this.push(h.subarray(a),r);this.p=h.subarray(a)}r&&(this.c&&I(13),this.p=null)},t.prototype.register=function(t){this.o[t.compression]=t},t}();_e.Unzip=wn;var xn="function"==typeof queueMicrotask?queueMicrotask:"function"==typeof setTimeout?setTimeout:function(t){t()};function zn(t,r,e){e||(e=r,r={}),"function"!=typeof e&&I(7);var i=[],o=function(){for(var t=0;t<i.length;++t)i[t]()},s={},a=function(t,n){xn((function(){e(t,n)}))};xn((function(){a=e}));for(var u=t.length-22;101010256!=ft(t,u);--u)if(!u||t.length-u>65558)return a(I(13,0,1),null),o;var h=ht(t,u+8);if(h){var f=h,l=ft(t,u+16),c=4294967295==l||65535==f;if(c){var p=ft(t,u-12);(c=101075792==ft(t,p))&&(f=h=ft(t,p+32),l=ft(t,p+48))}for(var v=r&&r.filter,d=function(r){var e=sn(t,l,c),u=e[0],f=e[1],p=e[2],d=e[3],g=e[4],y=on(t,e[5]);l=g;var m=function(t,n){t?(o(),a(t,null)):(n&&(s[d]=n),--h||a(null,s))};if(!v||v({name:d,size:f,originalSize:p,compression:u}))if(u)if(8==u){var b=t.subarray(y,y+f);if(p<524288||f>.8*p)try{m(null,Tt(b,{out:new n(p)}))}catch(t){m(t,null)}else i.push(At(b,{size:p},m))}else m(I(14,"unknown compression type "+u,1),null);else m(null,D(t,y,y+f));else m(null,null)},g=0;g<f;++g)d()}else a(null,{});return o}function kn(t,r){for(var e={},i=t.length-22;101010256!=ft(t,i);--i)(!i||t.length-i>65558)&&I(13);var o=ht(t,i+8);if(!o)return{};var s=ft(t,i+16),a=4294967295==s||65535==o;if(a){var u=ft(t,i-12);(a=101075792==ft(t,u))&&(o=ft(t,u+32),s=ft(t,u+48))}for(var h=r&&r.filter,f=0;f<o;++f){var l=sn(t,s,a),c=l[0],p=l[1],v=l[2],d=l[3],g=l[4],y=on(t,l[5]);s=g,h&&!h({name:d,size:p,originalSize:v,compression:c})||(c?8==c?e[d]=Tt(t.subarray(y,y+p),{out:new n(v)}):I(14,"unknown compression type "+c):e[d]=D(t,y,y+p))}return e}_e.unzip=zn,_e.unzipSync=kn;return _e});
@@ -526,6 +546,7 @@ function restore(raw){
  b.fields=a.fields.length?fieldsOf(a.fields.map(f=>f.label)):[];
  if(b.fields.length!==a.fields.length)throw Error('项目中有重复字段');
  b.fields.forEach((f,i)=>{const t=a.fields[i].kind;if(!has(categories,t))throw Error('分类错误');f.kind=t});
+ if(a.policyRows!==undefined)b.policyRows=cleanPolicyRows(a.policyRows);
  if(a.languages!==undefined)b.languages=cleanLanguages(a.languages);
  if(a.materials!==undefined)b.materials=cleanMaterials(a.materials);
  for(const task of assess(b)){
@@ -680,6 +701,9 @@ const repos=[
  ['ethyca/fideslang','分类词表','CC BY 4.0','已内置','按字段查分层标识，保留原始英文名和键。中文匹配规则独立编写。标签仅用于盘点。'],
  ['mholt/PapaParse','表格读写','MIT','已内置','解析带引号的表头，输出带 UTF-8 BOM 的表格。在写入前另做公式前缀防护。'],
  ['101arrowz/fflate','Word 与 ZIP 打包','MIT','已内置','在本机生成可编辑的 Word 与批量材料包。'],
+ ['General-Legal/legal-templates','美欧隐私政策模板','CC0 1.0','结构参考','参考用途与依据对照及美国分类披露的组织方式。没有复制原始法律文本。'],
+ ['Automattic/legalmattic','隐私政策实例','CC BY-SA 4.0','栏目参考','关注自动采集、第三方来源、公开内容及地域区分。'],
+ ['basecamp/policies','SaaS 政策实例','CC BY 4.0','栏目参考','关注账号、付款、应用权限、账户关闭和备份生命周期。'],
  ['LINCnil/pia','影响评估','GPL-3.0','配合使用','高风险场景单独去做完整 DPIA。将本工具的处理描述、范围和问题手动带入 PIA，再把结论编号登记回来。'],
  ['kiprotect/klaro','网站同意管理','BSD-3-Clause','配合使用','按服务列出用途与默认开关，工程师在真实站点接入脚本拦截。用首次、拒绝、接受、撤回四次网络记录验收。'],
  ['data-privacy-stack/presidio','内容识别','MIT','可选扩展','原 microsoft/presidio。若必须分析正文，可在受控环境另做识别器和误报漏报测试。本页仅看字段名。'],
@@ -724,7 +748,7 @@ function csv(s,mode){
 function brief(s){
  const q=plan(s),todo=assess(s);
  const text=x=>String(x).replace(/[<>\r\n]/g,' ').replace(/([\\*_\[\]\x60#|!])/g,'\\$1');
- const out=['# '+text(title(s))+' · 数据出海初筛','生成于 '+new Date().toISOString()+'  |  DataPass 1.2.0  |  规则复核 2026-12-12',disclaimer,...analysisLines(s,text),'## 销售准备',q.first,q.hold,'## 处理活动底稿',...rows(s,'ropa')[0].map((v,i)=>'- '+v+'　'+text(rows(s,'ropa')[1][i])),'## 筛查答案',...Object.keys(options).filter(k=>!['core','scale'].includes(k)||s.special!=='no').map(k=>'- '+(questionsAll[k]||'市场')+'　'+options[k][s[k]]),'## 字段来源　'+text(s.origin),hintSummary(s)?text(hintSummary(s))+'。源码线索，未验证触发或提交。':'',...s.fields.map(f=>'- '+text(f.label)+' → '+categorize(f.kind)+'　'+(categories[f.kind][1]||'未映射')),'## 向团队收件','- 销售提供目标市场、产品功能、对方合同和禁止外传要求。','- 产品提供注册、询盘、拒绝追踪、撤回和删除的操作录像，使用虚构数据。','- 运维列出主机、备份、接收公司与远程席位。采购提供分包清单与合同。','## 工作清单'];
+ const out=['# '+text(title(s))+' · 数据出海初筛','生成于 '+new Date().toISOString()+'  |  DataPass 1.3.0  |  规则复核 2026-12-12',disclaimer,...analysisLines(s,text),'## 销售准备',q.first,q.hold,'## 处理活动底稿',...rows(s,'ropa')[0].map((v,i)=>'- '+v+'　'+text(rows(s,'ropa')[1][i])),'## 筛查答案',...Object.keys(options).filter(k=>!['core','scale'].includes(k)||s.special!=='no').map(k=>'- '+(questionsAll[k]||'市场')+'　'+options[k][s[k]]),'## 字段来源　'+text(s.origin),hintSummary(s)?text(hintSummary(s))+'。源码线索，未验证触发或提交。':'',...s.fields.map(f=>'- '+text(f.label)+' → '+categorize(f.kind)+'　'+(categories[f.kind][1]||'未映射')),'## 向团队收件','- 销售提供目标市场、产品功能、对方合同和禁止外传要求。','- 产品提供注册、询盘、拒绝追踪、撤回和删除的操作录像，使用虚构数据。','- 运维列出主机、备份、接收公司与远程席位。采购提供分包清单与合同。','## 工作清单'];
  for(const t of todo){
   const item=s.checks[t.id];
   out.push('### '+t.id+' · '+t.title+'　'+phases[t.phase],'- 触发　'+t.why,'- 牵头　'+text(item?.owner||t.owner),'- 做法　'+t.how,'- 验收　'+t.proof,'- 登记　'+(item?.done?'自报已做':'待做')+' / '+text(value(item?.proof)),'- 依据　'+t.law+'　'+t.links.map(k=>'['+sources[k][0]+']('+sources[k][1]+')').join(' '));
@@ -884,7 +908,7 @@ form('A07','上线审查与限范围试点意见','准备接入真实用户、�
 启用条件|由【负责人】在【整改期限】前完成【前置条件】，以【复测标准】验收。未完成时维持原限制，发生异常时执行【暂停与回退措施】。
 复审|接收方、目的、保存期、部署地或监测范围变化时重新核实。业务、技术及法务确认【联合确认】，复查日【复查日期】。`);
 
-form('B01','网站与应用隐私政策','面向个人直接收集数据，或需要发布综合隐私说明。','按每个目的拆写依据和期限。删除不适用段，补齐目的国语言。','GDPR 第 5–7、12–14、15–22、44–49 条','gd flow',`
+form('B01','网站与应用隐私政策','面向个人直接收集数据，或需要发布综合隐私说明。','核实每项用途对应的数据、依据、接收方和期限。逐条核对公开承诺，删除不适用段，提供目标受众能理解的版本。','GDPR 第 5–7、12–14、15–22、44–49 条，特别核查第 21 条第 4 款','gd flow',`
 一　谁负责|【控制者】负责【产品】中的个人数据处理。本政策自【版本日期】适用。您可以通过【隐私联系】联系我们。适用的区内代表和数据保护官联系方式为【代表及DPO】。
 二　收集什么|当您通过【来源】使用服务时，我们处理【数据类别】，涉及【人群】。未由您直接提供的资料，其来源及是否来自公开渠道为【间接来源】。
 三　为什么使用|为【目的】，我们使用【对应数据】，适用依据为【依据】。如依据正当利益，我们追求的利益是【具体利益】。其他用途、依据与选择方式为【其他用途】。
@@ -892,9 +916,14 @@ form('B01','网站与应用隐私政策','面向个人直接收集数据，或�
 五　谁能收到|为完成上述事项，资料会提供给【接收方】。各类接收者承担的服务和使用限制为【服务分工】。涉及第三国或国际组织时，目的地为【目的地】，充分性决定或其他保障及获取副本的方法为【传输保障】。
 六　保留与删除|我们按【保留期限】确定保存时间。届期采取【删除方式】。依法须继续保存的记录将限制用途，保留依据及期限为【例外留存】。
 七　自动化处理|是否存在仅以自动化方式作出重大决定及相关画像【自动决策情况】。如适用，主要逻辑、重要性、可能后果及人工复核渠道为【自动决策说明】。
-八　您的选择|在适用条件下，您可申请查阅、更正、删除、限制处理、数据可携，或提出反对。基于同意的处理可通过【撤回入口】随时撤回，不影响此前基于同意的处理。您随时可以反对直接营销，我们将停止相关用途。
+八　您的选择|在适用条件下，您可申请查阅、更正、删除、限制处理、数据可携，或提出反对。基于同意的处理可通过【撤回入口】随时撤回，不影响此前基于同意的处理。
+请单独留意您的反对权|对基于公共任务、公权力或正当利益的处理及相关画像，您可因自身特定情况随时提出反对。您随时可以反对直接营销，包括相关画像。收到反对后，我们会停止为直接营销而处理您的数据。联系渠道为【隐私联系】。
 九　联系我们|请通过【隐私联系】提出申请。我们会按需要核实身份，并告知处理结果或理由。您有权向主管监管机构投诉，可参考【投诉渠道】。
-十　政策更新|我们将在【通知入口】说明变更。在转作其他目的之前，我们将向您提供新目的及相关信息，并在需要时另行取得授权。`);
+十　政策更新|我们将在【通知入口】说明变更。在转作其他目的之前，我们将向您提供新目的及相关信息，并在需要时另行取得授权。
+适用范围和其他来源|本说明涵盖【适用服务与例外】。您直接提交的资料为【主动提供】，设备或服务自动产生的资料为【自动采集与记录】。公开内容的可见范围和第三方服务边界为【公开范围与第三方】。
+追踪与设备权限|有关 Cookie、分析或广告工具的作用、选择和退出方式请见【追踪说明与设置】。设备权限、触发时间和关闭方法为【权限用途与关闭】。
+未成年人与安全|我们的服务面向【适用年龄与地区】。涉及未成年人信息时，适用安排和监护人联系渠道为【未成年人处理安排】。我们采取的保护措施包括【对外安全说明】。
+关闭账户后|申请关闭账户或删除信息的方式为【账户关闭方式】。活动系统、备份、副本和依法保留数据分别按照【备份与清理时间】处理。历史版本可通过【历史版本入口】查阅。`);
 form('B02','用户协议与服务条款','网站、App 或 SaaS 开通服务和账户。','由服务提供方拟定。消费者与企业客户分版，另查当地强制规则。','服务合同示范，适用消费者法须按市场复核','consumer gd',`
 一　服务双方|【运营主体】通过【产品】向【客户类型】提供【服务内容】。营业地址、登记信息及联系方式为【经营者信息】。本条款版本为【版本日期】。
 二　订立与交付|下单或注册前，您可核对、更正并保存交易信息。合同成立环节为【成立方式】，我们将通过【确认方式】提供可留存的确认。交付时间、地区及技术条件为【交付条件】。
@@ -909,7 +938,7 @@ form('B02','用户协议与服务条款','网站、App 或 SaaS 开通服务和�
 form('B03','询盘表单简明告知','联系人留下姓名、邮箱或报价要求。','放在提交按钮前，链接完整政策，分离营销选项。','GDPR 第 12、13、21 条','gd',`
 提交前请阅读|【控制者】将为【目的】使用您提供的【对应数据】，处理依据为【依据】。必填项为【必要项目】，缺少时【拒绝后果】。
 使用与保存|资料将交由【接收方】处理，保留规则为【保留期限】。跨境安排及详细权利说明请见【隐私政策链接】。
-选择与联系|您可以通过【隐私联系】提出申请。是否订阅推广信息由您另行选择，不影响本次询价。请勿在留言中填写无关的健康、身份证件或支付信息。`);
+选择与联系|您可以通过【隐私联系】提出申请。营销选择与询价分开。您可随时反对直接营销。请勿在留言中填写无关的健康、身份证件或支付信息。`);
 form('B04','间接收集个人数据告知函','经销商、合作伙伴等转交联系人信息。','核第 14 条时点及例外。通常最迟一个月内，若先联系或披露则提前到相应节点。','GDPR 第 14、21 条','gd',`
 信息来源|您好，我们是【控制者】。我们从【间接来源】取得您的【数据类别】，该来源的公开情况为【公开情况】。我们通过【隐私联系】接受咨询。
 用途与依据|信息用于【目的】，依据为【依据】。适用正当利益时具体利益为【具体利益】。信息接收者为【接收方】，保留规则为【保留期限】。
@@ -1253,7 +1282,7 @@ function compose(t,s){
  const get=k=>(values[keyFor(t.id,k)]??vars[k]??'').trim();
  const missing=fieldsIn(t).filter(k=>!get(k));
  const lines=t.lines.map(([h,p])=>[h,p.replace(/【([^】]+)】/g,(m,k)=>get(k)||m)]);
- return {lines,missing};
+ return {lines,missing,grid:policyGrid(t,null,s,missing,[])};
 }
 
 'use strict';
@@ -1364,7 +1393,9 @@ function renderEdition(t,ed,s){
    missing.add(k);return token;
   })];
  });
- return {id:t.id,name:ed.name,local:ed,lines,missing:[...missing],stale:[...stale],links:[]};
+ const doc={id:t.id,name:ed.name,local:ed,lines,missing:[...missing],stale:[...stale],links:[]};
+ doc.grid=policyGrid(t,ed,s,doc.missing,doc.stale);
+ return doc;
 }
 function editionFor(t,s,k){
  const plan=languagePlan(s);
@@ -1381,7 +1412,9 @@ function documentPurpose(t){
 function translationSheet(t,s,lang){
  const p=languagePlan(s);
  const source=p.us&&editions.get('us-en/'+t.id);
- const rows=source?renderEdition(t,source,s).lines:compose(t,s).lines;
+ const base=source?renderEdition(t,source,s):compose(t,s);
+ const rows=[...base.lines];
+ if(base.grid)rows.push([base.grid.heading,gridAsText(base.grid).slice(1).join('\n\n')]);
  const note=source?'以美国英语工作稿为参考，先补全当地事实。':p.us?'本库没有该文件的美国底本。下列中文仅供梳理事实，先按适用州法重新起草。':'中文工作底稿仅供核对。先按当地要求修改文本。';
  return {...t,name:'翻译核对单 · '+t.name,lines:[['交接范围',p.region+' / '+p.label(lang)+'。'+note+documentPurpose(t)],...rows.map(([h,body],i)=>[(i+1)+'　'+h,body+'\n译文　【译文】\n核对　【偏差及理由】']),['复核与交付','请逐项核对主体、目的、期限、撤回与救济、链接、金额及强制条款。记录【源版日期】、【译者】、【复核人】和【上线位置】。']],when:'内部翻译任务，含项目事实。',how:'不可直接发布。提交外部译者前先脱敏。',law:'本表仅用于交接。',links:[],handoff:true};
 }
@@ -1395,9 +1428,14 @@ What you need to provide|We need 【required fields】 because of 【legal or co
 Recipients and transfers|We share data with 【recipients】 for 【tasks and restrictions】. For transfers outside the EEA or to international organisations, the destination is 【destination】. Details of any adequacy decision or other safeguards and how to obtain a copy are available at 【transfer information】.
 How long we keep your data|We keep it for 【period or criteria】 and then 【deletion procedure】. Where a law requires longer retention, we limit further use as described in 【reason and duration】.
 Automated decisions|Decisions based solely on automated processing, including profiling, that may significantly affect you are described here — 【decision details or none】. Where applicable, the logic, significance, likely effects and options for human review are 【explanation】.
-Your rights|Where applicable, you can request access, correction, deletion, restriction or portability, or object to processing. Withdraw consent at any time via 【withdrawal method】 without affecting earlier lawful processing. You can object to direct marketing at any time and we will stop that use.
+Your rights|Where applicable, you can request access, correction, deletion, restriction or portability, or object to processing. Withdraw consent at any time via 【withdrawal method】 without affecting earlier lawful processing.
+Your right to object|You may object at any time on grounds relating to your situation to processing based on a public task, official authority or legitimate interests, including related profiling. You can always object to direct marketing, including related profiling. We will then stop processing your data for that marketing. Contact 【privacy contact】.
 Questions and complaints|Send requests to 【privacy contact】. We may need to confirm your identity. We will explain our response. You may complain to a supervisory authority via 【complaint channel】.
-Changes|We announce updates via 【notice channel】. Before using your data for another purpose, we will explain that purpose and provide relevant information. We will seek consent where required.`);
+Changes|We announce updates via 【notice channel】. Before using your data for another purpose, we will explain that purpose and provide relevant information. We will seek consent where required.
+Scope and other sources|This notice covers 【services and exclusions】. You give us 【information you submit】. Our systems automatically record 【device and service data】. Visibility of public content and the role of third-party services are described here — 【visibility and third parties】.
+Tracking and device permissions|For cookies, analytics, advertising and choices, see 【tracking notice and settings】. Permissions, when we request them and how to turn them off — 【permission details】.
+Children and security|The service is intended for 【ages and locations】. How we handle children’s information and how parents can contact us — 【arrangements for minors】. We protect data using 【public description of safeguards】.
+After you close your account|Request closure or deletion via 【account controls】. For active systems, backup copies and legally retained records, the following removal periods apply — 【cleanup schedule】. Previous versions are available via 【archive】.`);
 edition('en','B02','Terms of service',`
 Who provides the service|【Provider】 operates 【product】 for 【customer group】. The service covers 【description】. Address, registration and contact details — 【business details】. Effective date — 【date】.
 Ordering and delivery|You can review, correct and save your order before submitting it. A contract is formed when 【acceptance event】. We send a confirmation you can keep via 【method】. Delivery times, locations and technical conditions are 【delivery details】.
@@ -1412,7 +1450,7 @@ Disputes|Send complaints to 【support】. Governing law and dispute resolution 
 edition('en','B03','Enquiry form privacy notice',`
 Before you submit|【Controller】 uses your information for 【purpose】. We use 【data involved】 on the basis of 【legal basis】. Required fields are 【fields】. Without them, 【consequence】.
 Sharing and retention|Recipients include 【recipients】. We keep the information for 【period or criteria】. See 【privacy notice link】 for transfers and your rights.
-Your choices|Contact 【privacy contact】 to exercise your rights. Marketing is optional and separate from this enquiry. Please leave out unrelated medical, identity document and payment details.`);
+Your choices|Contact 【privacy contact】 to exercise your rights. Marketing is separate from this enquiry. You may object to direct marketing at any time. Please leave out unrelated medical, identity document and payment details.`);
 edition('en','B04','Notice about data obtained from others',`
 Where we got your details|We are 【controller】. We obtained from 【source】 the following data about you — 【data categories】. Public availability — 【details】. Contact 【privacy contact】.
 How we use them|Our purpose is 【purpose】 and the legal basis is 【basis】. Where applicable, our legitimate interests are 【interests】. Recipients are 【recipients】. Retention — 【period or criteria】.
@@ -1450,9 +1488,14 @@ Que devez-vous fournir ?|Les éléments 【données obligatoires】 sont nécess
 Avec qui partageons-nous vos données ?|Nous les communiquons à 【destinataires】 pour 【missions et limites】. En cas de transfert hors de l’EEE ou à une organisation internationale, la destination est 【destination】. Voici les informations sur la décision d’adéquation ou les garanties et la manière d’en obtenir copie — 【précisions】.
 Durée de conservation|Nous conservons vos données pendant 【durée ou critères】. Ensuite, nous appliquons 【modalités de suppression】. Si la loi impose une durée plus longue, nous limitons leur utilisation conformément à 【motif et durée】.
 Décisions automatisées|Les décisions fondées exclusivement sur un traitement automatisé, y compris le profilage, et susceptibles de vous affecter de manière significative sont 【décisions ou absence de décision】. Le cas échéant, voici la logique, l’importance, les conséquences prévues et les possibilités d’intervention humaine — 【explications】.
-Vos droits|Selon les cas, vous pouvez demander l’accès, la rectification, l’effacement, la limitation et la portabilité ou vous opposer au traitement. Vous pouvez retirer votre consentement à tout moment via 【moyen de retrait】 sans remettre en cause la licéité des traitements antérieurs. En cas d’opposition à la prospection, nous cessons cet usage.
+Vos droits|Selon les cas, vous pouvez demander l’accès, la rectification, l’effacement, la limitation et la portabilité ou vous opposer au traitement. Vous pouvez retirer votre consentement à tout moment via 【moyen de retrait】 sans remettre en cause la licéité des traitements antérieurs.
+Votre droit d’opposition|Vous pouvez à tout moment, pour des raisons liées à votre situation, vous opposer aux traitements fondés sur une mission d’intérêt public, l’exercice de l’autorité publique ou un intérêt légitime, y compris au profilage associé. Vous pouvez toujours refuser la prospection et le profilage qui y est lié. Nous cessons alors ces traitements de prospection. Contact — 【contact vie privée】.
 Nous contacter|Adressez vos demandes à 【contact vie privée】. Nous pouvons vérifier votre identité et vous expliquerons notre réponse. Vous pouvez saisir une autorité de contrôle via 【voie de réclamation】.
-Mises à jour|Nous annonçons les changements via 【canal d’information】. Avant tout changement de finalité, nous vous en informerons et recueillerons votre consentement si nécessaire.`);
+Mises à jour|Nous annonçons les changements via 【canal d’information】. Avant tout changement de finalité, nous vous en informerons et recueillerons votre consentement si nécessaire.
+Périmètre et autres sources|Cette politique couvre 【services et exclusions】. Vous fournissez 【données transmises】. Nos systèmes enregistrent automatiquement 【données techniques】. Visibilité du contenu public et rôle des services tiers — 【précisions】.
+Traceurs et autorisations|Cookies, mesure d’audience, publicité et choix — 【notice et paramètres】. Autorisations, moment de la demande et désactivation — 【détails des autorisations】.
+Mineurs et sécurité|Le service s’adresse à 【âge et territoires】. Traitement des données des mineurs et contact pour les parents — 【mesures pour les mineurs】. Nous protégeons les données au moyen de 【mesures publiables】.
+Fermeture du compte|Demandez la fermeture ou l’effacement via 【procédure】. Délais de suppression dans les systèmes actifs et les copies de sauvegarde, et conservation légale — 【calendrier】. Versions antérieures — 【archives】.`);
 edition('fr','B02','Conditions générales d’utilisation et de service',`
 Prestataire et service|【Prestataire】 propose 【produit】 à 【clientèle】. Le service comprend 【description】. Adresse, immatriculation et coordonnées — 【mentions légales】. Version du 【date】.
 Commande et livraison|Avant de valider, vous pouvez vérifier, corriger et conserver votre commande. Le contrat est conclu lors de 【étape】. Vous recevez une confirmation sur support durable par 【moyen】. Délais, zones et conditions techniques — 【modalités de livraison】.
@@ -1467,7 +1510,7 @@ Réclamations|Contactez 【assistance】. Droit applicable, médiation et règle
 edition('fr','B03','Informations sur le formulaire de demande',`
 Avant l’envoi|【Responsable】 traite votre demande pour 【finalité】. Nous utilisons 【données】 sur le fondement de 【base légale】. Les champs 【champs obligatoires】 sont requis. À défaut, 【conséquences】.
 Destinataires et durée|Destinataires — 【destinataires】. Durée de conservation — 【durée ou critères】. Transferts et droits — 【politique de confidentialité】.
-Vos choix|Contactez 【contact vie privée】 pour exercer vos droits. La prospection est facultative et distincte de cette demande. Évitez toute information médicale, pièce d’identité ou donnée de paiement sans rapport avec votre demande.`);
+Vos choix|Contactez 【contact vie privée】 pour exercer vos droits. La prospection est distincte de cette demande. Vous pouvez vous y opposer à tout moment. Évitez toute information médicale, pièce d’identité ou donnée de paiement sans rapport avec votre demande.`);
 edition('fr','B04','Vos données obtenues auprès de tiers',`
 Origine des données|Nous sommes 【responsable】. Nous avons reçu de 【source】 les données suivantes vous concernant — 【catégories】. Caractère public de la source — 【précisions】. Contact — 【contact vie privée】.
 Utilisation|Finalité — 【finalité】. Base légale — 【fondement】. Intérêts légitimes éventuels — 【intérêts】. Destinataires — 【destinataires】. Conservation — 【durée】.
@@ -1505,9 +1548,14 @@ Welche Angaben sind nötig?|Wir benötigen 【Pflichtangaben】 aufgrund von 【
 Wer erhält Ihre Daten?|Wir übermitteln Daten an 【Empfänger】. Aufgaben und Grenzen der Nutzung — 【Einzelheiten】. Bei Übermittlungen außerhalb des EWR oder an internationale Organisationen ist das Ziel 【Ziel】. Informationen zum Angemessenheitsbeschluss oder zu Garantien und zum Bezug einer Kopie finden Sie hier — 【Übermittlungshinweise】.
 Speicherdauer|Für die Speicherung gilt 【Dauer oder Kriterien】. Anschließend gilt 【Löschverfahren】. Falls eine längere Aufbewahrung gesetzlich vorgeschrieben ist, schränken wir die Nutzung ein. Grund und Dauer — 【Angaben zur Aufbewahrung】.
 Automatisierte Entscheidungen|Ausschließlich automatisierte Entscheidungen einschließlich Profiling mit erheblichen Auswirkungen auf Sie — 【Entscheidungen oder keine】. Gegebenenfalls erläutern wir Logik, Tragweite, voraussichtliche Folgen und die Möglichkeit einer menschlichen Prüfung — 【Erläuterung】.
-Ihre Rechte|Je nach den gesetzlichen Voraussetzungen haben Sie Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch. Einwilligungen können Sie jederzeit über 【Widerrufsweg】 widerrufen. Die Rechtmäßigkeit der bisherigen Verarbeitung bleibt unberührt. Direktwerbung können Sie jederzeit widersprechen. Dann beenden wir diese Nutzung.
+Ihre Rechte|Je nach den gesetzlichen Voraussetzungen haben Sie Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch. Einwilligungen können Sie jederzeit über 【Widerrufsweg】 widerrufen. Die Rechtmäßigkeit der bisherigen Verarbeitung bleibt unberührt.
+Ihr Widerspruchsrecht|Aus Gründen Ihrer besonderen Situation können Sie jederzeit einer Verarbeitung widersprechen, die auf einer öffentlichen Aufgabe, der Ausübung öffentlicher Gewalt oder berechtigten Interessen beruht. Das gilt auch für damit verbundenes Profiling. Gegen Direktwerbung einschließlich des zugehörigen Profilings können Sie jederzeit Widerspruch einlegen. Wir beenden dann diese Verarbeitung für Werbezwecke. Kontakt — 【Datenschutzkontakt】.
 Anfragen und Beschwerden|Richten Sie Anfragen an 【Datenschutzkontakt】. Gegebenenfalls prüfen wir Ihre Identität. Wir erläutern unsere Antwort. Sie können sich bei einer Aufsichtsbehörde beschweren — 【Beschwerdeweg】.
-Änderungen|Wir informieren über Änderungen über 【Mitteilungsweg】. Vor einer Verarbeitung zu einem anderen Zweck informieren wir Sie und holen bei Bedarf Ihre Einwilligung ein.`);
+Änderungen|Wir informieren über Änderungen über 【Mitteilungsweg】. Vor einer Verarbeitung zu einem anderen Zweck informieren wir Sie und holen bei Bedarf Ihre Einwilligung ein.
+Geltungsbereich und weitere Quellen|Diese Hinweise gelten für 【Dienste und Ausnahmen】. Sie teilen uns 【eigene Angaben】 mit. Unsere Systeme erfassen automatisch 【Geräte- und Nutzungsdaten】. Sichtbarkeit öffentlicher Beiträge und Rolle externer Dienste — 【Einzelheiten】.
+Tracking und Berechtigungen|Informationen zu Cookies, Analyse, Werbung und Einstellungen — 【Hinweise und Auswahl】. Berechtigungen, Zeitpunkt der Anfrage und Deaktivierung — 【Details】.
+Minderjährige und Sicherheit|Das Angebot richtet sich an 【Altersgruppen und Regionen】. Umgang mit Daten Minderjähriger und Kontakt für Eltern — 【Regelungen】. Wir schützen die Daten durch 【allgemeine Schutzmaßnahmen】.
+Nach der Kontoschließung|Schließung oder Löschung beantragen Sie über 【Verfahren】. Löschfristen für aktive Systeme, Sicherungskopien und gesetzlich aufzubewahrende Daten — 【Fristen】. Frühere Fassungen — 【Archiv】.`);
 edition('de','B02','Nutzungs- und Vertragsbedingungen',`
 Anbieter und Leistung|【Anbieter】 bietet 【Produkt】 für 【Kundengruppe】 an. Der Leistungsumfang ist 【Beschreibung】. Anschrift, Registereintrag und Kontakt — 【Anbieterangaben】. Stand — 【Datum】.
 Vertragsschluss und Lieferung|Vor dem Absenden können Sie Ihre Bestellung prüfen, berichtigen und speichern. Der Vertrag kommt zustande durch 【Vertragsschritt】. Eine dauerhafte Bestätigung erhalten Sie über 【Bestätigungsweg】. Zeiten, Gebiete und technische Voraussetzungen — 【Lieferbedingungen】.
@@ -1522,7 +1570,7 @@ Streitigkeiten|Beschwerden richten Sie an 【Kundendienst】. Anwendbares Recht 
 edition('de','B03','Datenschutz bei Ihrer Anfrage',`
 Vor dem Absenden|【Verantwortlicher】 verwendet Ihre Angaben für 【Zweck】. Betroffene Daten — 【Daten】. Rechtsgrundlage — 【Grundlage】. Erforderliche Angaben — 【Pflichtfelder】. Ohne diese Angaben gilt 【Folge】.
 Weitergabe und Speicherung|Empfänger — 【Empfänger】. Speicherdauer — 【Dauer oder Kriterien】. Informationen zu Übermittlungen und Ihren Rechten finden Sie unter 【Datenschutzhinweise】.
-Ihre Wahl|Für Anfragen zu Ihren Rechten wenden Sie sich an 【Datenschutzkontakt】. Werbung ist freiwillig und unabhängig von Ihrer Anfrage. Teilen Sie keine unnötigen Gesundheits-, Ausweis- oder Zahlungsdaten mit.`);
+Ihre Wahl|Für Anfragen zu Ihren Rechten wenden Sie sich an 【Datenschutzkontakt】. Werbung ist unabhängig von Ihrer Anfrage. Sie können Direktwerbung jederzeit widersprechen. Teilen Sie keine unnötigen Gesundheits-, Ausweis- oder Zahlungsdaten mit.`);
 edition('de','B04','Hinweise zu Daten aus anderen Quellen',`
 Herkunft|Wir sind 【Verantwortlicher】. Von 【Quelle】 erhielten wir 【Datenkategorien】 über Sie. Öffentliche Verfügbarkeit — 【Einzelheiten】. Kontakt — 【Datenschutzkontakt】.
 Nutzung|Zweck — 【Zweck】. Rechtsgrundlage — 【Grundlage】. Gegebenenfalls berechtigte Interessen — 【Interessen】. Empfänger — 【Empfänger】. Speicherdauer — 【Dauer】.
@@ -1560,9 +1608,14 @@ edition('es','B01','Política de privacidad',`
 ¿Quién los recibe?|Compartimos los datos con 【destinatarios】 para 【funciones y límites】. Si los transferimos fuera del EEE o a una organización internacional, el destino es 【destino】. Información sobre la decisión de adecuación u otras garantías y cómo obtener una copia — 【detalles】.
 Conservación|Conservamos sus datos durante 【plazo o criterios】 y después aplicamos 【procedimiento de eliminación】. Si la ley exige conservarlos más tiempo, limitamos el uso de acuerdo con 【motivo y duración】.
 Decisiones automatizadas|Decisiones basadas exclusivamente en tratamientos automatizados, incluida la elaboración de perfiles, que pueden afectarle significativamente — 【decisiones o ninguna】. En su caso, lógica, importancia, consecuencias previstas y opciones de revisión humana — 【explicación】.
-Sus derechos|Cuando proceda, puede solicitar el acceso, la rectificación, la supresión, la limitación o la portabilidad y oponerse al tratamiento. Puede retirar el consentimiento en cualquier momento mediante 【canal de retirada】 sin afectar a la licitud del tratamiento anterior. Si se opone al marketing directo, dejaremos de tratar sus datos con ese fin.
+Sus derechos|Cuando proceda, puede solicitar el acceso, la rectificación, la supresión, la limitación o la portabilidad y oponerse al tratamiento. Puede retirar el consentimiento en cualquier momento mediante 【canal de retirada】 sin afectar a la licitud del tratamiento anterior.
+Su derecho de oposición|Puede oponerse en cualquier momento, por motivos relacionados con su situación, al tratamiento basado en una misión de interés público, el ejercicio de poderes públicos o intereses legítimos, incluidos los perfiles correspondientes. Puede oponerse siempre al marketing directo y a los perfiles relacionados. En ese caso dejaremos de tratar sus datos con ese fin. Contacto — 【contacto de privacidad】.
 Solicitudes y reclamaciones|Escriba a 【contacto de privacidad】. Podremos verificar su identidad y explicaremos nuestra respuesta. Puede reclamar ante una autoridad de control mediante 【vía de reclamación】.
-Actualizaciones|Anunciamos los cambios mediante 【canal de notificación】. Antes de usar sus datos para otro fin, le informaremos y solicitaremos su consentimiento cuando sea necesario.`);
+Actualizaciones|Anunciamos los cambios mediante 【canal de notificación】. Antes de usar sus datos para otro fin, le informaremos y solicitaremos su consentimiento cuando sea necesario.
+Alcance y otras fuentes|Esta política cubre 【servicios y exclusiones】. Usted facilita 【datos proporcionados】. Nuestros sistemas registran automáticamente 【datos técnicos y de uso】. Visibilidad de contenidos públicos y papel de terceros — 【detalles】.
+Seguimiento y permisos|Cookies, análisis, publicidad y opciones — 【aviso y ajustes】. Permisos del dispositivo, momento de la solicitud y desactivación — 【detalles】.
+Menores y seguridad|El servicio se dirige a 【edades y territorios】. Tratamiento de datos de menores y contacto para familias — 【medidas】. Protegemos los datos mediante 【medidas generales】.
+Cierre de la cuenta|Solicite el cierre o la eliminación mediante 【procedimiento】. Plazos de eliminación para sistemas activos, copias de seguridad y conservación obligatoria — 【calendario】. Versiones anteriores — 【archivo】.`);
 edition('es','B02','Condiciones de uso y contratación',`
 Prestador y servicio|【Prestador】 ofrece 【producto】 a 【tipo de cliente】. El servicio comprende 【descripción】. Domicilio, registro y contacto — 【datos empresariales】. Versión de 【fecha】.
 Contratación y entrega|Antes de confirmar, puede revisar, corregir y guardar su pedido. El contrato se celebra cuando 【momento de aceptación】. Recibirá una confirmación en soporte duradero por 【medio】. Plazos, zonas y condiciones técnicas — 【condiciones de entrega】.
@@ -1577,7 +1630,7 @@ Conflictos|Envíe sus reclamaciones a 【atención al cliente】. Ley aplicable 
 edition('es','B03','Aviso de privacidad del formulario de consulta',`
 Antes de enviar|【Responsable】 tratará sus datos para 【finalidad】. Utilizamos 【datos】 sobre la base de 【fundamento jurídico】. Son obligatorios 【campos】. Si faltan, 【consecuencia】.
 Destinatarios y conservación|Destinatarios — 【destinatarios】. Conservación — 【plazo o criterios】. Transferencias y derechos — 【política de privacidad】.
-Opciones|Para ejercer sus derechos, escriba a 【contacto de privacidad】. La publicidad es opcional e independiente de la consulta. No incluya datos médicos, documentos de identidad o datos de pago innecesarios.`);
+Opciones|Para ejercer sus derechos, escriba a 【contacto de privacidad】. La publicidad es independiente de la consulta. Puede oponerse a la publicidad directa en cualquier momento. No incluya datos médicos, documentos de identidad o datos de pago innecesarios.`);
 edition('es','B04','Aviso sobre datos obtenidos de terceros',`
 Procedencia|Somos 【responsable】. De 【fuente】 hemos recibido 【categorías de datos】 sobre usted. Disponibilidad pública — 【detalles】. Contacto — 【contacto de privacidad】.
 Uso|Finalidad — 【finalidad】. Base jurídica — 【fundamento】. Intereses legítimos, en su caso — 【intereses】. Destinatarios — 【destinatarios】. Conservación — 【plazo】.
@@ -1609,14 +1662,14 @@ Ajustes|Desactive el permiso en 【ajustes】. Conservación y eliminación de l
 'use strict';
 // US drafts have independent disclosures. Do not inherit EU legal bases or GDPR remedies.
 const usKeys={
- B01:['运营主体 产品 版本日期 隐私联系','美国范围','数据类别 来源 收集示例','目的 对应数据 敏感信息用途','接收方 商业披露明细','出售共享明细 未成年情况','保留期限 删除方式','州法权利 申诉渠道','请求途径 身份核实 代理流程','退出链接 偏好信号 敏感限制','通知入口 无障碍联系'],
+ B01:['运营主体 产品 版本日期 隐私联系','美国范围','数据类别 来源 收集示例','目的 对应数据 敏感信息用途','接收方 商业披露明细','出售共享明细 未成年情况','保留期限 删除方式','州法权利 申诉渠道','请求途径 身份核实 代理流程','退出链接 偏好信号 敏感限制','通知入口 无障碍联系','主动提供 自动采集与记录 公开范围与第三方','追踪说明与设置 权限用途与关闭','适用年龄与地区 未成年人处理安排 对外安全说明','账户关闭方式 备份与清理时间 历史版本入口'],
  B02:['运营主体 产品 客户类型 服务内容 经营者信息 版本日期','成立方式 确认方式 交付条件','客服渠道 权限约定','费用 续订与取消','客服渠道 售后规则','许可范围及期间','隐私政策链接','申诉渠道 退出安排','变更原因 提前通知方式 变更救济','客服渠道 法律及争议解决'],
  B03:['运营主体 数据类别 敏感信息类别','目的 出售共享明细 保留期限','必要项目 拒绝后果','隐私政策链接 退出链接 隐私联系']
 };
 edition('us-en','B01','US privacy policy',`
 Who we are|【Business】 operates 【product】. Last updated on 【date】. Contact us at 【privacy contact】.
 Scope|This policy applies to 【services, locations and residents covered】. The sections on state rights apply where the relevant law covers our activities and your information.
-What we collect|In the past 12 months, we have collected 【categories, including sensitive information】 from 【categories of sources】. Examples for each category are 【examples】.
+What we collect|In the past 12 months, we have collected 【categories, including applicable California statutory and sensitive categories】 from 【categories of sources】. Examples for each category are 【examples】.
 How we use information|We use information for 【purposes】. Each purpose relates to 【categories by purpose】. Our use and disclosure of sensitive information are described here — 【purposes, limits and exceptions】.
 Who receives information|We provide information to 【recipient categories】. For each category disclosed for a business purpose in the past 12 months, the recipients and purposes are 【details or none】.
 Sales and sharing|For the past 12 months, the categories we sold or shared, categories of third parties and purposes are 【details by category or none】. Our knowledge of sales or sharing involving consumers under 16 and applicable safeguards — 【details】.
@@ -1624,7 +1677,11 @@ How long we keep it|For each category our retention period or criteria are 【re
 Your choices and rights|Depending on your state, you may have the right to know, access, obtain a copy, correct or delete information, opt out of sale, sharing or targeted advertising, or limit certain uses of sensitive information. Rights and exceptions in your state — 【state details】. We will not discriminate against you for exercising applicable rights. If available, appeal a decision through 【appeal process】.
 Submitting a request|Use 【request methods and links】. Verification depends on the request and is described here — 【verification process】. An authorized agent may act as described in 【agent procedure】.
 Privacy controls|Manage sale and sharing choices at 【opt-out link or explanation】. We process recognized preference signals as follows — 【signals, effects and confirmation】. Applicable limits on sensitive information and how to exercise them — 【link or explanation】.
-Updates and accessibility|We notify you of changes through 【notice method】. For another format or assistance contact 【accessibility contact】.`,usKeys.B01);
+Updates and accessibility|We notify you of changes through 【notice method】. For another format or assistance contact 【accessibility contact】.
+Sources and public activity|You provide 【information submitted】. We record 【device and usage information】 automatically. Public content visibility and third-party services — 【details】.
+Tracking and permissions|For cookies, analytics, advertising and controls, see 【tracking and privacy settings】. Device permissions, when requested and how to disable them — 【permission details】.
+Children and security|This service is intended for 【ages and locations】. How we handle minors’ information and how parents can contact us — 【arrangements for minors】. We use 【public description of safeguards】 to help protect your information.
+Closing an account|Request closure or deletion through 【account controls】. Timelines for active systems, backups and legally retained records — 【cleanup schedule】. Previous policies are available via 【archive】.`,usKeys.B01);
 edition('us-en','B02','US terms of service',`
 Our service|【Business】 provides 【product】 to 【customer group】. The service includes 【description】. Our address, registration details and contact information are 【business details】. Effective date — 【date】.
 Orders|Review, correct and save your order before submitting it. The agreement takes effect when 【acceptance event】. We send confirmation via 【method】. Timing, delivery area and technical requirements — 【delivery terms】.
@@ -1644,7 +1701,7 @@ Learn more|Read 【privacy policy link】. For applicable sale or sharing opt-ou
 edition('us-es','B01','Política de privacidad para Estados Unidos',`
 Quiénes somos|【Empresa】 opera 【producto】. Última actualización — 【fecha】. Contacto — 【contacto de privacidad】.
 Alcance|Esta política se aplica a 【servicios, lugares y residentes cubiertos】. Los derechos estatales se aplican cuando la ley correspondiente cubre nuestras actividades y su información.
-Información recopilada|En los últimos 12 meses hemos recopilado 【categorías, incluida la información sensible】 de 【categorías de fuentes】. Ejemplos por categoría — 【ejemplos】.
+Información recopilada|En los últimos 12 meses hemos recopilado 【categorías, incluidas las legales de California y las sensibles, cuando proceda】 de 【categorías de fuentes】. Ejemplos por categoría — 【ejemplos】.
 Cómo usamos la información|La usamos para 【finalidades】. A cada finalidad corresponden 【categorías de datos por finalidad】. Uso y divulgación de información sensible — 【fines, límites y excepciones】.
 Destinatarios|Facilitamos información a 【categorías de destinatarios】. Para cada categoría divulgada con un fin empresarial en los últimos 12 meses, los destinatarios y las finalidades son 【detalles o ninguna divulgación】.
 Venta e intercambio|En los últimos 12 meses, las categorías que vendimos o compartimos, los terceros y las finalidades son 【detalles por categoría o ninguna】. Información que tenemos sobre ventas o intercambios de datos de menores de 16 años y las medidas aplicables — 【detalles】.
@@ -1652,7 +1709,11 @@ Conservación|Nuestro plazo o criterios de conservación por categoría son 【p
 Sus derechos|Según su estado, puede tener derecho a conocer, consultar, obtener una copia, corregir o eliminar información, rechazar la venta, el intercambio o la publicidad dirigida, o limitar ciertos usos de información sensible. Derechos y excepciones — 【detalles estatales】. No le discriminaremos por ejercer sus derechos. Si procede, puede apelar mediante 【procedimiento】.
 Solicitudes|Use 【métodos y enlaces】. La verificación depende de la solicitud — 【proceso de verificación】. Un agente autorizado puede actuar según 【procedimiento】.
 Controles|Gestione sus opciones de venta e intercambio en 【enlace o explicación】. Tratamos las señales de preferencia reconocidas del siguiente modo — 【señales, efectos y confirmación】. Límites aplicables al uso de información sensible — 【enlace o explicación】.
-Cambios y accesibilidad|Notificamos los cambios mediante 【medio】. Para recibir otro formato o asistencia, contacte con 【contacto de accesibilidad】.`,usKeys.B01);
+Cambios y accesibilidad|Notificamos los cambios mediante 【medio】. Para recibir otro formato o asistencia, contacte con 【contacto de accesibilidad】.
+Fuentes y actividad pública|Usted facilita 【información enviada】. Registramos automáticamente 【datos técnicos y de uso】. Visibilidad del contenido público y servicios de terceros — 【detalles】.
+Seguimiento y permisos|Cookies, análisis, publicidad y controles — 【aviso y ajustes】. Permisos, momento de la solicitud y desactivación — 【detalles】.
+Menores y seguridad|El servicio se dirige a 【edades y lugares】. Datos de menores y contacto para familias — 【medidas】. Protegemos la información mediante 【medidas generales】.
+Cierre de cuenta|Solicite el cierre o la eliminación mediante 【procedimiento】. Plazos para sistemas activos, copias de seguridad y conservación legal — 【calendario】. Políticas anteriores — 【archivo】.`,usKeys.B01);
 edition('us-es','B02','Condiciones del servicio para Estados Unidos',`
 Servicio|【Empresa】 ofrece 【producto】 a 【clientes】. El servicio incluye 【descripción】. Dirección, registro y contacto — 【datos de la empresa】. Fecha de vigencia — 【fecha】.
 Pedidos|Revise, corrija y guarde su pedido antes de enviarlo. El contrato entra en vigor cuando 【momento de aceptación】. Enviamos la confirmación por 【medio】. Plazos, zona y requisitos técnicos — 【condiciones】.
@@ -1671,17 +1732,117 @@ Su consulta|Necesitamos 【campos obligatorios】 para responder. Si faltan, 【
 Más información|Consulte 【política de privacidad】. Para rechazar la venta o el intercambio, cuando proceda, visite 【enlace o explicación】. Contacto — 【contacto de privacidad】.`,usKeys.B03);
 
 'use strict';
+// Structure informed by General Legal, PC (CC0). All text and rendering here are DataPass work.
+const policyRefs={
+ glEU:['General Legal · GDPR 扩展模板','https://github.com/General-Legal/legal-templates/blob/bac15c1ec456f813e806907bcbcb1d469ddab256/templates/privacy-policy-gdpr/template.md','CC0 1.0','逐项关联用途、数据和适用依据。核对主体、跨境和适用地域，勿沿用美国公司的预设。'],
+ glUS:['General Legal · 美国模板','https://github.com/General-Legal/legal-templates/blob/bac15c1ec456f813e806907bcbcb1d469ddab256/templates/privacy-policy-us/template.md','CC0 1.0','按数据类别区分商业披露与出售或共享。模板开头有混用的地域说明，不能据标题判断适用范围。'],
+ cnilForm:['法国 CNIL · 表单短告知','https://www.cnil.fr/fr/exemples-de-formulaire-de-collecte-de-donnees-caractere-personnel','监管示例','对照两种表单写法。提交前显示关键信息，完整政策与申请入口应能打开。'],
+ cnilShop:['法国 CNIL · 电商与营销','https://www.cnil.fr/fr/exemple-dinformation-clients-dun-site-de-vente-en-ligne-prospection-par-courriel-et-transmission-de','监管示例','订单、营销及向合作伙伴提供资料分开核对。不要照搬案例中的处理依据和期限。'],
+ auto:['Automattic · 公开隐私政策','https://github.com/Automattic/legalmattic/blob/79db26dbedd0d7fc61f55b0f730f9f06898fbc65/Privacy-Policy.md','CC BY-SA 4.0','参考主动提供、自动采集和其他来源的分法，区分公开内容与对外提供。'],
+ base:['Basecamp · SaaS 隐私政策','https://github.com/basecamp/policies/blob/05fb1f9ddaaf604fc5816990fa66f3ffd7f0a462/privacy/index.md','CC BY 4.0','参考账号、付款、权限和删除后的备份安排。核实自己的实际做法。'],
+ regEU:['欧盟 GDPR 第 12–14、21 条','https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/','法规','明确告知义务。适用第 21 条时，最迟首次联系时清楚、单独提示反对权。'],
+ regUS:['加州 CCPA 规则 §§ 7011、7012','https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf#page=21','州法规','先核适用性。区分隐私政策的过往实践与在收集时告知的处理计划。']
+};
+const policyCredit='结构参考 General Legal, PC（CC0 1.0）。另参照 CNIL 实例、Automattic 和 Basecamp 公共政策的栏目设计。正文由 DataPass 自行起草，未经上述机构审定。';
+const policyIndex=()=>[policyCredit,...Object.values(policyRefs).map(([name,url,lic])=>name+'　'+lic+'　'+url)];
+const policyLabels={
+ zh:['用途与数据对照','用途','涉及数据','处理依据','接收方','保存期限'],
+ en:['How we use each type of data','Purpose','Data used','Legal basis','Recipients','Retention'],
+ fr:['Utilisation de vos données','Finalité','Données','Base légale','Destinataires','Conservation'],
+ de:['Verarbeitung nach Zweck','Zweck','Daten','Rechtsgrundlage','Empfänger','Speicherdauer'],
+ es:['Uso de los datos por finalidad','Finalidad','Datos','Base jurídica','Destinatarios','Conservación'],
+ 'us-en':['Information practices by category over the past 12 months','Purpose','Category','Business disclosures','Sale or sharing','Retention'],
+ 'us-es':['Prácticas por categoría en los últimos 12 meses','Finalidad','Categoría','Divulgación empresarial','Venta o intercambio','Conservación']
+};
+const purposeNames={
+ quote:['回复询盘','Respond to enquiries','Répondre aux demandes','Anfragen beantworten','Responder a consultas'],
+ order:['订单与配送','Fulfil orders','Traiter les commandes','Bestellungen abwickeln','Gestionar pedidos'],
+ account:['账户管理','Manage accounts','Gérer les comptes','Konten verwalten','Gestionar cuentas'],
+ help:['客户支持','Provide support','Fournir une assistance','Support leisten','Prestar asistencia'],
+ analytics:['使用分析','Analyse usage','Analyser les usages','Nutzung analysieren','Analizar el uso'],
+ promo:['营销推广','Direct marketing','Prospection commerciale','Direktwerbung','Marketing directo'],
+ security:['防范欺诈','Prevent fraud','Prévenir la fraude','Betrug verhindern','Prevenir el fraude'],
+ extra:['其他用途','Other use','Autre usage','Weiterer Zweck','Otro uso']
+};
+const policyColumns={
+ eu:['目的','对应数据','依据','接收方','保留期限'],
+ us:['目的','数据类别','商业披露明细','出售共享明细','保留期限']
+};
+const purposeKey=(branch,id,key)=>'清单.'+branch+'.'+id+'.'+key;
+const policyBranch=ed=>ed?.code.startsWith('us-')?'us':'eu';
+const policyRowKey=(branch,id,key)=>id==='main'?key:purposeKey(branch,id,key);
+const purposeLabel=(id,code)=>purposeNames[id][['zh','en','fr','de','es'].indexOf(code.split('-').pop())];
+const extraRows=(s,branch)=>s?.policyRows?.[branch]||[];
+function cleanPolicyRows(obj){
+ const result={};
+ for(const branch of ['eu','us']){
+  const list=obj?.[branch];
+  if(!Array.isArray(list)||list.length>Object.keys(purposeNames).length||new Set(list).size!==list.length||list.some(x=>!has(purposeNames,x)))throw Error('隐私政策用途选项无效');
+  result[branch]=[...list];
+ }
+ return result;
+}
+function registerPolicyFields(){
+ for(const branch in policyColumns)for(const id of Object.keys(purposeNames))for(const col of policyColumns[branch]){
+  const k=purposeKey(branch,id,col);
+  allowedValues.add(keyFor('B01',k));
+  for(const ed of editions.values())if(ed.id==='B01'&&policyBranch(ed)===branch)translationKeys.add(localKey(ed.code,templateById('B01'),k));
+ }
+}
+registerPolicyFields();
+function policyGrid(t,ed,s,missing,stale){
+ if(t.id!=='B01')return null;
+ const branch=policyBranch(ed),code=ed?.code||'zh';
+ const [heading,...columns]=policyLabels[code];
+ const rows=['main',...extraRows(s,branch)].map(id=>policyColumns[branch].map((col,i)=>{
+  const key=policyRowKey(branch,id,col);
+  const rowTitle=id==='main'?'':purposeLabel(id,code);
+  const label=id==='main'?col:purposeNames[id][0]+' · '+col;
+  const base=translationBase(t,s,key);
+  const entry=ed&&s?.languages?.values[localKey(ed.code,t,key)];
+  const outdated=entry&&!sameContext(entry,t,s,key);
+  const value=ed?(entry&&!outdated?entry.text.trim():''):base;
+  if(id!=='main'&&!value){
+   missing.push(label);
+   if(outdated)stale.push(label);
+  }
+  const fallback='【'+columns[i]+'】';
+  return i===0&&rowTitle?rowTitle+'\n'+(value||fallback):value||fallback;
+ }));
+ return {heading,columns,rows};
+}
+function gridAsText(grid){
+ if(!grid)return [];
+ return [grid.heading,...grid.rows.map(row=>row.map((v,i)=>grid.columns[i]+' — '+v).join('\n'))];
+}
+
+'use strict';
+// Native Word cells. Allow a long cell to continue onto the next page.
+function wordGrid(grid,para){
+ if(!grid)return '';
+ const widths=[1630,1930,1880,2010,2050];
+ const cell=(v,i,head)=>{
+  const color=head?'DAEFE6':'F7FAF9';
+  return '<w:tc><w:tcPr><w:tcW w:w="'+widths[i]+'" w:type="dxa"/><w:shd w:fill="'+color+'"/></w:tcPr>'+para(head?'TableLabel':'TableValue',v)+'</w:tc>';
+ };
+ const row=(values,head)=>'<w:tr>'+(head?'<w:trPr><w:tblHeader/></w:trPr>':'')+values.map((x,i)=>cell(x,i,head)).join('')+'</w:tr>';
+ const border=['top','left','bottom','right','insideH','insideV'].map(k=>'<w:'+k+' w:val="single" w:sz="5" w:color="CDDCD6"/>').join('');
+ const margins=['top','left','bottom','right'].map(k=>'<w:'+k+' w:w="85" w:type="dxa"/>').join('');
+ return para('Heading1',grid.heading)+'<w:tbl><w:tblPr><w:tblW w:w="9500" w:type="dxa"/><w:tblBorders>'+border+'</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar>'+margins+'</w:tblCellMar></w:tblPr><w:tblGrid>'+widths.map(v=>'<w:gridCol w:w="'+v+'"/>').join('')+'</w:tblGrid>'+row(grid.columns,true)+grid.rows.map(v=>row(v,false)).join('')+'</w:tbl><w:p/>';
+}
+
+'use strict';
 const docLabel=t=>t.id+' '+t.name.replace(/[\\/:*?"<>|]/g,'-');
 const docWarning='内部草稿 · 使用前请核实事实、适用法、语言与签署主体。';
 const draftNotice=t=>docWarning+(/^E0[3-9]$|^E10$/.test(t.id)?' 本页不构成正式 SCC 文本。':'');
 function docText(t,s){
- const {lines,missing}=compose(t,s);
- return [docLabel(t),draftNotice(t),...lines.map(l=>l.join('\n')),'起草提示（对外前删除）',t.when,t.how,'待补项目　'+(missing.join('、')||'请人工复核全文'),t.law,...t.links.map(k=>references[k].join('　'))].join('\n\n');
+ const {lines,missing,grid}=compose(t,s);
+ return [docLabel(t),draftNotice(t),...lines.map(l=>l.join('\n')),...gridAsText(grid),'起草提示（对外前删除）',t.when,t.how,'待补项目　'+(missing.join('、')||'请人工复核全文'),t.law,...t.links.map(k=>references[k].join('　'))].join('\n\n');
 }
 // The blank pack must reproduce byte-for-byte across time zones.
 const archiveDocs=(files,level,project)=>fflate.zipSync(files,project?{level}:{level,mtime:new Date(2026,11,12)});
 function wordDoc(t,s){
- const {lines,missing}=t.local?t:t.handoff?{lines:t.lines,missing:fieldsIn(t)}:compose(t,s);
+ const {lines,missing,grid}=t.local?t:t.handoff?{lines:t.lines,missing:fieldsIn(t)}:compose(t,s);
  const xml=x=>String(x).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
  const header='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
  const ns='http://schemas.openxmlformats.org/wordprocessingml/2006/main',rels='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
@@ -1693,17 +1854,17 @@ function wordDoc(t,s){
  put('word/_rels/document.xml.rels',relationships([['styles','styles.xml'],...t.links.map(k=>['hyperlink',references[k][1]])]));
  const compact=/^(C01|E0[3-7])$/.test(t.id);
  const style=(id,label,size,color,bold,before,keep=false)=>`<w:style w:type="paragraph" w:styleId="${id}" ${id==='Normal'?'w:default="1"':''}><w:name w:val="${label}"/>${id==='Normal'?'':'<w:basedOn w:val="Normal"/>'}<w:pPr>${keep?'<w:keepNext/><w:keepLines/>':''}<w:widowControl/><w:spacing w:before="${before}" w:after="${compact?60:90}" w:line="${compact?285:340}" w:lineRule="auto"/>${id==='Heading1'?'<w:outlineLvl w:val="0"/>':''}</w:pPr><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Microsoft YaHei"/>${bold?'<w:b/>':''}<w:color w:val="${color}"/><w:sz w:val="${size}"/><w:lang w:val="${t.local?.standard||'en-US'}" w:eastAsia="zh-CN"/></w:rPr></w:style>`;
- put('word/styles.xml',`<w:styles xmlns:w="${ns}">`+style('Normal','Normal',22,'203630',false,0)+style('Title','Title',36,'123F39',true,0,true)+style('Heading1','heading 1',25,'12594B',true,compact?90:135,true)+style('Meta','Draft note',19,'785122',false,30)+style('Guide','Instructions',20,'435954',false,0)+'</w:styles>');
+ put('word/styles.xml',`<w:styles xmlns:w="${ns}">`+style('Normal','Normal',22,'203630',false,0)+style('Title','Title',36,'123F39',true,0,true)+style('Heading1','heading 1',25,'12594B',true,compact?90:135,true)+style('Meta','Draft note',19,'785122',false,30)+style('Guide','Instructions',20,'435954',false,0)+(grid?style('TableLabel','Column label',19,'12594B',true,0,true)+style('TableValue','Value',19,'203630',false,0):'')+'</w:styles>');
  const para=(id,value,br=false)=>'<w:p><w:pPr><w:pStyle w:val="'+id+'"/>'+(id==='Guide'?'<w:keepNext/>':'')+(br?'<w:pageBreakBefore/>':'')+'</w:pPr>'+value.split(/(【[^】]+】)/g).map(x=>'<w:r>'+(/^【.*】$/.test(x)?'<w:rPr><w:color w:val="965615"/><w:shd w:fill="FFF1CE"/></w:rPr>':'')+'<w:t xml:space="preserve">'+xml(x).replace(/\r?\n/g,'</w:t><w:br/><w:t xml:space="preserve">')+'</w:t></w:r>').join('')+'</w:p>';
- const body=t.local?para('Meta','DataPass    /    '+t.id+'    /    '+t.local.standard+'    /    '+t.local.count+'    '+missing.length)+para('Title',t.name)+para('Meta',t.local.warning)+lines.map(([h,p])=>para('Heading1',h)+para('Normal',p)).join(''):para('Meta','DataPass    /    '+t.id+'    /    '+groups[t.group]+'    /    待补 '+missing.length+' 项')+para('Title',t.name)+para('Meta',draftNotice(t))+
-  lines.map(([h,p],i)=>para('Heading1',h,!s&&t.id==='E11'&&i===4)+para('Normal',p)).join('')+para('Heading1','起草提示（对外前删除）')+para('Guide',t.when+' '+t.how)+
+ const body=t.local?para('Meta','DataPass    /    '+t.id+'    /    '+t.local.standard+'    /    '+t.local.count+'    '+missing.length)+para('Title',t.name)+para('Meta',t.local.warning)+lines.map(([h,p])=>para('Heading1',h)+para('Normal',p)).join('')+wordGrid(grid,para):para('Meta','DataPass    /    '+t.id+'    /    '+groups[t.group]+'    /    待补 '+missing.length+' 项')+para('Title',t.name)+para('Meta',draftNotice(t))+
+  lines.map(([h,p],i)=>para('Heading1',h,!s&&t.id==='E11'&&i===4)+para('Normal',p)).join('')+wordGrid(grid,para)+para('Heading1','起草提示（对外前删除）')+para('Guide',t.when+' '+t.how)+
   para('Guide',t.law+'　·　规则核对日 2026-12-12')+
   '<w:p>'+t.links.map((k,i)=>`<w:hyperlink r:id="rId${i+2}"><w:r><w:rPr><w:color w:val="12594B"/><w:sz w:val="19"/><w:u w:val="single"/></w:rPr><w:t>${xml(references[k][0])}</w:t></w:r></w:hyperlink><w:r><w:t>　</w:t></w:r>`).join('')+'</w:p>';
  put('word/document.xml',`<w:document xmlns:w="${ns}" xmlns:r="${rels}"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1190" w:bottom="1134" w:left="1190" w:header="560" w:footer="560" w:gutter="0"/></w:sectPr></w:body></w:document>`);
  return archiveDocs(files,6,s);
 }
 function wordPack(list,s){
- const files={},index=['渡数 DataPass 1.2.0　·　'+(s?'项目草稿':'空白模板')+'　·　'+list.length+' 份',docWarning,
+ const files={},index=['渡数 DataPass 1.3.0　·　'+(s?'项目草稿':'空白模板')+'　·　'+list.length+' 份',docWarning,
  '分工示例见模板库 A03。SCC 工作单不能代替正式文本。每个处理目的、接收主体与传输路径单独建档。查找 Word 中的【】补全，删除不适用段落、内部提示和草稿标记，核对实际产品行为。各类备选文件不应全部签署。','正式条款下载　'+references.clauses[1]];
  if(s){
   const r=recommend(s);
@@ -1714,6 +1875,7 @@ function wordPack(list,s){
   files[docLabel(t)+'.docx']=wordDoc(t,s);
   index.push('',docLabel(t),t.when,t.how,'待补　'+(missing.join('、')||'请人工复核全文'),t.law,...t.links.map(k=>references[k].join('　')));
  }
+ if(list.some(t=>['B01','B03'].includes(t.id)))index.push('','隐私政策范本对照',...policyIndex());
  files['00 使用说明与材料目录.txt']=fflate.strToU8('\uFEFF'+index.join('\r\n'));
  return archiveDocs(files,0,s);
 }
@@ -1723,16 +1885,37 @@ function localFile(t,code){
  return t.id+'-'+code+'.docx';
 }
 function externalText(doc){
- return [doc.name,doc.local.warning,...doc.lines.map(x=>x.join('\n'))].join('\n\n');
+ return [doc.name,doc.local.warning,...doc.lines.map(x=>x.join('\n')),...gridAsText(doc.grid)].join('\n\n');
 }
 function starterPack(){
- const files={},guide=['DataPass 1.2.0　/　42 份外文文稿　/　内部草稿','EU 为欧洲工作稿，US 为美国工作稿。同语种的两套文本适用场景不同。请先核对处理事实、适用法及当地语言。','【】为待补字段。核对实际页面与用户路径，完成当地复核后删除草稿提示。','美国 B01、B03 含州法待核项。按适用性删改，勿凭模板承诺已实现的权利机制。',''];
+ const files={},guide=['DataPass 1.3.0　/　42 份外文文稿　/　内部草稿','EU 为欧洲工作稿，US 为美国工作稿。同语种的两套文本适用场景不同。请先核对处理事实、适用法及当地语言。','【】为待补字段。核对实际页面与用户路径，完成当地复核后删除草稿提示。','美国 B01、B03 含州法待核项。按适用性删改，勿凭模板承诺已实现的权利机制。',''];
  for(const ed of editions.values()){
   const t=templateById(ed.id),doc=renderEdition(t,ed,null);
   const path=(ed.code.startsWith('us-')?'US':'EU')+'/'+ed.lang+'/'+localFile(t,ed.code);
   files[path]=wordDoc(doc,null);guide.push(path+'　'+t.name+'　'+ed.name);
  }
  guide.push('',...Object.values(languageSources).map(x=>x.join('　')));
+ guide.push('',...policyIndex());
+ files['00 阅读说明.txt']=fflate.strToU8('\uFEFF'+guide.join('\r\n'));
+ return archiveDocs(files,0,null);
+}
+function privacyPack(){
+ const files={},guide=['DataPass 1.3.0　/　隐私政策与收集时告知　/　空白工作稿',
+  '先按市场选择文件夹。B01 为完整隐私政策，B03 为收集时使用的短告知。两者的主体、数据用途和权利入口应一致。',
+  '中文用于内部梳理。欧洲和美国的英语、西语文件应分开使用。美国涉及加州的部分先核适用性。',
+  '按实际处理活动填【】。有多项用途时，在 Word 中加行或到工作台点选用途。核查全文及页面入口，由熟悉当地实践的人员复核后再发布。',
+  '这 14 份文稿选自中文包和外文包，未包含任何项目填写内容。',''];
+ for(const id of ['B01','B03']){
+  const t=templateById(id);
+  files['中文/'+localFile(t,'zh')]=wordDoc(t,null);
+  guide.push('中文/'+localFile(t,'zh')+'　'+t.name);
+  for(const ed of editions.values())if(ed.id===id){
+   const path=(ed.code.startsWith('us-')?'US':'EU')+'/'+ed.lang+'/'+localFile(t,ed.code);
+   files[path]=wordDoc(renderEdition(t,ed,null),null);
+   guide.push(path+'　'+ed.name);
+  }
+ }
+ guide.push('',...policyIndex());
  files['00 阅读说明.txt']=fflate.strToU8('\uFEFF'+guide.join('\r\n'));
  return archiveDocs(files,0,null);
 }
@@ -1756,6 +1939,7 @@ function marketPack(list,s){
  }
  guide.splice(2,0,'已生成 '+count+' 份外文工作稿，另有 '+open+' 项待单独处理。');
  guide.push('','核对正确语言、经营主体、权利入口、退款规则、跟踪开关及实际响应。删除内部提示后交当地人员复核。',...p.refs.map(k=>languageSources[k].join('　')));
+ if(list.some(t=>['B01','B03'].includes(t.id)))guide.push('',...policyIndex());
  files['00 语言交付清单.txt']=fflate.strToU8('\uFEFF'+guide.join('\r\n'));
  return {count,open,data:archiveDocs(files,0,s)};
 }
@@ -2091,6 +2275,7 @@ function formPreview(t){
  <p class="mat-links">${t.law}　${t.links.map(k=>anchor(references[k][1],references[k][0])).join('　')}</p>
  ${mismatch(t)?'<p class="conflict">本份与当前路径尚未匹配，仅作参考。请先回到上方确认适用条件。</p>':''}
  <div class="between">${btn('mat-toggle',pick?'移出已选':'＋ 加入已选','border')}${btn('mat-copy','复制全文','link')}${btn('mat-empty','单份空白版','link')}</div>
+ ${policyEditor(t,null)}
  <details class="fill"><summary>补全这份材料　<span id="missing"></span></summary>
  <p>标有「共用」的内容用于本项目多份材料，其余仅改本份。灰字来自底稿，补填优先。清空补填可恢复底稿值。传输判断请在上方修改。</p>
  <div class="fill-grid">${keys.map(k=>{const id=keyFor(t.id,k);return `<label>${esc(k)}${sharedNames.includes(k)?' <small>共用</small>':''}<textarea rows="2" maxlength="800" data-fill="${esc(id)}" placeholder="${esc(vars[k]||'待补')}">${esc(vals[id]||'')}</textarea></label>`}).join('')}</div>
@@ -2099,9 +2284,9 @@ function formPreview(t){
 }
 function paintBody(){
  if(desk.lang&&desk.lang!=='source'){paintLocalBody(templateById(desk.current));return}
- const {lines,missing}=compose(templateById(desk.current),s);
+ const {lines,missing,grid}=compose(templateById(desk.current),s);
  $('missing').textContent=missing.length?'还有 '+missing.length+' 项待补':'请复核全文';
- $('mat-body').innerHTML=lines.map(([h,p])=>'<h3>'+esc(h)+'</h3><p>'+esc(p).replace(/【[^】]+】/g,v=>'<mark>'+v+'</mark>')+'</p>').join('');
+ $('mat-body').innerHTML=lines.map(([h,p])=>'<h3>'+esc(h)+'</h3><p>'+esc(p).replace(/【[^】]+】/g,v=>'<mark>'+v+'</mark>')+'</p>').join('')+policyTableHtml(grid);
 }
 function mismatch(t){
  return /^E(0[3-9]|1[01])$/.test(t.id)&&!transferPlan(s).ids.includes(t.id);
@@ -2229,6 +2414,7 @@ function foreignPreview(t,pick){
  return top+`<div class="between local-title"><h3 lang="${ed.standard}">${ed.name}</h3>${btn('ling-doc','下载'+esc(p.label(k))+' Word','primary')}</div>
  <p>${p.us?'美国底本。先核州法覆盖和业务实际。':'欧洲底本。按当地受众和强制规则复核。'}网站条款和隐私告知请分开。自填的中文不会自动混入译稿。</p>
  <div class="between">${btn('ling-copy','复制外文全文','link')}${btn('ling-sheet','下载翻译核对单','link')}${btn('ling-empty','空白外文版','link')}</div>
+ ${policyEditor(t,ed)}
  <details class="fill"><summary>核译项目事实　<span id="missing"></span></summary>
  <p>左侧是中文底稿参考，右侧直接写给读者。名称、链接也请逐项确认。相同市场、受众和语种的共用值会复用。原字段改动后，未经更新的译文从导出中排除。</p>${rows}</details>
  <div class="sheet-preview"><small>外文工作稿　/　${esc(p.label(k))}　/　${ed.standard}</small><div id="mat-body" lang="${ed.standard}"></div></div>`;
@@ -2238,9 +2424,10 @@ function paintLocalBody(t){
  if(!ed)return;
  const doc=renderEdition(t,ed,s);
  $('missing').textContent=doc.missing.length+' 项待补'+(doc.stale.length?'，含 '+doc.stale.length+' 项待重译':'，请复核');
- $('mat-body').innerHTML=doc.lines.map(([h,p])=>'<h3>'+esc(h)+'</h3><p>'+esc(p).replace(/【[^】]+】/g,v=>'<mark>'+v+'</mark>')+'</p>').join('');
+ $('mat-body').innerHTML=doc.lines.map(([h,p])=>'<h3>'+esc(h)+'</h3><p>'+esc(p).replace(/【[^】]+】/g,v=>'<mark>'+v+'</mark>')+'</p>').join('')+policyTableHtml(doc.grid);
 }
 function selectLanguage(k){
+ desk.policyOpen=document.querySelector('.policy-editor')?.open??desk.policyOpen;
  desk.lang=k;const y=$('mat-list').scrollTop;paintCatalog();$('mat-list').scrollTop=y;
  $('preview').scrollIntoView({block:'start'});
 }
@@ -2311,6 +2498,62 @@ document.addEventListener('input',e=>{
 });
 
 'use strict';
+function referenceReader(t,ed){
+ if(!['B01','B03'].includes(t.id))return '';
+ const us=policyBranch(ed)==='us';
+ const keys=us?['glUS','regUS','auto','base','glEU','cnilForm','cnilShop','regEU']:['glEU','cnilForm','cnilShop','regEU','auto','base','glUS','regUS'];
+ return `<div class="purpose-picks">${t.id==='B01'?btn('mat-go-B03','对照收集时短告知 →','link'):btn('mat-go-B01','查看完整隐私政策 →','link')}${btn('policy-pack','下载空白稿 · 7 份政策和 7 份短告知','border')}</div>
+ <details class="policy-sources"><summary>对照公开范本与法规 · 8 项</summary>
+ <p>${policyCredit} 点击链接联网查看原件。</p>
+ ${keys.map(k=>{const [name,url,lic,note]=policyRefs[k];return `<div class="source-entry">${anchor(url,name)} <small>${lic}</small><p>${note}</p></div>`}).join('')}</details>`;
+}
+function policyEditor(t,ed){
+ const refs=referenceReader(t,ed);
+ if(t.id!=='B01')return refs;
+ const branch=policyBranch(ed),active=extraRows(s,branch),us=branch==='us';
+ const fields=policyColumns[branch],headers=policyLabels[ed?.code||'zh'].slice(1);
+ const rows=active.map(id=>{
+  const cells=fields.map((col,i)=>{
+   const k=purposeKey(branch,id,col),base=translationBase(t,s,k);
+   if(!ed)return `<label>${col}<textarea maxlength="800" rows="2" data-fill="${keyFor(t.id,k)}" placeholder="${i?'填写本用途的实际情况':'具体用来做什么'}">${esc(base)}</textarea></label>`;
+   const key=localKey(ed.code,t,k),row=s.languages?.values[key];
+   const old=row&&!sameContext(row,t,s,k);
+   return `<label class="translation-row">${col} · ${headers[i]}${base?'<small>中文参考　'+esc(base)+'</small>':''}
+    <textarea lang="${ed.standard}" maxlength="800" rows="2" data-local="${key}" data-field="${k}">${esc(old?'':row?.text||'')}</textarea>
+    ${old?'<small class="old-text">待重译，旧译　'+esc(row.text)+'</small>':''}</label>`;
+  });
+  return `<fieldset><legend>${purposeNames[id][0]}</legend><div class="purpose-fields">${cells.join('')}</div></fieldset>`;
+ });
+ return refs+`<details class="policy-editor" ${desk.policyOpen?'open':''}><summary>按用途补充明细表 · 已有 ${1+active.length} 行</summary>
+ <p>第一行来自下方「${ed?'核译项目事实':'补全这份材料'}」。点选其他实际用途，每个用途单独填一行。再次点击可从导出中隐藏，已填内容仍保存在项目文件。</p>
+ <p>${us?'美国版按过去十二个月的实践填写。区分商业目的披露与出售或共享，按适用的法定分类逐项说明。':'本表可汇总已分别核查的处理目的。新增一行不会自动评估合法依据，新的目的和传输仍需另建底稿。'}</p>
+ <div class="purpose-picks">${Object.entries(purposeNames).map(([id,[label]])=>`<button data-act="policy-${id}" aria-pressed="${active.includes(id)}" class="${active.includes(id)?'primary':'border'}">${active.includes(id)?'✓ ':'＋ '}${label}</button>`).join('')}</div>
+ ${rows.join('')}</details>`;
+}
+function policyAction(a){
+ if(!a.startsWith('policy-'))return false;
+ if(a==='policy-pack'){download(privacyPack(),'DataPass-Privacy.zip','application/zip',true);return true}
+ const id=a.slice(7);
+ if(!has(purposeNames,id)||desk.current!=='B01')return true;
+ const ed=desk.lang&&desk.lang!=='source'?editionFor(templateById('B01'),s,desk.lang):null;
+ const branch=policyBranch(ed);
+ s.policyRows??={eu:[],us:[]};
+ const arr=s.policyRows[branch];
+ s.policyRows[branch]=arr.includes(id)?arr.filter(x=>x!==id):arr.concat(id);
+ desk.policyOpen=true;dirty=true;invalidate(s,'material');
+ const y=$('mat-list').scrollTop;
+ paintCatalog();$('mat-list').scrollTop=y;
+ document.querySelector('[data-act="policy-'+id+'"]')?.focus({preventScroll:true});
+ return true;
+}
+function policyTableHtml(grid){
+ if(!grid)return '';
+ const markup=v=>esc(v).replace(/【[^】]+】/g,m=>'<mark>'+m+'</mark>');
+ return `<h3>${esc(grid.heading)}</h3><div class="policy-scroll" tabindex="0"><table><thead><tr>${grid.columns.map(v=>'<th scope="col">'+esc(v)+'</th>').join('')}</tr></thead>
+ <tbody>${grid.rows.map(row=>'<tr>'+row.map(v=>'<td>'+markup(v)+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`;
+}
+
+'use strict';
 let savedView=null;
 const go=n=>{view='classic';s.guide.screen=n===3?'report':'classic';s.guide.step=n===3?7:n;page=n;filter='all';mode='all';render(true)};
 function download(data,name,type,anonymous=false){
@@ -2348,7 +2591,7 @@ function demo(){
  dirty=true;go(3);
 }
 function act(a){
- if(languageAction(a)||materialAction(a))return;
+ if(policyAction(a)||languageAction(a)||materialAction(a))return;
  if(navigate(a))return;
  if(a.startsWith('step-')){go(Number(a.slice(5)));return}
  if(a.startsWith('scene-')){

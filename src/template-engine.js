@@ -125,5 +125,5 @@ function compose(t,s){
  const get=k=>(values[keyFor(t.id,k)]??vars[k]??'').trim();
  const missing=fieldsIn(t).filter(k=>!get(k));
  const lines=t.lines.map(([h,p])=>[h,p.replace(/【([^】]+)】/g,(m,k)=>get(k)||m)]);
- return {lines,missing};
+ return {lines,missing,grid:policyGrid(t,null,s,missing,[])};
 }

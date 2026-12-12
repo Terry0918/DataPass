@@ -47,6 +47,7 @@ function foreignPreview(t,pick){
  return top+`<div class="between local-title"><h3 lang="${ed.standard}">${ed.name}</h3>${btn('ling-doc','下载'+esc(p.label(k))+' Word','primary')}</div>
  <p>${p.us?'美国底本。先核州法覆盖和业务实际。':'欧洲底本。按当地受众和强制规则复核。'}网站条款和隐私告知请分开。自填的中文不会自动混入译稿。</p>
  <div class="between">${btn('ling-copy','复制外文全文','link')}${btn('ling-sheet','下载翻译核对单','link')}${btn('ling-empty','空白外文版','link')}</div>
+ ${policyEditor(t,ed)}
  <details class="fill"><summary>核译项目事实　<span id="missing"></span></summary>
  <p>左侧是中文底稿参考，右侧直接写给读者。名称、链接也请逐项确认。相同市场、受众和语种的共用值会复用。原字段改动后，未经更新的译文从导出中排除。</p>${rows}</details>
  <div class="sheet-preview"><small>外文工作稿　/　${esc(p.label(k))}　/　${ed.standard}</small><div id="mat-body" lang="${ed.standard}"></div></div>`;
@@ -56,9 +57,10 @@ function paintLocalBody(t){
  if(!ed)return;
  const doc=renderEdition(t,ed,s);
  $('missing').textContent=doc.missing.length+' 项待补'+(doc.stale.length?'，含 '+doc.stale.length+' 项待重译':'，请复核');
- $('mat-body').innerHTML=doc.lines.map(([h,p])=>'<h3>'+esc(h)+'</h3><p>'+esc(p).replace(/【[^】]+】/g,v=>'<mark>'+v+'</mark>')+'</p>').join('');
+ $('mat-body').innerHTML=doc.lines.map(([h,p])=>'<h3>'+esc(h)+'</h3><p>'+esc(p).replace(/【[^】]+】/g,v=>'<mark>'+v+'</mark>')+'</p>').join('')+policyTableHtml(doc.grid);
 }
 function selectLanguage(k){
+ desk.policyOpen=document.querySelector('.policy-editor')?.open??desk.policyOpen;
  desk.lang=k;const y=$('mat-list').scrollTop;paintCatalog();$('mat-list').scrollTop=y;
  $('preview').scrollIntoView({block:'start'});
 }

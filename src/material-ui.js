@@ -64,6 +64,7 @@ function formPreview(t){
  <p class="mat-links">${t.law}　${t.links.map(k=>anchor(references[k][1],references[k][0])).join('　')}</p>
  ${mismatch(t)?'<p class="conflict">本份与当前路径尚未匹配，仅作参考。请先回到上方确认适用条件。</p>':''}
  <div class="between">${btn('mat-toggle',pick?'移出已选':'＋ 加入已选','border')}${btn('mat-copy','复制全文','link')}${btn('mat-empty','单份空白版','link')}</div>
+ ${policyEditor(t,null)}
  <details class="fill"><summary>补全这份材料　<span id="missing"></span></summary>
  <p>标有「共用」的内容用于本项目多份材料，其余仅改本份。灰字来自底稿，补填优先。清空补填可恢复底稿值。传输判断请在上方修改。</p>
  <div class="fill-grid">${keys.map(k=>{const id=keyFor(t.id,k);return `<label>${esc(k)}${sharedNames.includes(k)?' <small>共用</small>':''}<textarea rows="2" maxlength="800" data-fill="${esc(id)}" placeholder="${esc(vars[k]||'待补')}">${esc(vals[id]||'')}</textarea></label>`}).join('')}</div>
@@ -72,9 +73,9 @@ function formPreview(t){
 }
 function paintBody(){
  if(desk.lang&&desk.lang!=='source'){paintLocalBody(templateById(desk.current));return}
- const {lines,missing}=compose(templateById(desk.current),s);
+ const {lines,missing,grid}=compose(templateById(desk.current),s);
  $('missing').textContent=missing.length?'还有 '+missing.length+' 项待补':'请复核全文';
- $('mat-body').innerHTML=lines.map(([h,p])=>'<h3>'+esc(h)+'</h3><p>'+esc(p).replace(/【[^】]+】/g,v=>'<mark>'+v+'</mark>')+'</p>').join('');
+ $('mat-body').innerHTML=lines.map(([h,p])=>'<h3>'+esc(h)+'</h3><p>'+esc(p).replace(/【[^】]+】/g,v=>'<mark>'+v+'</mark>')+'</p>').join('')+policyTableHtml(grid);
 }
 function mismatch(t){
  return /^E(0[3-9]|1[01])$/.test(t.id)&&!transferPlan(s).ids.includes(t.id);

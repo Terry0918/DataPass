@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
 process.chdir(require('node:path').join(__dirname,'..'));
 const fflate=require('../vendor/fflate.js');
 const ctx=vm.createContext({fflate,assert,console,Uint8Array,Papa:require('../vendor/papaparse.min.js'),taxonomy:{},Date});
-const files=['model','hints','rules','kit','output','assessment','library','agreements','transfers','operations','template-engine','language','local-en','local-fr','local-de','local-es','local-us','word','lang-pack'];
+const files=['model','hints','rules','kit','output','assessment','library','agreements','transfers','operations','template-engine','language','local-en','local-fr','local-de','local-es','local-us','privacy','policy-table','word','lang-pack'];
 vm.runInContext(files.map(n=>fs.readFileSync('src/'+n+'.js','utf8')).join('\n')+String.raw`
 const s=blank('custom');s.materials=materialDraft();
 const t=templateById('B01'),p=()=>languagePlan(s),ed=k=>editionFor(t,s,k);
@@ -45,6 +45,12 @@ for(const bad of [{channels:['fake']},{market:'calif'},{values:{oops:{source:'',
  assert.throws(()=>restore(JSON.stringify({...s,languages:{...cfg,...bad}})));
 }
 assert.equal(editions.size,42);
+for(const rows of [{eu:['unknown'],us:[]},{eu:[],us:['promo','promo']},{eu:'order',us:[]},{eu:['constructor'],us:[]}]){
+ assert.throws(()=>restore(JSON.stringify({...s,policyRows:rows})));
+}
+const pair=fflate.unzipSync(privacyPack());
+assert.equal(Object.keys(pair).length,15);
+assert.equal(Object.keys(pair).filter(k=>k.endsWith('.docx')&&k.includes('B01')).length,7);
 const z=fflate.unzipSync(starterPack());assert.equal(Object.keys(z).length,43);
 for(const ed of editions.values()){
  const t=templateById(ed.id),draft=renderEdition(t,ed,null),xml=extract(wordDoc(draft,null));

@@ -7,9 +7,14 @@ What you need to provide|We need 【required fields】 because of 【legal or co
 Recipients and transfers|We share data with 【recipients】 for 【tasks and restrictions】. For transfers outside the EEA or to international organisations, the destination is 【destination】. Details of any adequacy decision or other safeguards and how to obtain a copy are available at 【transfer information】.
 How long we keep your data|We keep it for 【period or criteria】 and then 【deletion procedure】. Where a law requires longer retention, we limit further use as described in 【reason and duration】.
 Automated decisions|Decisions based solely on automated processing, including profiling, that may significantly affect you are described here — 【decision details or none】. Where applicable, the logic, significance, likely effects and options for human review are 【explanation】.
-Your rights|Where applicable, you can request access, correction, deletion, restriction or portability, or object to processing. Withdraw consent at any time via 【withdrawal method】 without affecting earlier lawful processing. You can object to direct marketing at any time and we will stop that use.
+Your rights|Where applicable, you can request access, correction, deletion, restriction or portability, or object to processing. Withdraw consent at any time via 【withdrawal method】 without affecting earlier lawful processing.
+Your right to object|You may object at any time on grounds relating to your situation to processing based on a public task, official authority or legitimate interests, including related profiling. You can always object to direct marketing, including related profiling. We will then stop processing your data for that marketing. Contact 【privacy contact】.
 Questions and complaints|Send requests to 【privacy contact】. We may need to confirm your identity. We will explain our response. You may complain to a supervisory authority via 【complaint channel】.
-Changes|We announce updates via 【notice channel】. Before using your data for another purpose, we will explain that purpose and provide relevant information. We will seek consent where required.`);
+Changes|We announce updates via 【notice channel】. Before using your data for another purpose, we will explain that purpose and provide relevant information. We will seek consent where required.
+Scope and other sources|This notice covers 【services and exclusions】. You give us 【information you submit】. Our systems automatically record 【device and service data】. Visibility of public content and the role of third-party services are described here — 【visibility and third parties】.
+Tracking and device permissions|For cookies, analytics, advertising and choices, see 【tracking notice and settings】. Permissions, when we request them and how to turn them off — 【permission details】.
+Children and security|The service is intended for 【ages and locations】. How we handle children’s information and how parents can contact us — 【arrangements for minors】. We protect data using 【public description of safeguards】.
+After you close your account|Request closure or deletion via 【account controls】. For active systems, backup copies and legally retained records, the following removal periods apply — 【cleanup schedule】. Previous versions are available via 【archive】.`);
 edition('en','B02','Terms of service',`
 Who provides the service|【Provider】 operates 【product】 for 【customer group】. The service covers 【description】. Address, registration and contact details — 【business details】. Effective date — 【date】.
 Ordering and delivery|You can review, correct and save your order before submitting it. A contract is formed when 【acceptance event】. We send a confirmation you can keep via 【method】. Delivery times, locations and technical conditions are 【delivery details】.
@@ -24,7 +29,7 @@ Disputes|Send complaints to 【support】. Governing law and dispute resolution 
 edition('en','B03','Enquiry form privacy notice',`
 Before you submit|【Controller】 uses your information for 【purpose】. We use 【data involved】 on the basis of 【legal basis】. Required fields are 【fields】. Without them, 【consequence】.
 Sharing and retention|Recipients include 【recipients】. We keep the information for 【period or criteria】. See 【privacy notice link】 for transfers and your rights.
-Your choices|Contact 【privacy contact】 to exercise your rights. Marketing is optional and separate from this enquiry. Please leave out unrelated medical, identity document and payment details.`);
+Your choices|Contact 【privacy contact】 to exercise your rights. Marketing is separate from this enquiry. You may object to direct marketing at any time. Please leave out unrelated medical, identity document and payment details.`);
 edition('en','B04','Notice about data obtained from others',`
 Where we got your details|We are 【controller】. We obtained from 【source】 the following data about you — 【data categories】. Public availability — 【details】. Contact 【privacy contact】.
 How we use them|Our purpose is 【purpose】 and the legal basis is 【basis】. Where applicable, our legitimate interests are 【interests】. Recipients are 【recipients】. Retention — 【period or criteria】.
