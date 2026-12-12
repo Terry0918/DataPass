@@ -1,15 +1,17 @@
 'use strict';
 let savedView=null;
-const go=n=>{page=n;filter='all';mode='all';render(true)};
+const go=n=>{view='classic';s.guide.screen=n===3?'report':'classic';s.guide.step=n===3?7:n;page=n;filter='all';mode='all';render(true)};
 function download(data,name,type){
  const url=URL.createObjectURL(new Blob([data],{type:type+';charset=utf-8'}));
  const a=document.createElement('a');a.download='DataPass-'+title(s).replace(/[^\p{L}\p{N} _-]/gu,'_').slice(0,45)+'-'+name;a.href=url;
  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
-function changed(){
+function changed(kind){
  dirty=true;
  const records=Object.values(s.checks);
- if(records.some(x=>x.done)){
+ const wasReviewed=s.guide.decision!=='pending'||records.some(x=>x.done)||Object.values(s.guide.answers).some(filled);
+ invalidate(s,kind);
+ if(wasReviewed){
   for(const x of records)x.done=false;
   hint('输入已变更。证据索引保留，完成状态已重置，请重新复核。');
  }
@@ -17,7 +19,7 @@ function changed(){
 const replaceOK=()=>!dirty||confirm('当前修改没有另存。继续将替换当前项目，是否继续？');
 function setFields(rows,origin,signals={dynamic:[],tags:[]}){
  if(s.fields.length&&!confirm('替换当前字段清单？已有的分类调整也会被替换。'))return;
- s.fields=rows;s.origin=origin;Object.assign(s,signals);changed();filter='all';render();
+ s.fields=rows;s.origin=origin;Object.assign(s,signals);changed('fields');filter='all';render();
 }
 function fieldDialog(action){
  modal(action==='paste'?'添加字段':'替换为自己的字段',`<p>一行一个字段名，也可用逗号分隔。不要粘贴用户资料。</p><textarea id="names" rows="6" placeholder="姓名，工作邮箱，订单号"></textarea><p>${btn(action==='paste'?'merge':'overwrite','确认','primary')}</p>`);
@@ -28,21 +30,24 @@ function save(){
 }
 function demo(){
  s=blank();Object.assign(s,{name:'德国经销商询价 · 模拟',market:'de',role:'c',scope:'target',route:'direct',track:'yes',vendor:'yes',origin:'虚构演练 · 含广告归因，答案均为假设',from:'外贸网站',to:'中国供应商自营销售团队',fields:parseNames('name,email,phone,company,country,product_type,quantity,message,attribution_consent,device_id','manual'),publicArea:'no',scoring:'no',monitor:'no',special:'no',gov:'no'});
+ s.guide.answers['00A-目标']={state:'recorded',note:'模拟企业面向德国采购联系人报价。首期仅回复主动询盘。',evidence:'演示需求单 A01（虚构）',review:'后续营销用途需另外核对。'};
+ s.guide.answers['05D-拒绝']={state:'todo',note:'准备测试拒绝归因后能否继续提交。',evidence:'',review:''};
  dirty=true;go(3);
 }
 function act(a){
+ if(navigate(a))return;
  if(a.startsWith('step-')){go(Number(a.slice(5)));return}
  if(a.startsWith('scene-')){
   const k=a.slice(6);if(s.scene===k)return;
   if(!replaceOK())return;
   const {market,name,country,role}=s;s=Object.assign(blank(k),{market,name,country,role});dirty=true;render();return;
  }
- if(a.startsWith('remove-')){s.fields.splice(Number(a.slice(7)),1);changed();refreshFields();return}
+ if(a.startsWith('remove-')){s.fields.splice(Number(a.slice(7)),1);changed('fields');refreshFields();return}
  switch(a){
  case 'next': go(page+1);break;
  case 'prev': go(page-1);break;
  case 'demo':if(replaceOK())demo();break;
- case 'new':if(replaceOK()){s=blank('custom');dirty=false;go(0)}break;
+ case 'new':if(replaceOK()){s=blank();dirty=false;view='home';render(true)}break;
  case 'resources':resources();break;
  case 'close':$('dialog').close();break;
  case 'load':$('projectfile').click();break;
@@ -54,7 +59,7 @@ function act(a){
   if(a==='merge'){
    const all=s.fields.concat(f.filter(n=>!s.fields.some(x=>x.label===n.label)));
    if(all.length>250)throw Error('最多支持 250 个字段');
-   s.fields=all;s.dynamic=s.dynamic.filter(n=>!all.some(f=>f.label===n));s.origin='手动补充 · '+s.origin.replace(/^手动补充 · /,'').slice(0,270);changed();filter='all';render();
+   s.fields=all;s.dynamic=s.dynamic.filter(n=>!all.some(f=>f.label===n));s.origin='手动补充 · '+s.origin.replace(/^手动补充 · /,'').slice(0,270);changed('fields');filter='all';render();
   }else setFields(f,'手动录入');
   $('dialog').close();break;
  }
@@ -91,11 +96,11 @@ document.addEventListener('change',async e=>{
  const el=e.target,k=el.dataset.key;
  if(k&&(el.type==='radio'||el.tagName==='SELECT')){
   s[k]=el.value;changed();
-  if(k==='market'){if(s.market!=='other')s.country='';render()}
+  if(k==='market'){if(!['other','outside'].includes(s.market))s.country='';render()}
   if(k==='route')$('pathhint').textContent=routes[s.route];
   if(k==='special'){$('sensitivity').hidden=s.special==='no';if(s.special==='no')s.core=s.scale='u'}
  }
- if(el.dataset.index!==undefined){s.fields[Number(el.dataset.index)].kind=el.value;changed();refreshFields()}
+ if(el.dataset.index!==undefined){s.fields[Number(el.dataset.index)].kind=el.value;changed('fields');refreshFields()}
  if(el.id==='filter'){filter=el.value;refreshFields()}
  if(el.id==='mode'){mode=el.value;render()}
  if(el.type!=='file')return;
@@ -104,7 +109,7 @@ document.addEventListener('change',async e=>{
   if(el.id==='projectfile'){
    if(file.size>1024*1024)throw Error('项目文件超过 1 MB');
    const b=restore(await file.text());
-   if(replaceOK()){s=b;dirty=false;go(3);hint('已打开项目。登记状态来自文件，仍须核验证据。')}
+   if(replaceOK())resume(b);
    return;
   }
   const html=/\.html?$/i.test(file.name);
@@ -120,7 +125,7 @@ document.addEventListener('change',async e=>{
  }catch(err){hint('未导入，原项目保留。'+err.message)}
 });
 window.addEventListener('beforeprint',()=>{
- if(page!==3)return;
+ if(view!=='classic'||page!==3)return;
  savedView={mode,opened:[...document.querySelectorAll('.task[open]')].map(d=>d.dataset.task)};mode='all';render();document.querySelectorAll('.task').forEach(d=>d.open=true);
 });
 window.addEventListener('afterprint',()=>{

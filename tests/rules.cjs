@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
 process.chdir(require('node:path').join(__dirname,'..'));
 const Papa=require('../vendor/papaparse.min.js');
 const taxonomy=Object.fromEntries(require('../vendor/data_categories.json').data_category.map(t=>[t.fides_key,t.name]));
-const {assess,blank,parseNames,restore,csv,brief,sources,scenes,options,openQuestions}=vm.runInNewContext(['model','hints','rules','kit','output'].map(k=>fs.readFileSync('src/'+k+'.js','utf8')).join('\n')+'\n;({assess,blank,parseNames,restore,csv,brief,sources,scenes,options,openQuestions})',{Papa,taxonomy});
+const {assess,blank,parseNames,restore,csv,brief,sources,scenes,options,openQuestions,analyse,invalidate,activeOpinion,papers,entry}=vm.runInNewContext(['model','hints','rules','kit','output','assessment'].map(k=>fs.readFileSync('src/'+k+'.js','utf8')).join('\n')+'\n;({assess,blank,parseNames,restore,csv,brief,sources,scenes,options,openQuestions,analyse,invalidate,activeOpinion,papers,entry})',{Papa,taxonomy});
 let n=0;
 function test(name,run){run();console.log('OK',++n,name)}
 const input=(updates={})=>Object.assign(blank(),updates);
@@ -72,14 +72,34 @@ test('formula escaping and invalid headers',()=>{
 test('project validator and evidence handling',()=>{
  const s=blank();s.checks.SCOPE={proof:'',owner:'测试',done:true};
  assert.equal(restore(JSON.stringify(s)).checks.SCOPE.done,false);
- for(const x of [{v:2},{scene:'constructor'},{fields:[{label:'x',kind:'__proto__'}]},{role:'unknown'}])assert.throws(()=>restore(JSON.stringify(input(x))));
+ for(const x of [{v:3},{scene:'constructor'},{fields:[{label:'x',kind:'__proto__'}]},{role:'unknown'}])assert.throws(()=>restore(JSON.stringify(input(x))));
 });
 test('execution kit adapts to recipient and role',()=>{
  const d=csv(input({route:'direct',track:'no',role:'p'}),'kit');
  assert.ok(!d.includes('07A')&&!d.includes('05D')&&!d.includes('05A'));
  const rows=Papa.parse(csv(input({route:'third',track:'yes',role:'c',china:'yes'}),'kit')).data;
  assert.equal(rows.filter(r=>r[0].startsWith('05D')).length,4);
- assert.ok(rows.some(r=>r[0].startsWith('07A'))&&rows.every(r=>r.length===8));
+ assert.ok(rows.some(r=>r[0].startsWith('07A'))&&rows.every(r=>r.length===10));
+});
+test('old projects migrate without verification claims',()=>{
+ const x=blank();x.v=1;delete x.guide;
+ const b=restore(JSON.stringify(x));assert.equal(b.v,2);assert.equal(b.guide.screen,'report');assert.equal(b.guide.verified,false);
+});
+test('worksheet identity, evidence and inactive rows',()=>{
+ const s=input({route:'third',track:'yes',china:'yes',role:'p'});
+ const all=papers(s);assert.equal(new Set(all.map(x=>x.key)).size,all.length);
+ for(const row of all)s.guide.answers[row.key]={...entry(s.guide,row.key),state:'recorded',note:'模拟',evidence:'K-1'};
+ assert.equal(analyse(restore(JSON.stringify(s))).open.length,0);
+ s.route='local';invalidate(s);
+ assert.ok(!brief(s).includes('07A-接收地'));
+ assert.ok(analyse(s).open.length>0);
+});
+test('a stale review cannot be treated as current',()=>{
+ const s=blank();
+ Object.assign(s.guide,{decision:'limited',reason:'模拟',date:'2026-12-12',reviewer:'A',limit:'示例'});
+ assert.ok(activeOpinion(s.guide));invalidate(s,'fields');assert.ok(!activeOpinion(s.guide));
+ assert.match(analyse(restore(JSON.stringify(s))).opinion,/重审/);
+ for(const extra of [{step:60},{decision:'confirmed'},{answers:{bad:{state:'na'}}}])assert.throws(()=>restore(JSON.stringify({...s,guide:{...s.guide,...extra}})));
 });
 test('cross product, citations, exports, reversible state',()=>{
  let runs=0;

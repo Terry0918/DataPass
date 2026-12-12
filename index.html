@@ -194,13 +194,127 @@ footer{font-size:12px;color:var(--sub);padding:18px 0 34px;border-top:1px solid 
  .inside{padding:0 12px 12px}
  .inside p,.expected,.sub,.record{margin-top:5px}
 }
+
+#app:focus{outline:none}
+.intro{padding:54px 42px}
+.intro h1{font-size:clamp(25px,2.6vw,35px)}
+.intro p{max-width:530px;line-height:1.9;margin-bottom:0}
+.entry-title{margin:28px 0 12px}
+.entry-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:20px}
+.entry{border-radius:18px;border:1px solid var(--line);background:white;padding:30px;display:flex;align-items:start;flex-direction:column;text-align:left;gap:14px}
+.entry:hover{border-color:var(--green);background:#fafffc;box-shadow:0 6px 22px #143b3112}
+.entry strong{font-size:21px}
+.entry>span:not(.pic){font-size:15px;color:var(--sub);font-weight:400;line-height:1.8;max-width:420px}
+.entry .pic{width:50px;height:50px;background:#ebf2fe;color:#32577d}
+.entry:first-child .pic{background:#ddf3e4;color:var(--green)}
+.entry b{display:flex;align-items:center;gap:8px;color:var(--green);margin-top:auto}
+.entry:first-child b{background:var(--green);color:white;border-radius:9px;padding:10px 18px}
+.entry:last-child b{padding:10px 0}
+.link{color:var(--green);padding:6px 9px}
+.resume{padding:20px 25px}
+footer.wrap{margin-top:30px}
+.guide-top{margin:24px 0 13px}
+.guide-top h1{font-size:27px;max-width:80vw}
+.layout{display:grid;grid-template-columns:214px minmax(0,1fr);align-items:start;gap:28px}
+.layout aside{position:sticky;top:16px;display:grid;gap:5px;padding:15px 0}
+.layout progress{width:100%;height:6px;border:0;border-radius:6px;overflow:hidden;accent-color:var(--green);margin-bottom:12px;background:#e0e9e3}
+progress::-webkit-progress-bar{background:#dce9e0}progress::-webkit-progress-value{background:#238460}
+.layout aside button{justify-content:flex-start;gap:14px;color:#486359;padding:11px 14px}
+.layout aside i{display:grid;place-items:center;line-height:1;font-size:13px;font-style:normal;width:24px;height:24px;border-radius:50%;background:#e5ede7}
+.layout aside button.current{background:var(--deep);color:white}
+.layout aside button.current i{background:#d3f4ad;color:var(--deep)}
+.aside-tip{margin:20px 10px;color:#577267;font-size:13px;line-height:1.75}
+.chapter section{padding:28px}
+.chapter .scene{padding:14px 12px;gap:10px}
+.chapter .scene small{max-width:154px}
+.chapter .scene i{right:9px;top:10px}
+.chapter .field{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) auto}
+.foot-nav{position:relative;background:var(--bg);border-top:1px solid var(--line);padding:14px 0;z-index:2}
+.verify{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.verify input{width:18px;height:18px;flex:none}
+.choice-set{min-width:0;border:0;padding:0 0 22px;margin:22px 0 0;border-bottom:1px solid var(--line)}
+.choice-set:last-child{border:0;padding-bottom:0}
+.choice-set legend{font-weight:650;font-size:16px;padding:0}
+.choice-set p{font-size:14px;color:var(--sub);margin:5px 0 12px}
+.radio-list{display:flex;gap:8px;flex-wrap:wrap}
+.radio-list label{position:relative;cursor:pointer}
+.radio-list input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0;width:100%;height:100%}
+.radio-list span{border-radius:10px;border:1px solid #d2e0d8;display:block;min-width:86px;text-align:center;padding:9px 16px;background:white}
+.radio-list.long span{text-align:left}
+.radio-list span:before{content:'';display:inline-block;margin-right:8px;width:10px;height:10px;border-radius:50%;border:1px solid #adbbb5}
+.radio-list input:checked+span{color:#075843;background:#edfaf0;border-color:var(--green)}
+.radio-list input:checked+span:before{background:var(--green);box-shadow:inset 0 0 0 2px #fff;border-color:var(--green)}
+.radio-list input:focus-visible+span{outline:2px solid var(--green);outline-offset:2px}
+.radio-list input[value=u]:checked+span{background:#faf4e8;color:#80521a;border-color:#cfb88e}
+.radio-list input[value=u]:checked+span:before{background:#99651d;border-color:#99651d}
+.choice-set small{margin-top:8px}
+.paperbar{margin:16px 0}
+.paper{border-left:3px solid #35806b;padding:18px 20px;background:#f1f7f4;border-radius:0 10px 10px 0;margin:18px 0}
+.paper h2{margin:8px 0}
+.paper p{margin-bottom:9px}
+.chapter section>label{margin-top:16px}
+.recap>div,.flag{padding:12px 0;display:flex;border-bottom:1px solid var(--line);gap:12px;align-items:center;overflow-wrap:anywhere}
+.recap b{min-width:68px;color:var(--sub)}
+.gaps{margin:18px 0;background:#fcf7ef;border:1px solid #eddec7;border-radius:10px;padding:13px 16px}
+.gaps summary{font-weight:600;color:#82531d}
+.gaps button{margin-top:5px;display:block;text-align:left;overflow-wrap:anywhere}
+.finding h2{margin:9px 0}
+.flag>strong{width:30%}.flag span{flex:1}.flag .link{flex:none}
+.opinion{border-radius:12px;background:#f2f6f4;padding:14px 18px;overflow-wrap:anywhere}
+.opinion p{white-space:pre-wrap}
+.finding .toolbar{margin-bottom:0}
+@media(max-width:1000px){
+ .layout{grid-template-columns:170px minmax(0,1fr);gap:18px}
+ .chapter .scenes{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .intro p{max-width:55%}
+}
+@media(max-width:750px){
+ .layout{display:block}
+ .layout aside{display:flex;position:static;flex-wrap:wrap;gap:6px;padding:0 0 14px}
+ .layout aside button{padding:5px 8px;font-size:12px;gap:5px}
+ .layout aside i{height:18px;width:18px}
+ .layout progress{margin-bottom:5px}
+ .aside-tip{display:none}
+ .intro{padding:26px 20px}
+ .intro p{max-width:100%}.intro>div{max-width:100%}
+ .entry-grid{grid-template-columns:1fr;gap:12px}
+ .entry{padding:20px;gap:10px}
+ .entry-title{margin:18px 0 10px}
+ .entry-title .link{padding:0}
+ .entry .pic{height:38px;width:38px}
+ .entry strong{font-size:18px}
+ .entry>span:not(.pic){font-size:14px}
+ .resume,.chapter section{padding:18px 14px}
+ .guide-top{margin:18px 0 10px}
+ .guide-top h1{font-size:21px;max-width:90vw}
+ .radio-list{gap:6px}
+ .radio-list span{padding:9px 10px;min-width:72px}
+ .radio-list.long label{flex-basis:100%}
+ .chapter .field{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+ .chapter .field small{display:none}
+ .flag{display:grid;grid-template-columns:1fr auto;gap:4px}
+ .flag strong{width:auto}.flag span{grid-column:1/3;grid-row:2}.flag .link{padding:4px}
+ .finding{padding:18px 14px}
+ .foot-nav{gap:6px}
+ .foot-nav button{padding:9px 12px}
+ .paper{padding:14px}
+}
+.print-papers{display:none}
+@media print{
+ .print-papers{display:block}.print-papers>div{margin-bottom:8px;break-inside:avoid}.print-papers p,.print-papers small{white-space:pre-wrap;overflow-wrap:anywhere}
+ .finding button,.foot-nav,.layout aside,.guide-top button,.gaps{display:none}
+ .finding{padding:0 0 10px;border:none}
+ .opinion,.flag{break-inside:avoid}
+ .summary{margin:0}
+ .summary h2{font-size:15pt}
+}
 </style></head>
 <body>
 <header><div class="wrap top">
 <div class="brand"><svg viewBox="0 0 38 38" width="36" height="36" aria-hidden="true"><rect width="38" height="38" rx="11" fill="#124f45"/><path d="M7 14h11a6 6 0 1 1 0 12H9m10-7H6m18-8 5 3-5 3" stroke="#d4fb9b" stroke-width="2.8" stroke-linecap="round" fill="none"/></svg>渡数 <b>DataPass</b></div>
 <nav><button data-act="new">新建</button><button data-act="load">打开项目</button><button data-act="resources">开源与依据</button><button class="border" data-act="save">保存项目</button></nav>
 </div></header>
-<main class="wrap" id="app"></main><footer class="wrap">渡数 DataPass　·　v0.1.0　<span>离线运行，关闭前请保存项目。文件由你自行保管。</span></footer>
+<main class="wrap" id="app" tabindex="-1"></main><footer class="wrap">渡数 DataPass　·　v1.0.0　<span>离线运行，关闭前请保存项目。文件由你自行保管。</span></footer>
 <dialog id="dialog"><div id="panel"></div></dialog><div id="notice" role="status" hidden></div>
 <input type="file" id="projectfile" accept=".json" hidden><input type="file" id="datafile" accept=".csv,.tsv,.html,.htm" hidden>
 <script>/* @license
@@ -212,7 +326,7 @@ License: MIT
 ((e,t)=>{"function"==typeof define&&define.amd?define([],t):"object"==typeof module&&"undefined"!=typeof exports?module.exports=t():e.Papa=t()})(this,function r(){var n="undefined"!=typeof self?self:"undefined"!=typeof window?window:void 0!==n?n:{};var d,s=!n.document&&!!n.postMessage,a=n.IS_PAPA_WORKER||!1,o={},h=0,v={};function u(e){this._handle=null,this._finished=!1,this._completed=!1,this._halted=!1,this._input=null,this._baseIndex=0,this._partialLine="",this._rowCount=0,this._start=0,this._nextChunk=null,this.isFirstChunk=!0,this._completeResults={data:[],errors:[],meta:{}},function(e){var t=b(e);t.chunkSize=parseInt(t.chunkSize),e.step||e.chunk||(t.chunkSize=null);this._handle=new i(t),(this._handle.streamer=this)._config=t}.call(this,e),this.parseChunk=function(t,e){var i=parseInt(this._config.skipFirstNLines)||0;if(this.isFirstChunk&&0<i){let e=this._config.newline;e||(r=this._config.quoteChar||'"',e=this._handle.guessLineEndings(t,r)),t=[...t.split(e).slice(i)].join(e)}this.isFirstChunk&&U(this._config.beforeFirstChunk)&&void 0!==(r=this._config.beforeFirstChunk(t))&&(t=r),this.isFirstChunk=!1,this._halted=!1;var i=this._partialLine+t,r=(this._partialLine="",this._handle.parse(i,this._baseIndex,!this._finished));if(!this._handle.paused()&&!this._handle.aborted()){t=r.meta.cursor,i=(this._finished||(this._partialLine=i.substring(t-this._baseIndex),this._baseIndex=t),r&&r.data&&(this._rowCount+=r.data.length),this._finished||this._config.preview&&this._rowCount>=this._config.preview);if(a)n.postMessage({results:r,workerId:v.WORKER_ID,finished:i});else if(U(this._config.chunk)&&!e){if(this._config.chunk(r,this._handle),this._handle.paused()||this._handle.aborted())return void(this._halted=!0);this._completeResults=r=void 0}return this._config.step||this._config.chunk||(this._completeResults.data=this._completeResults.data.concat(r.data),this._completeResults.errors=this._completeResults.errors.concat(r.errors),this._completeResults.meta=r.meta),this._completed||!i||!U(this._config.complete)||r&&r.meta.aborted||(this._config.complete(this._completeResults,this._input),this._completed=!0),i||r&&r.meta.paused||this._nextChunk(),r}this._halted=!0},this._sendError=function(e){U(this._config.error)?this._config.error(e):a&&this._config.error&&n.postMessage({workerId:v.WORKER_ID,error:e,finished:!1})}}function f(e){var r;(e=e||{}).chunkSize||(e.chunkSize=v.RemoteChunkSize),u.call(this,e),this._nextChunk=s?function(){this._readChunk(),this._chunkLoaded()}:function(){this._readChunk()},this.stream=function(e){this._input=e,this._nextChunk()},this._readChunk=function(){if(this._finished)this._chunkLoaded();else{if(r=new XMLHttpRequest,this._config.withCredentials&&(r.withCredentials=this._config.withCredentials),s||(r.onload=y(this._chunkLoaded,this),r.onerror=y(this._chunkError,this)),r.open(this._config.downloadRequestBody?"POST":"GET",this._input,!s),this._config.downloadRequestHeaders){var e,t=this._config.downloadRequestHeaders;for(e in t)r.setRequestHeader(e,t[e])}var i;this._config.chunkSize&&(i=this._start+this._config.chunkSize-1,r.setRequestHeader("Range","bytes="+this._start+"-"+i));try{r.send(this._config.downloadRequestBody)}catch(e){this._chunkError(e.message)}s&&0===r.status&&this._chunkError()}},this._chunkLoaded=function(){4===r.readyState&&(r.status<200||400<=r.status?this._chunkError():(this._start+=this._config.chunkSize||r.responseText.length,this._finished=!this._config.chunkSize||this._start>=(e=>null!==(e=e.getResponseHeader("Content-Range"))?parseInt(e.substring(e.lastIndexOf("/")+1)):-1)(r),this.parseChunk(r.responseText)))},this._chunkError=function(e){e=r.statusText||e;this._sendError(new Error(e))}}function l(e){(e=e||{}).chunkSize||(e.chunkSize=v.LocalChunkSize),u.call(this,e);var i,r,n="undefined"!=typeof FileReader;this.stream=function(e){this._input=e,r=e.slice||e.webkitSlice||e.mozSlice,n?((i=new FileReader).onload=y(this._chunkLoaded,this),i.onerror=y(this._chunkError,this)):i=new FileReaderSync,this._nextChunk()},this._nextChunk=function(){this._finished||this._config.preview&&!(this._rowCount<this._config.preview)||this._readChunk()},this._readChunk=function(){var e=this._input,t=(this._config.chunkSize&&(t=Math.min(this._start+this._config.chunkSize,this._input.size),e=r.call(e,this._start,t)),i.readAsText(e,this._config.encoding));n||this._chunkLoaded({target:{result:t}})},this._chunkLoaded=function(e){this._start+=this._config.chunkSize,this._finished=!this._config.chunkSize||this._start>=this._input.size,this.parseChunk(e.target.result)},this._chunkError=function(){this._sendError(i.error)}}function c(e){var i;u.call(this,e=e||{}),this.stream=function(e){return i=e,this._nextChunk()},this._nextChunk=function(){var e,t;if(!this._finished)return e=this._config.chunkSize,i=e?(t=i.substring(0,e),i.substring(e)):(t=i,""),this._finished=!i,this.parseChunk(t)}}function p(e){u.call(this,e=e||{});var t=[],i=!0,r=!1;this.pause=function(){u.prototype.pause.apply(this,arguments),this._input.pause()},this.resume=function(){u.prototype.resume.apply(this,arguments),this._input.resume()},this.stream=function(e){this._input=e,this._input.on("data",this._streamData),this._input.on("end",this._streamEnd),this._input.on("error",this._streamError)},this._checkIsFinished=function(){r&&1===t.length&&(this._finished=!0)},this._nextChunk=function(){this._checkIsFinished(),t.length?this.parseChunk(t.shift()):i=!0},this._streamData=y(function(e){try{t.push("string"==typeof e?e:e.toString(this._config.encoding)),i&&(i=!1,this._checkIsFinished(),this.parseChunk(t.shift()))}catch(e){this._streamError(e)}},this),this._streamError=y(function(e){this._streamCleanUp(),this._sendError(e)},this),this._streamEnd=y(function(){this._streamCleanUp(),r=!0,this._streamData("")},this),this._streamCleanUp=y(function(){this._input.removeListener("data",this._streamData),this._input.removeListener("end",this._streamEnd),this._input.removeListener("error",this._streamError)},this)}function i(m){var n,s,a,t,o=Math.pow(2,53),h=-o,u=/^\s*-?(\d+\.?|\.\d+|\d+\.\d+)([eE][-+]?\d+)?\s*$/,d=/^((\d{4}-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d:[0-5]\d\.\d+([+-][0-2]\d:[0-5]\d|Z))|(\d{4}-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d:[0-5]\d([+-][0-2]\d:[0-5]\d|Z))|(\d{4}-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d([+-][0-2]\d:[0-5]\d|Z)))$/,i=this,r=0,f=0,l=!1,e=!1,c=[],p={data:[],errors:[],meta:{}};function y(e){return"greedy"===m.skipEmptyLines?""===e.join("").trim():1===e.length&&0===e[0].length}function g(){if(p&&a&&(k("Delimiter","UndetectableDelimiter","Unable to auto-detect delimiting character; defaulted to '"+v.DefaultDelimiter+"'"),a=!1),m.skipEmptyLines&&(p.data=p.data.filter(function(e){return!y(e)})),_()){if(p)if(Array.isArray(p.data[0])){for(var e=0;_()&&e<p.data.length;e++)p.data[e].forEach(t);p.data.splice(0,1)}else p.data.forEach(t);function t(e,t){U(m.transformHeader)&&(e=m.transformHeader(e,t)),c.push(e)}}function i(e,t){for(var i=m.header?{}:[],r=0;r<e.length;r++){var n=r,s=e[r],s=((e,t)=>(e=>(m.dynamicTypingFunction&&void 0===m.dynamicTyping[e]&&(m.dynamicTyping[e]=m.dynamicTypingFunction(e)),!0===(m.dynamicTyping[e]||m.dynamicTyping)))(e)?"true"===t||"TRUE"===t||"false"!==t&&"FALSE"!==t&&((e=>{if(u.test(e)){e=parseFloat(e);if(h<e&&e<o)return 1}})(t)?parseFloat(t):d.test(t)?new Date(t):""===t?null:t):t)(n=m.header?r>=c.length?"__parsed_extra":c[r]:n,s=m.transform?m.transform(s,n):s);"__parsed_extra"===n?(i[n]=i[n]||[],i[n].push(s)):i[n]=s}return m.header&&(r>c.length?k("FieldMismatch","TooManyFields","Too many fields: expected "+c.length+" fields but parsed "+r,f+t):r<c.length&&k("FieldMismatch","TooFewFields","Too few fields: expected "+c.length+" fields but parsed "+r,f+t)),i}var r;p&&(m.header||m.dynamicTyping||m.transform)&&(r=1,!p.data.length||Array.isArray(p.data[0])?(p.data=p.data.map(i),r=p.data.length):p.data=i(p.data,0),m.header&&p.meta&&(p.meta.fields=c),f+=r)}function _(){return m.header&&0===c.length}function k(e,t,i,r){e={type:e,code:t,message:i};void 0!==r&&(e.row=r),p.errors.push(e)}U(m.step)&&(t=m.step,m.step=function(e){p=e,_()?g():(g(),0!==p.data.length&&(r+=e.data.length,m.preview&&r>m.preview?s.abort():(p.data=p.data[0],t(p,i))))}),this.parse=function(e,t,i){var r=m.quoteChar||'"',r=(m.newline||(m.newline=this.guessLineEndings(e,r)),a=!1,m.delimiter?U(m.delimiter)&&(m.delimiter=m.delimiter(e),p.meta.delimiter=m.delimiter):((r=((e,t,i,r,n)=>{var s,a,o,h;n=n||[",","\t","|",";",v.RECORD_SEP,v.UNIT_SEP];for(var u=0;u<n.length;u++){for(var d,f=n[u],l=0,c=0,p=0,g=(o=void 0,new E({comments:r,delimiter:f,newline:t,preview:10}).parse(e)),_=0;_<g.data.length;_++)i&&y(g.data[_])?p++:(d=g.data[_].length,c+=d,void 0===o?o=d:0<d&&(l+=Math.abs(d-o),o=d));0<g.data.length&&(c/=g.data.length-p),(void 0===a||l<=a)&&(void 0===h||h<c)&&1.99<c&&(a=l,s=f,h=c)}return{successful:!!(m.delimiter=s),bestDelimiter:s}})(e,m.newline,m.skipEmptyLines,m.comments,m.delimitersToGuess)).successful?m.delimiter=r.bestDelimiter:(a=!0,m.delimiter=v.DefaultDelimiter),p.meta.delimiter=m.delimiter),b(m));return m.preview&&m.header&&r.preview++,n=e,s=new E(r),p=s.parse(n,t,i),g(),l?{meta:{paused:!0}}:p||{meta:{paused:!1}}},this.paused=function(){return l},this.pause=function(){l=!0,s.abort(),n=U(m.chunk)?"":n.substring(s.getCharIndex())},this.resume=function(){i.streamer._halted?(l=!1,i.streamer.parseChunk(n,!0)):setTimeout(i.resume,3)},this.aborted=function(){return e},this.abort=function(){e=!0,s.abort(),p.meta.aborted=!0,U(m.complete)&&m.complete(p),n=""},this.guessLineEndings=function(e,t){e=e.substring(0,1048576);var t=new RegExp(P(t)+"([^]*?)"+P(t),"gm"),i=(e=e.replace(t,"")).split("\r"),t=e.split("\n"),e=1<t.length&&t[0].length<i[0].length;if(1===i.length||e)return"\n";for(var r=0,n=0;n<i.length;n++)"\n"===i[n][0]&&r++;return r>=i.length/2?"\r\n":"\r"}}function P(e){return e.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}function E(C){var S=(C=C||{}).delimiter,O=C.newline,x=C.comments,I=C.step,A=C.preview,T=C.fastMode,D=null,L=!1,F=null==C.quoteChar?'"':C.quoteChar,j=F;if(void 0!==C.escapeChar&&(j=C.escapeChar),("string"!=typeof S||-1<v.BAD_DELIMITERS.indexOf(S))&&(S=","),x===S)throw new Error("Comment character same as delimiter");!0===x?x="#":("string"!=typeof x||-1<v.BAD_DELIMITERS.indexOf(x))&&(x=!1),"\n"!==O&&"\r"!==O&&"\r\n"!==O&&(O="\n");var z=0,M=!1;this.parse=function(i,t,r){if("string"!=typeof i)throw new Error("Input must be a string");var n=i.length,e=S.length,s=O.length,a=x.length,o=U(I),h=[],u=[],d=[],f=z=0;if(!i)return w();if(T||!1!==T&&-1===i.indexOf(F)){for(var l=i.split(O),c=0;c<l.length;c++){if(d=l[c],z+=d.length,c!==l.length-1)z+=O.length;else if(r)return w();if(!x||d.substring(0,a)!==x){if(o){if(h=[],k(d.split(S)),R(),M)return w()}else k(d.split(S));if(A&&A<=c)return h=h.slice(0,A),w(!0)}}return w()}for(var p=i.indexOf(S,z),g=i.indexOf(O,z),_=new RegExp(P(j)+P(F),"g"),m=i.indexOf(F,z);;)if(i[z]===F)for(m=z,z++;;){if(-1===(m=i.indexOf(F,m+1)))return r||u.push({type:"Quotes",code:"MissingQuotes",message:"Quoted field unterminated",row:h.length,index:z}),E();if(m===n-1)return E(i.substring(z,m).replace(_,F));if(F===j&&i[m+1]===j)m++;else if(F===j||0===m||i[m-1]!==j){-1!==p&&p<m+1&&(p=i.indexOf(S,m+1));var y=v(-1===(g=-1!==g&&g<m+1?i.indexOf(O,m+1):g)?p:Math.min(p,g));if(i.substr(m+1+y,e)===S){d.push(i.substring(z,m).replace(_,F)),i[z=m+1+y+e]!==F&&(m=i.indexOf(F,z)),p=i.indexOf(S,z),g=i.indexOf(O,z);break}y=v(g);if(i.substring(m+1+y,m+1+y+s)===O){if(d.push(i.substring(z,m).replace(_,F)),b(m+1+y+s),p=i.indexOf(S,z),m=i.indexOf(F,z),o&&(R(),M))return w();if(A&&h.length>=A)return w(!0);break}u.push({type:"Quotes",code:"InvalidQuotes",message:"Trailing quote on quoted field is malformed",row:h.length,index:z}),m++}}else if(x&&0===d.length&&i.substring(z,z+a)===x){if(-1===g)return w();z=g+s,g=i.indexOf(O,z),p=i.indexOf(S,z)}else if(-1!==p&&(p<g||-1===g))d.push(i.substring(z,p)),z=p+e,p=i.indexOf(S,z);else{if(-1===g)break;if(d.push(i.substring(z,g)),b(g+s),o&&(R(),M))return w();if(A&&h.length>=A)return w(!0)}return E();function k(e){h.push(e),f=z}function v(e){var t=0;return t=-1!==e&&(e=i.substring(m+1,e))&&""===e.trim()?e.length:t}function E(e){return r||(void 0===e&&(e=i.substring(z)),d.push(e),z=n,k(d),o&&R()),w()}function b(e){z=e,k(d),d=[],g=i.indexOf(O,z)}function w(e){if(C.header&&!t&&h.length&&!L){var s=h[0],a=Object.create(null),o=new Set(s);let n=!1;for(let r=0;r<s.length;r++){let i=s[r];if(a[i=U(C.transformHeader)?C.transformHeader(i,r):i]){let e,t=a[i];for(;e=i+"_"+t,t++,o.has(e););o.add(e),s[r]=e,a[i]++,n=!0,(D=null===D?{}:D)[e]=i}else a[i]=1,s[r]=i;o.add(i)}n&&console.warn("Duplicate headers found and renamed."),L=!0}return{data:h,errors:u,meta:{delimiter:S,linebreak:O,aborted:M,truncated:!!e,cursor:f+(t||0),renamedHeaders:D}}}function R(){I(w()),h=[],u=[]}},this.abort=function(){M=!0},this.getCharIndex=function(){return z}}function g(e){var t=e.data,i=o[t.workerId],r=!1;if(t.error)i.userError(t.error,t.file);else if(t.results&&t.results.data){var n={abort:function(){r=!0,_(t.workerId,{data:[],errors:[],meta:{aborted:!0}})},pause:m,resume:m};if(U(i.userStep)){for(var s=0;s<t.results.data.length&&(i.userStep({data:t.results.data[s],errors:t.results.errors,meta:t.results.meta},n),!r);s++);delete t.results}else U(i.userChunk)&&(i.userChunk(t.results,n,t.file),delete t.results)}t.finished&&!r&&_(t.workerId,t.results)}function _(e,t){var i=o[e];U(i.userComplete)&&i.userComplete(t),i.terminate(),delete o[e]}function m(){throw new Error("Not implemented.")}function b(e){if("object"!=typeof e||null===e)return e;var t,i=Array.isArray(e)?[]:{};for(t in e)i[t]=b(e[t]);return i}function y(e,t){return function(){e.apply(t,arguments)}}function U(e){return"function"==typeof e}return v.parse=function(e,t){var i=(t=t||{}).dynamicTyping||!1;U(i)&&(t.dynamicTypingFunction=i,i={});if(t.dynamicTyping=i,t.transform=!!U(t.transform)&&t.transform,!t.worker||!v.WORKERS_SUPPORTED)return i=null,v.NODE_STREAM_INPUT,"string"==typeof e?(e=(e=>65279!==e.charCodeAt(0)?e:e.slice(1))(e),i=new(t.download?f:c)(t)):!0===e.readable&&U(e.read)&&U(e.on)?i=new p(t):(n.File&&e instanceof File||e instanceof Object)&&(i=new l(t)),i.stream(e);(i=(()=>{var e;return!!v.WORKERS_SUPPORTED&&(e=(()=>{var e=n.URL||n.webkitURL||null,t=r.toString();return v.BLOB_URL||(v.BLOB_URL=e.createObjectURL(new Blob(["var global = (function() { if (typeof self !== 'undefined') { return self; } if (typeof window !== 'undefined') { return window; } if (typeof global !== 'undefined') { return global; } return {}; })(); global.IS_PAPA_WORKER=true; ","(",t,")();"],{type:"text/javascript"})))})(),(e=new n.Worker(e)).onmessage=g,e.id=h++,o[e.id]=e)})()).userStep=t.step,i.userChunk=t.chunk,i.userComplete=t.complete,i.userError=t.error,t.step=U(t.step),t.chunk=U(t.chunk),t.complete=U(t.complete),t.error=U(t.error),delete t.worker,i.postMessage({input:e,config:t,workerId:i.id})},v.unparse=function(e,t){var n=!1,_=!0,m=",",y="\r\n",s='"',a=s+s,i=!1,r=null,o=!1,h=((()=>{if("object"==typeof t){if("string"!=typeof t.delimiter||v.BAD_DELIMITERS.filter(function(e){return-1!==t.delimiter.indexOf(e)}).length||(m=t.delimiter),"boolean"!=typeof t.quotes&&"function"!=typeof t.quotes&&!Array.isArray(t.quotes)||(n=t.quotes),"boolean"!=typeof t.skipEmptyLines&&"string"!=typeof t.skipEmptyLines||(i=t.skipEmptyLines),"string"==typeof t.newline&&(y=t.newline),"string"==typeof t.quoteChar&&(s=t.quoteChar),"boolean"==typeof t.header&&(_=t.header),Array.isArray(t.columns)){if(0===t.columns.length)throw new Error("Option columns is empty");r=t.columns}void 0!==t.escapeChar&&(a=t.escapeChar+s),t.escapeFormulae instanceof RegExp?o=t.escapeFormulae:"boolean"==typeof t.escapeFormulae&&t.escapeFormulae&&(o=/^[=+\-@\t\r].*$/)}})(),new RegExp(P(s),"g"));"string"==typeof e&&(e=JSON.parse(e));if(Array.isArray(e)){if(!e.length||Array.isArray(e[0]))return u(null,e,i);if("object"==typeof e[0])return u(r||Object.keys(e[0]),e,i)}else if("object"==typeof e)return"string"==typeof e.data&&(e.data=JSON.parse(e.data)),Array.isArray(e.data)&&(e.fields||(e.fields=e.meta&&e.meta.fields||r),e.fields||(e.fields=Array.isArray(e.data[0])?e.fields:"object"==typeof e.data[0]?Object.keys(e.data[0]):[]),Array.isArray(e.data[0])||"object"==typeof e.data[0]||(e.data=[e.data])),u(e.fields||[],e.data||[],i);throw new Error("Unable to serialize unrecognized input");function u(e,t,i){var r="",n=("string"==typeof e&&(e=JSON.parse(e)),"string"==typeof t&&(t=JSON.parse(t)),Array.isArray(e)&&0<e.length),s=!Array.isArray(t[0]);if(n&&_){for(var a=0;a<e.length;a++)0<a&&(r+=m),r+=k(e[a],a);0<t.length&&(r+=y)}for(var o=0;o<t.length;o++){var h=(n?e:t[o]).length,u=!1,d=n?0===Object.keys(t[o]).length:0===t[o].length;if(i&&!n&&(u="greedy"===i?""===t[o].join("").trim():1===t[o].length&&0===t[o][0].length),"greedy"===i&&n){for(var f=[],l=0;l<h;l++){var c=s?e[l]:l;f.push(t[o][c])}u=""===f.join("").trim()}if(!u){for(var p=0;p<h;p++){0<p&&!d&&(r+=m);var g=n&&s?e[p]:p;r+=k(t[o][g],p)}o<t.length-1&&(!i||0<h&&!d)&&(r+=y)}}return r}function k(e,t){var i,r;return null==e?"":e.constructor===Date?JSON.stringify(e).slice(1,25):(r=!1,o&&"string"==typeof e&&o.test(e)&&(e="'"+e,r=!0),i=e.toString().replace(h,a),(r=r||!0===n||"function"==typeof n&&n(e,t)||Array.isArray(n)&&n[t]||((e,t)=>{for(var i=0;i<t.length;i++)if(-1<e.indexOf(t[i]))return!0;return!1})(i,v.BAD_DELIMITERS)||-1<i.indexOf(m)||" "===i.charAt(0)||" "===i.charAt(i.length-1))?s+i+s:i)}},v.RECORD_SEP=String.fromCharCode(30),v.UNIT_SEP=String.fromCharCode(31),v.BYTE_ORDER_MARK="\ufeff",v.BAD_DELIMITERS=["\r","\n",'"',v.BYTE_ORDER_MARK],v.WORKERS_SUPPORTED=!s&&!!n.Worker,v.NODE_STREAM_INPUT=1,v.LocalChunkSize=10485760,v.RemoteChunkSize=5242880,v.DefaultDelimiter=",",v.Parser=E,v.ParserHandle=i,v.NetworkStreamer=f,v.FileStreamer=l,v.StringStreamer=c,v.ReadableStreamStreamer=p,n.jQuery&&((d=n.jQuery).fn.parse=function(o){var i=o.config||{},h=[];return this.each(function(e){if(!("INPUT"===d(this).prop("tagName").toUpperCase()&&"file"===d(this).attr("type").toLowerCase()&&n.FileReader)||!this.files||0===this.files.length)return!0;for(var t=0;t<this.files.length;t++)h.push({file:this.files[t],inputElem:this,instanceConfig:d.extend({},i)})}),e(),this;function e(){if(0===h.length)U(o.complete)&&o.complete();else{var e,t,i,r,n=h[0];if(U(o.before)){var s=o.before(n.file,n.inputElem);if("object"==typeof s){if("abort"===s.action)return e="AbortError",t=n.file,i=n.inputElem,r=s.reason,void(U(o.error)&&o.error({name:e},t,i,r));if("skip"===s.action)return void u();"object"==typeof s.config&&(n.instanceConfig=d.extend(n.instanceConfig,s.config))}else if("skip"===s)return void u()}var a=n.instanceConfig.complete;n.instanceConfig.complete=function(e){U(a)&&a(e,n.file,n.inputElem),u()},v.parse(n.file,n.instanceConfig)}}function u(){h.splice(0,1),e()}}),a&&(n.onmessage=function(e){e=e.data;void 0===v.WORKER_ID&&e&&(v.WORKER_ID=e.workerId);"string"==typeof e.input?n.postMessage({workerId:v.WORKER_ID,results:v.parse(e.input,e.config),finished:!0}):(n.File&&e.input instanceof File||e.input instanceof Object)&&(e=v.parse(e.input,e.config))&&n.postMessage({workerId:v.WORKER_ID,results:e,finished:!0})}),(f.prototype=Object.create(u.prototype)).constructor=f,(l.prototype=Object.create(u.prototype)).constructor=l,(c.prototype=Object.create(c.prototype)).constructor=c,(p.prototype=Object.create(u.prototype)).constructor=p,v});
 ;(()=>{
 const taxonomy={"system":"System Data","system.authentication":"Authentication Data","system.operations":"Operations Data","user":"User Data","user.account":"Account Information","user.authorization":"Authorization Information","user.behavior":"Observed Behavior","user.biometric":"Biometric Data","user.childrens":"Children's Data","user.contact":"Contact Data","user.content":"User Content","user.demographic":"Demographic Data","user.location":"Location Data","user.device":"Device Data","user.payment":"Payment Data","user.social":"Social Data","user.unique_id":"Unique ID","user.telemetry":"Telemetry Data","user.user_sensor":"User Sensor Data","user.workplace":"Workplace","user.sensor":"Sensor Data","user.financial":"Financial Data","user.government_id":"Government ID","user.health_and_medical":"Health and Medical Data","user.name":"Name","user.criminal_history":"Criminal History","user.privacy_preferences":"Privacy Preferences","user.job_title":"Job Title","user.account.settings":"Account Settings","user.account.username":"Account Username","user.authorization.credentials":"Account password","user.authorization.biometric":"Biometric Credentials","user.authorization.password":"Password","user.behavior.browsing_history":"Browsing History","user.behavior.media_consumption":"Media Consumption","user.behavior.purchase_history":"Purchase History","user.behavior.search_history":"Search History","user.biometric.fingerprint":"Fingerprint","user.biometric.retinal":"Retina Scan","user.biometric.voice":"Voice Recording","user.biometric.health":"Biometric Health Data","user.contact.address":"User Contact Address","user.contact.email":"User Contact Email","user.contact.phone_number":"User Contact Phone Number","user.contact.url":"User Website","user.contact.fax_number":"Fax Number","user.contact.organization":"Organization","user.contact.address.city":"User Contact City","user.contact.address.country":"User Contact Country","user.contact.address.postal_code":"User Contact Postal Code","user.contact.address.state":"User Contact State","user.contact.address.street":"User Contact Street","user.content.private":"Private Content","user.content.public":"Public Content","user.content.self_image":"User Image","user.demographic.age_range":"Age Range","user.demographic.date_of_birth":"Birth Date","user.demographic.gender":"Gender","user.demographic.language":"Language","user.demographic.marital_status":"Marital Status","user.demographic.political_opinion":"Political Opinion","user.demographic.profile":"User Profile Data","user.demographic.race_ethnicity":"Race","user.demographic.religious_belief":"Religion","user.demographic.sexual_orientation":"Sexual Orientation","user.device.cookie":"Device Cookie","user.device.cookie_id":"Cookie ID","user.device.device_id":"Device ID","user.device.ip_address":"IP Address","user.financial.bank_account":"Bank Account Information","user.financial.credit_card":"Credit Card Information","user.government_id.birth_certificate":"Birth Certificate","user.government_id.drivers_license_number":"Driver's License Number","user.government_id.immigration":"Immigration ID","user.government_id.national_identification_number":"National Identification Number","user.government_id.passport_number":"Passport Number","user.government_id.vehicle_registration":"Vehicle Registration","user.health_and_medical.genetic":"User's Genetic Data","user.health_and_medical.insurance_beneficiary_id":"Medical Insurance ID","user.health_and_medical.record_id":"Medical Record ID","user.location.imprecise":"Imprecise Subject Location","user.location.precise":"Precise Subject Location","user.name.first":"First Name","user.name.last":"Last Name","user.unique_id.pseudonymous":"Pseudonymous User ID"};
-const licenses="The MIT License (MIT)\n\nCopyright (c) 2015 Matthew Holt\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of\nthis software and associated documentation files (the \"Software\"), to deal in\nthe Software without restriction, including without limitation the rights to\nuse, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of\nthe Software, and to permit persons to whom the Software is furnished to do so,\nsubject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS\nFOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR\nCOPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER\nIN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN\nCONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\n\n\nAttribution 4.0 International\n\n=======================================================================\n\nCreative Commons Corporation (\"Creative Commons\") is not a law firm and\ndoes not provide legal services or legal advice. Distribution of\nCreative Commons public licenses does not create a lawyer-client or\nother relationship. Creative Commons makes its licenses and related\ninformation available on an \"as-is\" basis. Creative Commons gives no\nwarranties regarding its licenses, any material licensed under their\nterms and conditions, or any related information. Creative Commons\ndisclaims all liability for damages resulting from their use to the\nfullest extent possible.\n\nUsing Creative Commons Public Licenses\n\nCreative Commons public licenses provide a standard set of terms and\nconditions that creators and other rights holders may use to share\noriginal works of authorship and other material subject to copyright\nand certain other rights specified in the public license below. The\nfollowing considerations are for informational purposes only, are not\nexhaustive, and do not form part of our licenses.\n\n     Considerations for licensors: Our public licenses are\n     intended for use by those authorized to give the public\n     permission to use material in ways otherwise restricted by\n     copyright and certain other rights. Our licenses are\n     irrevocable. Licensors should read and understand the terms\n     and conditions of the license they choose before applying it.\n     Licensors should also secure all rights necessary before\n     applying our licenses so that the public can reuse the\n     material as expected. Licensors should clearly mark any\n     material not subject to the license. This includes other CC-\n     licensed material, or material used under an exception or\n     limitation to copyright. More considerations for licensors:\n    wiki.creativecommons.org/Considerations_for_licensors\n\n     Considerations for the public: By using one of our public\n     licenses, a licensor grants the public permission to use the\n     licensed material under specified terms and conditions. If\n     the licensor's permission is not necessary for any reason--for\n     example, because of any applicable exception or limitation to\n     copyright--then that use is not regulated by the license. Our\n     licenses grant only permissions under copyright and certain\n     other rights that a licensor has authority to grant. Use of\n     the licensed material may still be restricted for other\n     reasons, including because others have copyright or other\n     rights in the material. A licensor may make special requests,\n     such as asking that all changes be marked or described.\n     Although not required by our licenses, you are encouraged to\n     respect those requests where reasonable. More considerations\n     for the public:\n    wiki.creativecommons.org/Considerations_for_licensees\n\n=======================================================================\n\nCreative Commons Attribution 4.0 International Public License\n\nBy exercising the Licensed Rights (defined below), You accept and agree\nto be bound by the terms and conditions of this Creative Commons\nAttribution 4.0 International Public License (\"Public License\"). To the\nextent this Public License may be interpreted as a contract, You are\ngranted the Licensed Rights in consideration of Your acceptance of\nthese terms and conditions, and the Licensor grants You such rights in\nconsideration of benefits the Licensor receives from making the\nLicensed Material available under these terms and conditions.\n\n\nSection 1 -- Definitions.\n\n  a. Adapted Material means material subject to Copyright and Similar\n     Rights that is derived from or based upon the Licensed Material\n     and in which the Licensed Material is translated, altered,\n     arranged, transformed, or otherwise modified in a manner requiring\n     permission under the Copyright and Similar Rights held by the\n     Licensor. For purposes of this Public License, where the Licensed\n     Material is a musical work, performance, or sound recording,\n     Adapted Material is always produced where the Licensed Material is\n     synched in timed relation with a moving image.\n\n  b. Adapter's License means the license You apply to Your Copyright\n     and Similar Rights in Your contributions to Adapted Material in\n     accordance with the terms and conditions of this Public License.\n\n  c. Copyright and Similar Rights means copyright and/or similar rights\n     closely related to copyright including, without limitation,\n     performance, broadcast, sound recording, and Sui Generis Database\n     Rights, without regard to how the rights are labeled or\n     categorized. For purposes of this Public License, the rights\n     specified in Section 2(b)(1)-(2) are not Copyright and Similar\n     Rights.\n\n  d. Effective Technological Measures means those measures that, in the\n     absence of proper authority, may not be circumvented under laws\n     fulfilling obligations under Article 11 of the WIPO Copyright\n     Treaty adopted on December 20, 1996, and/or similar international\n     agreements.\n\n  e. Exceptions and Limitations means fair use, fair dealing, and/or\n     any other exception or limitation to Copyright and Similar Rights\n     that applies to Your use of the Licensed Material.\n\n  f. Licensed Material means the artistic or literary work, database,\n     or other material to which the Licensor applied this Public\n     License.\n\n  g. Licensed Rights means the rights granted to You subject to the\n     terms and conditions of this Public License, which are limited to\n     all Copyright and Similar Rights that apply to Your use of the\n     Licensed Material and that the Licensor has authority to license.\n\n  h. Licensor means the individual(s) or entity(ies) granting rights\n     under this Public License.\n\n  i. Share means to provide material to the public by any means or\n     process that requires permission under the Licensed Rights, such\n     as reproduction, public display, public performance, distribution,\n     dissemination, communication, or importation, and to make material\n     available to the public including in ways that members of the\n     public may access the material from a place and at a time\n     individually chosen by them.\n\n  j. Sui Generis Database Rights means rights other than copyright\n     resulting from Directive 96/9/EC of the European Parliament and of\n     the Council of 11 March 1996 on the legal protection of databases,\n     as amended and/or succeeded, as well as other essentially\n     equivalent rights anywhere in the world.\n\n  k. You means the individual or entity exercising the Licensed Rights\n     under this Public License. Your has a corresponding meaning.\n\n\nSection 2 -- Scope.\n\n  a. License grant.\n\n       1. Subject to the terms and conditions of this Public License,\n          the Licensor hereby grants You a worldwide, royalty-free,\n          non-sublicensable, non-exclusive, irrevocable license to\n          exercise the Licensed Rights in the Licensed Material to:\n\n            a. reproduce and Share the Licensed Material, in whole or\n               in part; and\n\n            b. produce, reproduce, and Share Adapted Material.\n\n       2. Exceptions and Limitations. For the avoidance of doubt, where\n          Exceptions and Limitations apply to Your use, this Public\n          License does not apply, and You do not need to comply with\n          its terms and conditions.\n\n       3. Term. The term of this Public License is specified in Section\n          6(a).\n\n       4. Media and formats; technical modifications allowed. The\n          Licensor authorizes You to exercise the Licensed Rights in\n          all media and formats whether now known or hereafter created,\n          and to make technical modifications necessary to do so. The\n          Licensor waives and/or agrees not to assert any right or\n          authority to forbid You from making technical modifications\n          necessary to exercise the Licensed Rights, including\n          technical modifications necessary to circumvent Effective\n          Technological Measures. For purposes of this Public License,\n          simply making modifications authorized by this Section 2(a)\n          (4) never produces Adapted Material.\n\n       5. Downstream recipients.\n\n            a. Offer from the Licensor -- Licensed Material. Every\n               recipient of the Licensed Material automatically\n               receives an offer from the Licensor to exercise the\n               Licensed Rights under the terms and conditions of this\n               Public License.\n\n            b. No downstream restrictions. You may not offer or impose\n               any additional or different terms or conditions on, or\n               apply any Effective Technological Measures to, the\n               Licensed Material if doing so restricts exercise of the\n               Licensed Rights by any recipient of the Licensed\n               Material.\n\n       6. No endorsement. Nothing in this Public License constitutes or\n          may be construed as permission to assert or imply that You\n          are, or that Your use of the Licensed Material is, connected\n          with, or sponsored, endorsed, or granted official status by,\n          the Licensor or others designated to receive attribution as\n          provided in Section 3(a)(1)(A)(i).\n\n  b. Other rights.\n\n       1. Moral rights, such as the right of integrity, are not\n          licensed under this Public License, nor are publicity,\n          privacy, and/or other similar personality rights; however, to\n          the extent possible, the Licensor waives and/or agrees not to\n          assert any such rights held by the Licensor to the limited\n          extent necessary to allow You to exercise the Licensed\n          Rights, but not otherwise.\n\n       2. Patent and trademark rights are not licensed under this\n          Public License.\n\n       3. To the extent possible, the Licensor waives any right to\n          collect royalties from You for the exercise of the Licensed\n          Rights, whether directly or through a collecting society\n          under any voluntary or waivable statutory or compulsory\n          licensing scheme. In all other cases the Licensor expressly\n          reserves any right to collect such royalties.\n\n\nSection 3 -- License Conditions.\n\nYour exercise of the Licensed Rights is expressly made subject to the\nfollowing conditions.\n\n  a. Attribution.\n\n       1. If You Share the Licensed Material (including in modified\n          form), You must:\n\n            a. retain the following if it is supplied by the Licensor\n               with the Licensed Material:\n\n                 i. identification of the creator(s) of the Licensed\n                    Material and any others designated to receive\n                    attribution, in any reasonable manner requested by\n                    the Licensor (including by pseudonym if\n                    designated);\n\n                ii. a copyright notice;\n\n               iii. a notice that refers to this Public License;\n\n                iv. a notice that refers to the disclaimer of\n                    warranties;\n\n                 v. a URI or hyperlink to the Licensed Material to the\n                    extent reasonably practicable;\n\n            b. indicate if You modified the Licensed Material and\n               retain an indication of any previous modifications; and\n\n            c. indicate the Licensed Material is licensed under this\n               Public License, and include the text of, or the URI or\n               hyperlink to, this Public License.\n\n       2. You may satisfy the conditions in Section 3(a)(1) in any\n          reasonable manner based on the medium, means, and context in\n          which You Share the Licensed Material. For example, it may be\n          reasonable to satisfy the conditions by providing a URI or\n          hyperlink to a resource that includes the required\n          information.\n\n       3. If requested by the Licensor, You must remove any of the\n          information required by Section 3(a)(1)(A) to the extent\n          reasonably practicable.\n\n       4. If You Share Adapted Material You produce, the Adapter's\n          License You apply must not prevent recipients of the Adapted\n          Material from complying with this Public License.\n\n\nSection 4 -- Sui Generis Database Rights.\n\nWhere the Licensed Rights include Sui Generis Database Rights that\napply to Your use of the Licensed Material:\n\n  a. for the avoidance of doubt, Section 2(a)(1) grants You the right\n     to extract, reuse, reproduce, and Share all or a substantial\n     portion of the contents of the database;\n\n  b. if You include all or a substantial portion of the database\n     contents in a database in which You have Sui Generis Database\n     Rights, then the database in which You have Sui Generis Database\n     Rights (but not its individual contents) is Adapted Material; and\n\n  c. You must comply with the conditions in Section 3(a) if You Share\n     all or a substantial portion of the contents of the database.\n\nFor the avoidance of doubt, this Section 4 supplements and does not\nreplace Your obligations under this Public License where the Licensed\nRights include other Copyright and Similar Rights.\n\n\nSection 5 -- Disclaimer of Warranties and Limitation of Liability.\n\n  a. UNLESS OTHERWISE SEPARATELY UNDERTAKEN BY THE LICENSOR, TO THE\n     EXTENT POSSIBLE, THE LICENSOR OFFERS THE LICENSED MATERIAL AS-IS\n     AND AS-AVAILABLE, AND MAKES NO REPRESENTATIONS OR WARRANTIES OF\n     ANY KIND CONCERNING THE LICENSED MATERIAL, WHETHER EXPRESS,\n     IMPLIED, STATUTORY, OR OTHER. THIS INCLUDES, WITHOUT LIMITATION,\n     WARRANTIES OF TITLE, MERCHANTABILITY, FITNESS FOR A PARTICULAR\n     PURPOSE, NON-INFRINGEMENT, ABSENCE OF LATENT OR OTHER DEFECTS,\n     ACCURACY, OR THE PRESENCE OR ABSENCE OF ERRORS, WHETHER OR NOT\n     KNOWN OR DISCOVERABLE. WHERE DISCLAIMERS OF WARRANTIES ARE NOT\n     ALLOWED IN FULL OR IN PART, THIS DISCLAIMER MAY NOT APPLY TO YOU.\n\n  b. TO THE EXTENT POSSIBLE, IN NO EVENT WILL THE LICENSOR BE LIABLE\n     TO YOU ON ANY LEGAL THEORY (INCLUDING, WITHOUT LIMITATION,\n     NEGLIGENCE) OR OTHERWISE FOR ANY DIRECT, SPECIAL, INDIRECT,\n     INCIDENTAL, CONSEQUENTIAL, PUNITIVE, EXEMPLARY, OR OTHER LOSSES,\n     COSTS, EXPENSES, OR DAMAGES ARISING OUT OF THIS PUBLIC LICENSE OR\n     USE OF THE LICENSED MATERIAL, EVEN IF THE LICENSOR HAS BEEN\n     ADVISED OF THE POSSIBILITY OF SUCH LOSSES, COSTS, EXPENSES, OR\n     DAMAGES. WHERE A LIMITATION OF LIABILITY IS NOT ALLOWED IN FULL OR\n     IN PART, THIS LIMITATION MAY NOT APPLY TO YOU.\n\n  c. The disclaimer of warranties and limitation of liability provided\n     above shall be interpreted in a manner that, to the extent\n     possible, most closely approximates an absolute disclaimer and\n     waiver of all liability.\n\n\nSection 6 -- Term and Termination.\n\n  a. This Public License applies for the term of the Copyright and\n     Similar Rights licensed here. However, if You fail to comply with\n     this Public License, then Your rights under this Public License\n     terminate automatically.\n\n  b. Where Your right to use the Licensed Material has terminated under\n     Section 6(a), it reinstates:\n\n       1. automatically as of the date the violation is cured, provided\n          it is cured within 30 days of Your discovery of the\n          violation; or\n\n       2. upon express reinstatement by the Licensor.\n\n     For the avoidance of doubt, this Section 6(b) does not affect any\n     right the Licensor may have to seek remedies for Your violations\n     of this Public License.\n\n  c. For the avoidance of doubt, the Licensor may also offer the\n     Licensed Material under separate terms or conditions or stop\n     distributing the Licensed Material at any time; however, doing so\n     will not terminate this Public License.\n\n  d. Sections 1, 5, 6, 7, and 8 survive termination of this Public\n     License.\n\n\nSection 7 -- Other Terms and Conditions.\n\n  a. The Licensor shall not be bound by any additional or different\n     terms or conditions communicated by You unless expressly agreed.\n\n  b. Any arrangements, understandings, or agreements regarding the\n     Licensed Material not stated herein are separate from and\n     independent of the terms and conditions of this Public License.\n\n\nSection 8 -- Interpretation.\n\n  a. For the avoidance of doubt, this Public License does not, and\n     shall not be interpreted to, reduce, limit, restrict, or impose\n     conditions on any use of the Licensed Material that could lawfully\n     be made without permission under this Public License.\n\n  b. To the extent possible, if any provision of this Public License is\n     deemed unenforceable, it shall be automatically reformed to the\n     minimum extent necessary to make it enforceable. If the provision\n     cannot be reformed, it shall be severed from this Public License\n     without affecting the enforceability of the remaining terms and\n     conditions.\n\n  c. No term or condition of this Public License will be waived and no\n     failure to comply consented to unless expressly agreed to by the\n     Licensor.\n\n  d. Nothing in this Public License constitutes or may be interpreted\n     as a limitation upon, or waiver of, any privileges and immunities\n     that apply to the Licensor or You, including from the legal\n     processes of any jurisdiction or authority.\n\n\n=======================================================================\n\nCreative Commons is not a party to its public\nlicenses. Notwithstanding, Creative Commons may elect to apply one of\nits public licenses to material it publishes and in those instances\nwill be considered the “Licensor.” The text of the Creative Commons\npublic licenses is dedicated to the public domain under the CC0 Public\nDomain Dedication. Except for the limited purpose of indicating that\nmaterial is shared under a Creative Commons public license or as\notherwise permitted by the Creative Commons policies published at\ncreativecommons.org/policies, Creative Commons does not authorize the\nuse of the trademark \"Creative Commons\" or any other trademark or logo\nof Creative Commons without its prior written consent including,\nwithout limitation, in connection with any unauthorized modifications\nto any of its public licenses or any other arrangements,\nunderstandings, or agreements concerning use of licensed material. For\nthe avoidance of doubt, this paragraph does not form part of the\npublic licenses.\n\nCreative Commons may be contacted at creativecommons.org.\n";
+const licenses="MIT License\n\nCopyright (c) 2026 DataPass contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\r\n\n\nThe MIT License (MIT)\n\nCopyright (c) 2015 Matthew Holt\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of\nthis software and associated documentation files (the \"Software\"), to deal in\nthe Software without restriction, including without limitation the rights to\nuse, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of\nthe Software, and to permit persons to whom the Software is furnished to do so,\nsubject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS\nFOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR\nCOPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER\nIN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN\nCONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\n\n\nAttribution 4.0 International\n\n=======================================================================\n\nCreative Commons Corporation (\"Creative Commons\") is not a law firm and\ndoes not provide legal services or legal advice. Distribution of\nCreative Commons public licenses does not create a lawyer-client or\nother relationship. Creative Commons makes its licenses and related\ninformation available on an \"as-is\" basis. Creative Commons gives no\nwarranties regarding its licenses, any material licensed under their\nterms and conditions, or any related information. Creative Commons\ndisclaims all liability for damages resulting from their use to the\nfullest extent possible.\n\nUsing Creative Commons Public Licenses\n\nCreative Commons public licenses provide a standard set of terms and\nconditions that creators and other rights holders may use to share\noriginal works of authorship and other material subject to copyright\nand certain other rights specified in the public license below. The\nfollowing considerations are for informational purposes only, are not\nexhaustive, and do not form part of our licenses.\n\n     Considerations for licensors: Our public licenses are\n     intended for use by those authorized to give the public\n     permission to use material in ways otherwise restricted by\n     copyright and certain other rights. Our licenses are\n     irrevocable. Licensors should read and understand the terms\n     and conditions of the license they choose before applying it.\n     Licensors should also secure all rights necessary before\n     applying our licenses so that the public can reuse the\n     material as expected. Licensors should clearly mark any\n     material not subject to the license. This includes other CC-\n     licensed material, or material used under an exception or\n     limitation to copyright. More considerations for licensors:\n    wiki.creativecommons.org/Considerations_for_licensors\n\n     Considerations for the public: By using one of our public\n     licenses, a licensor grants the public permission to use the\n     licensed material under specified terms and conditions. If\n     the licensor's permission is not necessary for any reason--for\n     example, because of any applicable exception or limitation to\n     copyright--then that use is not regulated by the license. Our\n     licenses grant only permissions under copyright and certain\n     other rights that a licensor has authority to grant. Use of\n     the licensed material may still be restricted for other\n     reasons, including because others have copyright or other\n     rights in the material. A licensor may make special requests,\n     such as asking that all changes be marked or described.\n     Although not required by our licenses, you are encouraged to\n     respect those requests where reasonable. More considerations\n     for the public:\n    wiki.creativecommons.org/Considerations_for_licensees\n\n=======================================================================\n\nCreative Commons Attribution 4.0 International Public License\n\nBy exercising the Licensed Rights (defined below), You accept and agree\nto be bound by the terms and conditions of this Creative Commons\nAttribution 4.0 International Public License (\"Public License\"). To the\nextent this Public License may be interpreted as a contract, You are\ngranted the Licensed Rights in consideration of Your acceptance of\nthese terms and conditions, and the Licensor grants You such rights in\nconsideration of benefits the Licensor receives from making the\nLicensed Material available under these terms and conditions.\n\n\nSection 1 -- Definitions.\n\n  a. Adapted Material means material subject to Copyright and Similar\n     Rights that is derived from or based upon the Licensed Material\n     and in which the Licensed Material is translated, altered,\n     arranged, transformed, or otherwise modified in a manner requiring\n     permission under the Copyright and Similar Rights held by the\n     Licensor. For purposes of this Public License, where the Licensed\n     Material is a musical work, performance, or sound recording,\n     Adapted Material is always produced where the Licensed Material is\n     synched in timed relation with a moving image.\n\n  b. Adapter's License means the license You apply to Your Copyright\n     and Similar Rights in Your contributions to Adapted Material in\n     accordance with the terms and conditions of this Public License.\n\n  c. Copyright and Similar Rights means copyright and/or similar rights\n     closely related to copyright including, without limitation,\n     performance, broadcast, sound recording, and Sui Generis Database\n     Rights, without regard to how the rights are labeled or\n     categorized. For purposes of this Public License, the rights\n     specified in Section 2(b)(1)-(2) are not Copyright and Similar\n     Rights.\n\n  d. Effective Technological Measures means those measures that, in the\n     absence of proper authority, may not be circumvented under laws\n     fulfilling obligations under Article 11 of the WIPO Copyright\n     Treaty adopted on December 20, 1996, and/or similar international\n     agreements.\n\n  e. Exceptions and Limitations means fair use, fair dealing, and/or\n     any other exception or limitation to Copyright and Similar Rights\n     that applies to Your use of the Licensed Material.\n\n  f. Licensed Material means the artistic or literary work, database,\n     or other material to which the Licensor applied this Public\n     License.\n\n  g. Licensed Rights means the rights granted to You subject to the\n     terms and conditions of this Public License, which are limited to\n     all Copyright and Similar Rights that apply to Your use of the\n     Licensed Material and that the Licensor has authority to license.\n\n  h. Licensor means the individual(s) or entity(ies) granting rights\n     under this Public License.\n\n  i. Share means to provide material to the public by any means or\n     process that requires permission under the Licensed Rights, such\n     as reproduction, public display, public performance, distribution,\n     dissemination, communication, or importation, and to make material\n     available to the public including in ways that members of the\n     public may access the material from a place and at a time\n     individually chosen by them.\n\n  j. Sui Generis Database Rights means rights other than copyright\n     resulting from Directive 96/9/EC of the European Parliament and of\n     the Council of 11 March 1996 on the legal protection of databases,\n     as amended and/or succeeded, as well as other essentially\n     equivalent rights anywhere in the world.\n\n  k. You means the individual or entity exercising the Licensed Rights\n     under this Public License. Your has a corresponding meaning.\n\n\nSection 2 -- Scope.\n\n  a. License grant.\n\n       1. Subject to the terms and conditions of this Public License,\n          the Licensor hereby grants You a worldwide, royalty-free,\n          non-sublicensable, non-exclusive, irrevocable license to\n          exercise the Licensed Rights in the Licensed Material to:\n\n            a. reproduce and Share the Licensed Material, in whole or\n               in part; and\n\n            b. produce, reproduce, and Share Adapted Material.\n\n       2. Exceptions and Limitations. For the avoidance of doubt, where\n          Exceptions and Limitations apply to Your use, this Public\n          License does not apply, and You do not need to comply with\n          its terms and conditions.\n\n       3. Term. The term of this Public License is specified in Section\n          6(a).\n\n       4. Media and formats; technical modifications allowed. The\n          Licensor authorizes You to exercise the Licensed Rights in\n          all media and formats whether now known or hereafter created,\n          and to make technical modifications necessary to do so. The\n          Licensor waives and/or agrees not to assert any right or\n          authority to forbid You from making technical modifications\n          necessary to exercise the Licensed Rights, including\n          technical modifications necessary to circumvent Effective\n          Technological Measures. For purposes of this Public License,\n          simply making modifications authorized by this Section 2(a)\n          (4) never produces Adapted Material.\n\n       5. Downstream recipients.\n\n            a. Offer from the Licensor -- Licensed Material. Every\n               recipient of the Licensed Material automatically\n               receives an offer from the Licensor to exercise the\n               Licensed Rights under the terms and conditions of this\n               Public License.\n\n            b. No downstream restrictions. You may not offer or impose\n               any additional or different terms or conditions on, or\n               apply any Effective Technological Measures to, the\n               Licensed Material if doing so restricts exercise of the\n               Licensed Rights by any recipient of the Licensed\n               Material.\n\n       6. No endorsement. Nothing in this Public License constitutes or\n          may be construed as permission to assert or imply that You\n          are, or that Your use of the Licensed Material is, connected\n          with, or sponsored, endorsed, or granted official status by,\n          the Licensor or others designated to receive attribution as\n          provided in Section 3(a)(1)(A)(i).\n\n  b. Other rights.\n\n       1. Moral rights, such as the right of integrity, are not\n          licensed under this Public License, nor are publicity,\n          privacy, and/or other similar personality rights; however, to\n          the extent possible, the Licensor waives and/or agrees not to\n          assert any such rights held by the Licensor to the limited\n          extent necessary to allow You to exercise the Licensed\n          Rights, but not otherwise.\n\n       2. Patent and trademark rights are not licensed under this\n          Public License.\n\n       3. To the extent possible, the Licensor waives any right to\n          collect royalties from You for the exercise of the Licensed\n          Rights, whether directly or through a collecting society\n          under any voluntary or waivable statutory or compulsory\n          licensing scheme. In all other cases the Licensor expressly\n          reserves any right to collect such royalties.\n\n\nSection 3 -- License Conditions.\n\nYour exercise of the Licensed Rights is expressly made subject to the\nfollowing conditions.\n\n  a. Attribution.\n\n       1. If You Share the Licensed Material (including in modified\n          form), You must:\n\n            a. retain the following if it is supplied by the Licensor\n               with the Licensed Material:\n\n                 i. identification of the creator(s) of the Licensed\n                    Material and any others designated to receive\n                    attribution, in any reasonable manner requested by\n                    the Licensor (including by pseudonym if\n                    designated);\n\n                ii. a copyright notice;\n\n               iii. a notice that refers to this Public License;\n\n                iv. a notice that refers to the disclaimer of\n                    warranties;\n\n                 v. a URI or hyperlink to the Licensed Material to the\n                    extent reasonably practicable;\n\n            b. indicate if You modified the Licensed Material and\n               retain an indication of any previous modifications; and\n\n            c. indicate the Licensed Material is licensed under this\n               Public License, and include the text of, or the URI or\n               hyperlink to, this Public License.\n\n       2. You may satisfy the conditions in Section 3(a)(1) in any\n          reasonable manner based on the medium, means, and context in\n          which You Share the Licensed Material. For example, it may be\n          reasonable to satisfy the conditions by providing a URI or\n          hyperlink to a resource that includes the required\n          information.\n\n       3. If requested by the Licensor, You must remove any of the\n          information required by Section 3(a)(1)(A) to the extent\n          reasonably practicable.\n\n       4. If You Share Adapted Material You produce, the Adapter's\n          License You apply must not prevent recipients of the Adapted\n          Material from complying with this Public License.\n\n\nSection 4 -- Sui Generis Database Rights.\n\nWhere the Licensed Rights include Sui Generis Database Rights that\napply to Your use of the Licensed Material:\n\n  a. for the avoidance of doubt, Section 2(a)(1) grants You the right\n     to extract, reuse, reproduce, and Share all or a substantial\n     portion of the contents of the database;\n\n  b. if You include all or a substantial portion of the database\n     contents in a database in which You have Sui Generis Database\n     Rights, then the database in which You have Sui Generis Database\n     Rights (but not its individual contents) is Adapted Material; and\n\n  c. You must comply with the conditions in Section 3(a) if You Share\n     all or a substantial portion of the contents of the database.\n\nFor the avoidance of doubt, this Section 4 supplements and does not\nreplace Your obligations under this Public License where the Licensed\nRights include other Copyright and Similar Rights.\n\n\nSection 5 -- Disclaimer of Warranties and Limitation of Liability.\n\n  a. UNLESS OTHERWISE SEPARATELY UNDERTAKEN BY THE LICENSOR, TO THE\n     EXTENT POSSIBLE, THE LICENSOR OFFERS THE LICENSED MATERIAL AS-IS\n     AND AS-AVAILABLE, AND MAKES NO REPRESENTATIONS OR WARRANTIES OF\n     ANY KIND CONCERNING THE LICENSED MATERIAL, WHETHER EXPRESS,\n     IMPLIED, STATUTORY, OR OTHER. THIS INCLUDES, WITHOUT LIMITATION,\n     WARRANTIES OF TITLE, MERCHANTABILITY, FITNESS FOR A PARTICULAR\n     PURPOSE, NON-INFRINGEMENT, ABSENCE OF LATENT OR OTHER DEFECTS,\n     ACCURACY, OR THE PRESENCE OR ABSENCE OF ERRORS, WHETHER OR NOT\n     KNOWN OR DISCOVERABLE. WHERE DISCLAIMERS OF WARRANTIES ARE NOT\n     ALLOWED IN FULL OR IN PART, THIS DISCLAIMER MAY NOT APPLY TO YOU.\n\n  b. TO THE EXTENT POSSIBLE, IN NO EVENT WILL THE LICENSOR BE LIABLE\n     TO YOU ON ANY LEGAL THEORY (INCLUDING, WITHOUT LIMITATION,\n     NEGLIGENCE) OR OTHERWISE FOR ANY DIRECT, SPECIAL, INDIRECT,\n     INCIDENTAL, CONSEQUENTIAL, PUNITIVE, EXEMPLARY, OR OTHER LOSSES,\n     COSTS, EXPENSES, OR DAMAGES ARISING OUT OF THIS PUBLIC LICENSE OR\n     USE OF THE LICENSED MATERIAL, EVEN IF THE LICENSOR HAS BEEN\n     ADVISED OF THE POSSIBILITY OF SUCH LOSSES, COSTS, EXPENSES, OR\n     DAMAGES. WHERE A LIMITATION OF LIABILITY IS NOT ALLOWED IN FULL OR\n     IN PART, THIS LIMITATION MAY NOT APPLY TO YOU.\n\n  c. The disclaimer of warranties and limitation of liability provided\n     above shall be interpreted in a manner that, to the extent\n     possible, most closely approximates an absolute disclaimer and\n     waiver of all liability.\n\n\nSection 6 -- Term and Termination.\n\n  a. This Public License applies for the term of the Copyright and\n     Similar Rights licensed here. However, if You fail to comply with\n     this Public License, then Your rights under this Public License\n     terminate automatically.\n\n  b. Where Your right to use the Licensed Material has terminated under\n     Section 6(a), it reinstates:\n\n       1. automatically as of the date the violation is cured, provided\n          it is cured within 30 days of Your discovery of the\n          violation; or\n\n       2. upon express reinstatement by the Licensor.\n\n     For the avoidance of doubt, this Section 6(b) does not affect any\n     right the Licensor may have to seek remedies for Your violations\n     of this Public License.\n\n  c. For the avoidance of doubt, the Licensor may also offer the\n     Licensed Material under separate terms or conditions or stop\n     distributing the Licensed Material at any time; however, doing so\n     will not terminate this Public License.\n\n  d. Sections 1, 5, 6, 7, and 8 survive termination of this Public\n     License.\n\n\nSection 7 -- Other Terms and Conditions.\n\n  a. The Licensor shall not be bound by any additional or different\n     terms or conditions communicated by You unless expressly agreed.\n\n  b. Any arrangements, understandings, or agreements regarding the\n     Licensed Material not stated herein are separate from and\n     independent of the terms and conditions of this Public License.\n\n\nSection 8 -- Interpretation.\n\n  a. For the avoidance of doubt, this Public License does not, and\n     shall not be interpreted to, reduce, limit, restrict, or impose\n     conditions on any use of the Licensed Material that could lawfully\n     be made without permission under this Public License.\n\n  b. To the extent possible, if any provision of this Public License is\n     deemed unenforceable, it shall be automatically reformed to the\n     minimum extent necessary to make it enforceable. If the provision\n     cannot be reformed, it shall be severed from this Public License\n     without affecting the enforceability of the remaining terms and\n     conditions.\n\n  c. No term or condition of this Public License will be waived and no\n     failure to comply consented to unless expressly agreed to by the\n     Licensor.\n\n  d. Nothing in this Public License constitutes or may be interpreted\n     as a limitation upon, or waiver of, any privileges and immunities\n     that apply to the Licensor or You, including from the legal\n     processes of any jurisdiction or authority.\n\n\n=======================================================================\n\nCreative Commons is not a party to its public\nlicenses. Notwithstanding, Creative Commons may elect to apply one of\nits public licenses to material it publishes and in those instances\nwill be considered the “Licensor.” The text of the Creative Commons\npublic licenses is dedicated to the public domain under the CC0 Public\nDomain Dedication. Except for the limited purpose of indicating that\nmaterial is shared under a Creative Commons public license or as\notherwise permitted by the Creative Commons policies published at\ncreativecommons.org/policies, Creative Commons does not authorize the\nuse of the trademark \"Creative Commons\" or any other trademark or logo\nof Creative Commons without its prior written consent including,\nwithout limitation, in connection with any unauthorized modifications\nto any of its public licenses or any other arrangements,\nunderstandings, or agreements concerning use of licensed material. For\nthe avoidance of doubt, this paragraph does not form part of the\npublic licenses.\n\nCreative Commons may be contacted at creativecommons.org.\n";
 const mapArt="<svg viewBox=\"0 0 530 225\" class=\"map\" aria-hidden=\"true\" fill=\"none\">\n<defs>\n<pattern id=\"dots\" width=\"6\" height=\"6\" patternUnits=\"userSpaceOnUse\"><circle cx=\"2\" cy=\"2\" r=\"1.15\" fill=\"#b9e1d2\" opacity=\".34\"/></pattern>\n<radialGradient id=\"fade\"><stop stop-color=\"#caf199\" stop-opacity=\".2\"/><stop offset=\"1\" stop-color=\"#a4e6ba\" stop-opacity=\"0\"/></radialGradient>\n</defs>\n<ellipse fill=\"url(#fade)\" cx=\"300\" cy=\"95\" rx=\"215\" ry=\"140\"/>\n<g stroke=\"#b6ebd7\" opacity=\".09\"><path d=\"M9 107 Q280 32 517 78M19 171 Q280 102 519 145M120 225 Q280 184 521 209M67 43 Q300 -22 530 24M85 -5 Q177 75 154 231M243 -10 Q295 82 282 237M416 -5Q417 123 389 235\"/></g>\n<g fill=\"url(#dots)\">\n<path d=\"m81 115 7-14 17-2-1-11 16-10 7 3 7-7-8-8 7-12 15-16 13-3 7 5-9 15 3 10 6-16 17-16 28 7 18-9 29-1 16-11 21 7 17-5 21 6 1 11 29 1 9 6 38-3 12 7 26-8 28 8-3 9-16 8-3 14-7-15-22 3-15 12 11 8-6 12-11-5-5 17-8-1 6-13-10-10-13 9 7 17-8 15-15 1-2 11-10 8 6 10-5 8-15-13-5-15-9-4-17 20-5 16-10-10-6-22-10-7-11 1-6-11-18-1 5 11 13 9-19 16-13 2-12-29-10-11-21-2-2-6 14-4 5-5-20-4-15 7-2 9-7-2-1-15-14-1-8-8-5 4 12 12-3 5-15-10-8-1-8 15z\"/>\n<path d=\"m88 120 10-7 17 1 7 5 18 1 2 6 17-2 21 19 15 15-18 22-3 18-16 28-18-5-3-23-9-14 2-15-9-10-23 2-14-15zM98 76l-6-14 11-4 5 15zM81 80l-3-10 8-3 3 11zM409 114l15-17 5 4-8 12zM359 175l19 8 15-6 6-13 6 17 24 6-6 5-30-4-23 5zM415 219l5-13 22-10 5 4 9-8 11 16 15 13-6 17z\"/>\n</g>\n<path d=\"M361 124Q259 -10 120 92\" stroke=\"#bce897\" stroke-width=\"1.6\" stroke-dasharray=\"5 5\"/>\n<path d=\"M361 124Q293 82 216 142L120 92\" stroke=\"#a8dcca\" opacity=\".55\" stroke-dasharray=\"3 5\"/>\n<g fill=\"#cff797\" stroke=\"#cff797\" stroke-opacity=\".22\" stroke-width=\"12\"><circle cx=\"120\" cy=\"92\" r=\"4\"/><circle cx=\"361\" cy=\"124\" r=\"4\"/></g>\n<circle cx=\"216\" cy=\"142\" r=\"3\" fill=\"#96dac4\"/><g transform=\"translate(258 53) rotate(15)\"><path d=\"m-14 1 24-9-4 17-6-6-5 5 1-7 11-7-14 6z\" fill=\"#e3fbb7\"/></g>\n<g font-family=\"Arial\" font-size=\"10\" letter-spacing=\"2\" fill=\"#cbe9db\"><text x=\"86\" y=\"135\">EU / EEA</text><text x=\"357\" y=\"154\">ASIA</text></g></svg>\n";
 'use strict';
 // Neutral field labels. Automatic matches remain suggestions, even when exact.
@@ -302,13 +416,19 @@ function parseNames(source,mode){
 }
 function blank(scene='web'){
  const row=scenes[scene];
- return {v:1,scene,dynamic:[],tags:[],...Object.fromEntries(Object.keys(notes).map(k=>[k,''])),...Object.fromEntries(Object.keys(options).map(k=>[k,Object.keys(options[k])[0]])),purpose:row[2],people:row[3],fields:row[4]?parseNames(row[4],'manual'):[],origin:row[4]?'预设示例 · 请按实情修改':'暂无字段',checks:{}};
+ return {v:2,guide:draft(),scene,dynamic:[],tags:[],...Object.fromEntries(Object.keys(notes).map(k=>[k,''])),...Object.fromEntries(Object.keys(options).map(k=>[k,Object.keys(options[k])[0]])),purpose:row[2],people:row[3],fields:row[4]?parseNames(row[4],'manual'):[],origin:row[4]?'预设示例 · 请按实情修改':'暂无字段',checks:{}};
 }
 const has=(obj,k)=>typeof k==='string'&&Object.hasOwn(obj,k);
 function restore(raw){
  const a=JSON.parse(raw);
- if(a?.v!==1||!has(scenes,a.scene)||!Array.isArray(a.fields)||a.fields.length>250)throw Error('项目格式或版本不支持');
+ if(![1,2].includes(a?.v)||!has(scenes,a.scene)||!Array.isArray(a.fields)||a.fields.length>250)throw Error('项目格式或版本不支持');
  const b=blank(a.scene);
+ if(a.v===2){
+  b.guide=cleanDraft(a.guide);
+  if(b.guide.screen==='classic'&&b.guide.step>2)throw Error('快捷填表进度无效');
+ }else{
+  b.guide.step=0;b.guide.screen='report';
+ }
  if(!Array.isArray(a.dynamic)||a.dynamic.length>40||!Array.isArray(a.tags)||a.tags.length>3||a.tags.some(x=>!['Google tag','Meta Pixel','Microsoft Clarity'].includes(x)))throw Error('线索格式不正确');
  b.tags=a.tags.slice();
  b.dynamic=a.dynamic.length?fieldsOf(a.dynamic).map(f=>f.label):[];
@@ -504,7 +624,7 @@ function plan(s){
  return {first,hold:hold.length?'建议暂缓以下处理，直至查清条件。'+hold.join('、')+'。':'继续核对必要处理的依据、权限及留存。新增用途或接收方时重新筛查。'};
 }
 function rows(s,mode){
- if(mode==='kit')return workpapers(s);
+ if(mode==='kit')return annotatedKit(s);
  if(mode==='fields')return [['字段','建议或人工分类','Fideslang 键','原始类别','来源','必要性（待填）','保留或删除（待填）'],...s.fields.map(f=>[f.label,categorize(f.kind),categories[f.kind][1],taxonomy[categories[f.kind][1]]||'',s.origin,'',''])];
  if(mode==='tasks')return [['编号','阶段','任务','触发原因','牵头','实施步骤','验收件','依据','来源','自报状态','证据索引'],...assess(s).map(t=>[t.id,phases[t.phase],t.title,t.why,s.checks[t.id]?.owner||t.owner,t.how,t.proof,t.law,t.links.map(k=>sources[k][1]).join(' '),s.checks[t.id]?.done?'已登记':'待做',s.checks[t.id]?.proof||''])];
  const head=['草稿名称','活动','角色','市场',...Object.values(notes).slice(1,-1),'处理类别','字段','路径','是否使用受托方','中国向境外','第49条例外证明（如适用）','备注'];
@@ -517,13 +637,100 @@ function csv(s,mode){
 function brief(s){
  const q=plan(s),todo=assess(s);
  const text=x=>String(x).replace(/[<>\r\n]/g,' ').replace(/([\\*_\[\]\x60#|!])/g,'\\$1');
- const out=['# '+text(title(s))+' · 数据出海初筛','生成于 '+new Date().toISOString()+'  |  DataPass 0.1.0  |  规则复核 2026-12-12',disclaimer,'## 销售准备',q.first,q.hold,'## 处理活动底稿',...rows(s,'ropa')[0].map((v,i)=>'- '+v+'　'+text(rows(s,'ropa')[1][i])),'## 筛查答案',...Object.keys(options).filter(k=>!['core','scale'].includes(k)||s.special!=='no').map(k=>'- '+(questionsAll[k]||'市场')+'　'+options[k][s[k]]),'## 字段来源　'+text(s.origin),hintSummary(s)?text(hintSummary(s))+'。源码线索，未验证触发或提交。':'',...s.fields.map(f=>'- '+text(f.label)+' → '+categorize(f.kind)+'　'+(categories[f.kind][1]||'未映射')),'## 向团队收件','- 销售提供目标市场、产品功能、对方合同和禁止外传要求。','- 产品提供注册、询盘、拒绝追踪、撤回和删除的操作录像，使用虚构数据。','- 运维列出主机、备份、接收公司与远程席位。采购提供分包清单与合同。','## 工作清单'];
+ const out=['# '+text(title(s))+' · 数据出海初筛','生成于 '+new Date().toISOString()+'  |  DataPass 1.0.0  |  规则复核 2026-12-12',disclaimer,...analysisLines(s,text),'## 销售准备',q.first,q.hold,'## 处理活动底稿',...rows(s,'ropa')[0].map((v,i)=>'- '+v+'　'+text(rows(s,'ropa')[1][i])),'## 筛查答案',...Object.keys(options).filter(k=>!['core','scale'].includes(k)||s.special!=='no').map(k=>'- '+(questionsAll[k]||'市场')+'　'+options[k][s[k]]),'## 字段来源　'+text(s.origin),hintSummary(s)?text(hintSummary(s))+'。源码线索，未验证触发或提交。':'',...s.fields.map(f=>'- '+text(f.label)+' → '+categorize(f.kind)+'　'+(categories[f.kind][1]||'未映射')),'## 向团队收件','- 销售提供目标市场、产品功能、对方合同和禁止外传要求。','- 产品提供注册、询盘、拒绝追踪、撤回和删除的操作录像，使用虚构数据。','- 运维列出主机、备份、接收公司与远程席位。采购提供分包清单与合同。','## 工作清单'];
  for(const t of todo){
   const item=s.checks[t.id];
   out.push('### '+t.id+' · '+t.title+'　'+phases[t.phase],'- 触发　'+t.why,'- 牵头　'+text(item?.owner||t.owner),'- 做法　'+t.how,'- 验收　'+t.proof,'- 登记　'+(item?.done?'自报已做':'待做')+' / '+text(value(item?.proof)),'- 依据　'+t.law+'　'+t.links.map(k=>'['+sources[k][0]+']('+sources[k][1]+')').join(' '));
  }
  out.push('## 复核与决定','待补项目负责人、复核人、版本、允许启用的功能、保持关闭的功能、适用市场、复查日与依据。',attribution,'https://github.com/ethyca/fideslang · https://creativecommons.org/licenses/by/4.0/');
  return out.join('\n\n');
+}
+
+'use strict';
+// Only the current answers generate conclusions. No saved conclusion is trusted on import.
+const opinions={pending:'尚未复核',more:'退回补充材料',hold:'建议暂缓相关功能',limited:'建议限定范围试点'};
+const recordStates={todo:'待核实',recorded:'已记录',na:'不适用'};
+const reviewKeys=['reviewer','reason','limit','date'];
+function draft(){
+ return {audience:'company',step:0,screen:'guide',sheet:0,verified:false,answers:{},decision:'pending',reviewer:'',reason:'',limit:'',date:'',stale:false};
+}
+function cleanDraft(a){
+ const g=draft();
+ if(!a||!['company','lawyer'].includes(a.audience)||!['guide','classic','report'].includes(a.screen)||!Number.isInteger(a.step)||a.step<0||a.step>7||!Number.isInteger(a.sheet)||a.sheet<0||a.sheet>100||!has(opinions,a.decision)||typeof a.verified!=='boolean'||typeof a.stale!=='boolean')throw Error('引导进度无效');
+ const str=(x,n)=>{if(typeof x!=='string'||x.length>n)throw Error('底稿文本格式无效');return x};
+ for(const k of ['audience','screen','step','sheet','verified','stale','decision'])g[k]=a[k];
+ for(const k of reviewKeys)g[k]=str(a[k],k==='date'?10:800);
+ if(g.date&&!/^\d{4}-\d{2}-\d{2}$/.test(g.date))throw Error('复核日期无效');
+ if(!a.answers||typeof a.answers!=='object'||Array.isArray(a.answers)||Object.keys(a.answers).length>100)throw Error('底稿条目不完整');
+ for(const [k,r] of Object.entries(a.answers)){
+  if(!/^\d\d[A-Z]?-[\u4e00-\u9fa5A-Za-z0-9]{1,24}$/.test(k)||!has(recordStates,r?.state))throw Error('底稿编号无效');
+  g.answers[k]={state:r.state,note:str(r.note,800),evidence:str(r.evidence,240),review:str(r.review,800)};
+ }
+ return g;
+}
+function paperId(row){return row[0].split(' ')[0]+'-'+row[1]}
+function entry(g,key){return g.answers[key]||{state:'todo',note:'',evidence:'',review:''}}
+function filled(row){return !!row.note.trim()&&(row.state==='na'||(row.state==='recorded'&&!!row.evidence.trim()))}
+function papers(s){
+ return workpapers(s).slice(1).map(row=>{
+  const key=paperId(row),a=entry(s.guide,key);
+  return {key,row,a,done:filled(a)};
+ });
+}
+function activeOpinion(g){return !g.stale&&g.decision!=='pending'&&reviewKeys.every(k=>g[k].trim())}
+function opinionText(g){
+ if(g.stale)return '事实或底稿已变更，原意见待重审';
+ if(g.decision==='pending')return '尚无复核意见';
+ if(!activeOpinion(g))return '意见草稿未填齐，暂不作为复核结果';
+ return opinions[g.decision]+'（填写人自报）';
+}
+function invalidate(s,scope='facts'){
+ if(scope==='fields')s.guide.verified=false;
+ if(s.guide.decision!=='pending')s.guide.stale=true;
+ if(scope==='facts'||scope==='fields'){
+  for(const x of Object.values(s.guide.answers))x.state='todo';
+ }
+ for(const x of Object.values(s.checks))x.done=false;
+}
+function analyse(s){
+ const g=s.guide,items=assess(s),ids=new Set(items.map(t=>t.id)),sheets=papers(s);
+ const missing=[],flags=[];
+ const gap=(step,what)=>missing.push({step,what});
+ if(!s.purpose.trim()||!s.people.trim())gap(0,'说明处理目的和涉及的人群');
+ if(s.market==='eu'||(s.market==='other'&&!s.country.trim()))gap(0,'明确具体销售国家');
+ if(!g.verified||!s.fields.length)gap(1,'核实实际字段，确认示例已替换或与实际一致');
+ if(s.fields.some(f=>f.kind==='other'))gap(1,'判读未识别的字段');
+ if(!s.from.trim()||!s.to.trim())gap(2,'补充数据来源、接收主体与所在国');
+ for(const k of openQuestions(s))gap(['scope','route','role'].includes(k)?2:['vendor','track','china'].includes(k)?3:4,questionsAll[k]);
+ if(s.special==='no'&&ids.has('SENSITIVE'))gap(4,'核对字段与特殊数据回答不一致的原因');
+ const need=['controller','storage','retention','security',...(s.role==='p'?[]:['basis']),...(s.route==='third'?['guard']:[])];
+ for(const k of need)if(!s[k].trim())gap(5,notes[k]);
+ const flag=(id,label,action)=>{if(ids.has(id))flags.push({id,label,action})};
+ if(s.market==='outside')flag('OUT','超出主要覆盖地区','另行核查目的国法律及欧洲业务联系。');
+ if(['none','u'].includes(s.scope))flag('SCOPE','尚不能确定 GDPR 是否适用','先核业务定向、当地机构和监测行为。');
+ if(items.some(t=>t.id==='DPIA'&&t.phase===0))flag('DPIA','可能需要处理前影响评估','先核高风险条件，暂缓相关监控、评估或大规模敏感处理。');
+ flag('SENSITIVE','特殊或犯罪数据线索','核对处理目的、法律依据和必要保障，未确认前不启用相关采集。');
+ flag('TRANSFER','区外另一主体可能接收数据','核对第三国接收方与传输工具，暂不开通未评估的访问。');
+ flag('CN','另有中国境内向境外提供','单独核查中国出境规则与适用豁免。');
+ flag('COOKIE','追踪与归因待验证','在首次访问、拒绝、接受与撤回后分别查请求和存储。');
+ if(items.some(t=>t.id==='DPO'&&t.phase===0))flag('DPO','出现 DPO 指定线索','由管理层核实法定条件、独立性和任命安排。');
+ if(s.role==='p')flag('DPA','受托处理','核对客户书面指令、授权边界和分包商。');
+ flag('REP','区内代表待判断','核对书面指定要求和例外。');
+ const open=sheets.filter(x=>!x.done),pending=items.filter(t=>!s.checks[t.id]?.done);
+ const headline=activeOpinion(g)&&g.decision==='hold'?'复核人建议暂缓相关功能':activeOpinion(g)&&g.decision==='more'?'复核人要求补充材料':missing.length?'先补事实，再决定启用范围':open.length?'继续补齐底稿与证据':!activeOpinion(g)?'底稿已填写，等待人工复核':pending.length?'已有复核意见，仍有任务待验收':'已登记复核结果，请核对适用条件';
+ return {missing,flags,sheets,open,pending,headline,opinion:opinionText(g)};
+}
+function annotatedKit(s){
+ const cols=workpapers(s)[0].slice(0,6).concat('状态','事实或不适用理由','证据索引','逐项复核意见');
+ return [cols,...papers(s).map(({row,a,done})=>[...row.slice(0,6),done?recordStates[a.state]:'待核实',a.note,a.evidence,a.review])];
+}
+function analysisLines(s,text){
+ const r=analyse(s),g=s.guide;
+ return ['## 系统初筛',r.headline,'尚有 '+r.missing.length+' 项资料待核、'+r.open.length+' 项底稿待填、'+r.pending.length+' 项行动待登记。',
+ ...r.flags.map(f=>'- '+f.label+'　'+f.action),...r.missing.map(x=>'- 待核　'+x.what),
+ '## 人工复核（未验证身份）',r.opinion,'复核人及日期　'+text(value(g.reviewer))+' / '+text(value(g.date)),
+ '理由　'+text(value(g.reason)),'适用范围与限制　'+text(value(g.limit)),
+ '## 底稿记录',...r.sheets.map(({key,a,done})=>'- '+key+'　'+(done?recordStates[a.state]:'待核实')+'　'+text(value(a.note))+'　证据 '+text(value(a.evidence))+'　复核 '+text(value(a.review)))];
 }
 
 'use strict';
@@ -545,6 +752,12 @@ function modal(header,body){
  $('panel').innerHTML=`<div class="between"><h2>${header}</h2>${btn('close','关闭 ×','border')}</div>${body}`;$('dialog').showModal();$('dialog').scrollTop=0;
 }
 function render(top=false){
+ if(view!=='classic'){
+  $('app').innerHTML=view==='home'?home():guide();
+  if($('fields'))refreshFields();
+  if(top)window.scrollTo(0,0);
+  return;
+ }
  const heading=page===0?`<div class="hero">${mapArt}<div><div class="kicker">GDPR　 /　 欧洲市场</div><h1>数据出海，从一笔业务开始</h1><p>选一个业务场景，找出涉及的个人数据和上线前要做的事。</p>${btn('demo','试跑外贸询盘 '+icon('arrow'),'lime')}</div></div>`:`<div class="between heading"><div><div class="kicker">${esc(options.market[s.market])}　 /　 ${scenes[s.scene][0]}</div><h1>${esc(title(s))}</h1></div><span class="private">${icon('lock')}本机处理</span></div>`;
  const nav=`<div class="steps">${steps.map((label,i)=>btn('step-'+i,`<i>${'0'+(i+1)}</i>${label}`,i===page?'on':i<page?'past':'')).join('')}</div>`;
  const actions=page<3?`<div class="bar">${page?btn('prev','← 上一步','border'):'<span class="private">'+icon('lock')+' 无需登录，数据仅在本机处理</span>'}${btn('next',steps[page+1]+icon('arrow'),'primary')}</div>`:'';
@@ -567,6 +780,7 @@ function inventory(){
  <p class="sub">字段来源　${esc(s.origin)}。预设和词表只给出建议，可逐列改选。业务参数与技术字段和个人关联后也可能属于个人数据。</p>`,'先看实际收集的字段，再删去不存在的示例。系统不会把字段名当成已经采集的证据。');
 }
 function refreshFields(){
+ if($('verifyFields'))$('verifyFields').checked=s.guide.verified;
  const risk=['health','crime','bio','child','location','camera','msg','bill'];
  const shown=s.fields.map((f,i)=>({...f,i})).filter(f=>filter==='all'||(filter==='unknown'?f.kind==='other':filter==='risk'?risk.includes(f.kind):['mail','tel','address','name'].includes(f.kind)));
  $('count').textContent='显示 '+shown.length+' / '+s.fields.length+' 项　·　待判读 '+s.fields.filter(f=>f.kind==='other').length+' 项';
@@ -581,14 +795,14 @@ function radio(k){return `<div class="q"><strong>${questionsAll[k]}</strong><div
 function result(){
  const items=assess(s),p=plan(s),count=items.filter(t=>s.checks[t.id]?.done).length;
  const tasks=items.filter(t=>mode==='all'||mode==='pending'&&!s.checks[t.id]?.done||String(t.phase)===mode);
- return `<div class="summary"><div class="kicker">销售准备建议　 /　 初筛</div><h2>${p.first}</h2><p>${p.hold}</p><div class="metrics"><span>${s.fields.length} 个字段</span><span>${openQuestions(s).length} 个待核事实</span><span id="done">${count} / ${items.length} 项已登记</span></div></div>
+ return finding()+`<div class="summary"><div class="kicker">销售准备建议　 /　 初筛</div><h2>${p.first}</h2><p>${p.hold}</p><div class="metrics"><span>${s.fields.length} 个字段</span><span>${openQuestions(s).length} 个待答选项</span><span id="done">${count} / ${items.length} 项已登记</span></div></div>
  <div class="downloads">${btn('brief','下载项目报告','primary')}${btn('kit','执行底稿 CSV','border')}${btn('tasks','任务表 CSV','border')}${btn('ropa','活动记录 CSV','border')}${btn('fields','字段表 CSV','border')}${btn('print','打印 / PDF','border')}</div>
  <p class="sub">${esc(s.origin)}　·　${esc(options.role[s.role])}　·　${esc(options.route[s.route])}</p>
  ${hintSummary(s)?`<div class="callout">${esc(hintSummary(s))}。仅为源码线索，未验证触发或提交。</div>`:""}
  <p class="sub">执行底稿按本次答案预填访谈、配置测试、影响评估和供应商等表项。按需填写，另行复核。</p><div class="taskbar between"><h2>行动清单</h2><select id="mode" aria-label="筛选任务">${optionsHtml({all:'全部阶段',0:'先核实',1:'启用前',2:'持续管理',pending:'未登记'},mode)}</select></div>
  <p class="sub">展开查看触发原因和验收方法。填写证据编号再勾选，关闭前点「保存项目」下载可续填的文件。</p>
  ${tasks.map((t,i)=>taskCard(t,i===0)).join('')||'<section>此阶段暂无待办。</section>'}
- <div class="bar">${btn('prev','← 调整答案','border')}${btn('save','保存项目','primary')}</div><p class="sub">${disclaimer}</p>`;
+ <div class="bar">${btn('jump-0','← 引导填写','border')}${btn('save','保存项目','primary')}</div><p class="sub">${disclaimer}</p>`;
 }
 function taskCard(t,open){
  const record=s.checks[t.id]||{};
@@ -603,17 +817,198 @@ function resources(){
 }
 
 'use strict';
+const chapters=['业务与市场','收集的字段','谁能看数据','服务与追踪','特殊情形','保存与保护','填写底稿','确认与复核'];
+const plain={
+ role:['谁决定收什么资料、用来做什么？','核对签约各方实际决定权。同一公司在不同用途下可能承担不同角色。',{u:'还要问同事',c:'我们自己决定',p:'只按客户指示',j:'我们和对方共同决定'}],
+ scope:['这笔业务和欧洲经济区有什么联系？','欧洲经济区包括欧盟各国以及挪威、冰岛、列支敦士登。只看网页能否打开还不够。',{u:'还不确定',local:'与区内机构的活动有关',target:'无区内机构，定向向区内个人销售或提供服务',watch:'无区内机构，监测区内个人在区内的行为',none:'仅网页可访问，未发现其他联系'}],
+ route:['资料怎样到达下一方？','如果既有个人直接提交，又有后续外包，请分别评估。区外子公司和本公司员工要分开判断。',{u:'还不知道',local:'只在欧洲经济区内处理',direct:'个人直接提交给区外企业',employee:'同一法人的员工从区外访问',third:'区外另一家公司或机构能查看或接收'}],
+ vendor:['是否有外部公司替你处理资料？','比如云服务商、客服外包或客户管理系统。'],
+ track:['是否启用广告追踪、非必要 Cookie 或跟踪组件？','例如广告归因、再营销。网页代码里出现标签，还需要检查是否实际运行。'],
+ china:['有没有从中国境内向境外提供数据？','单看欧洲用户向中国提交信息，并不能回答这个问题。还要看中国系统有没有再传到其他地区。'],
+ monitor:['核心业务是否需要定期、系统地大规模监测个人？','例如长期追踪大量用户的位置或行为。'],
+ publicArea:['是否在公众可进入的地方进行大规模系统监控？','例如在多个商场持续跟踪访客。单有摄像头不足以判断。'],
+ special:['是否处理健康、用于唯一识别的生物特征等特殊数据，或犯罪记录？','还包括种族或族裔、政治观点、宗教或哲学信仰、工会成员身份、基因、性生活或性取向。'],
+ scale:['这类数据的处理是否达到大规模？','结合人数、信息量、持续时间和覆盖地区判断，不能只看一项。'],
+ core:['处理这类信息是否属于核心业务？','例如医疗机构为诊疗而管理患者资料。'],
+ scoring:['是否广泛、系统地自动评估个人并据此作出重大决定？','例如自动评估后决定是否提供贷款，或产生类似重大影响。'],
+ gov:['你方是否属于公共机关或公共机构？','普通商业公司通常选否。法院行使审判职能除外。']
+};
+let view='home';
+const lawyer=()=>s.guide.audience==='lawyer';
+const roleName=()=>lawyer()?'律师复核':'企业填报';
+function home(){
+ return `<div class="hero intro">${mapArt}<div><div class="kicker">DATA PASS　 /　 GDPR 合规初筛</div><h1>先说清一笔业务，再判断怎么做</h1><p>从销售场景开始填底稿，答不上来的问题留给同事或律师。</p></div></div>
+ <div class="entry-title between"><h2>这次由谁填写？</h2>${btn('demo','看看外贸询盘示例 '+icon('arrow'),'link')}</div>
+ <div class="entry-grid">
+ <button class="entry" data-act="company"><span class="pic">${icon('shop')}</span><strong>我是企业负责人或经办人</strong><span>选业务、核字段、说清谁能看到数据。导出待补清单，交给同事或律师继续。</span><b>开始填报 ${icon('arrow')}</b></button>
+ <button class="entry" data-act="lawyer"><span class="pic">${icon('file')}</span><strong>我是律师或合规人员</strong><span>边访谈边记录事实，逐项核对证据，写下处理依据、复核意见和启用限制。</span><b>开始访谈 ${icon('arrow')}</b></button></div>
+ <section class="between resume"><div><strong>手上已有项目文件？</strong><small>打开上次保存的 JSON，从原进度继续。支持旧版项目。</small></div>${btn('load',icon('up')+' 打开已有底稿','border')}</section>
+ <div class="between"><span class="private">${icon('lock')}填写内容留在本机。关闭前请保存项目。</span>${btn('classic','熟悉旧版？使用快捷填表','link')}</div>`;
+}
+function question(k){
+ const [caption,help,choices]=plain[k];
+ return `<fieldset class="choice-set"><legend>${esc(caption)}</legend><p>${esc(help)}</p><div class="radio-list ${choices?'long':''}">${Object.entries(choices||{yes:'是',no:'否',u:'还不清楚'}).map(([v,t])=>`<label><input type="radio" name="${k}" value="${v}" data-key="${k}" ${s[k]===v?'checked':''}><span>${t}</span></label>`).join('')}</div>${lawyer()?`<small>复核项　${esc(questionsAll[k])}</small>`:''}</fieldset>`;
+}
+function sceneStep(){
+ return block('先选一笔要核查的业务',`<div class="scenes">${Object.entries(scenes).map(([k,v])=>`<button data-act="choose-${k}" aria-pressed="${s.scene===k}" class="scene ${s.scene===k?'picked':''}"><span class="pic">${icon(k)}</span><span><strong>${v[0]}</strong><small>${v[1]}</small></span><i></i></button>`).join('')}</div>
+ <div class="grid">${input('name','给这次核查起个名字')}${select('market','卖到哪里？')}${['other','outside'].includes(s.market)?input('country','例如：荷兰'):''}${input('purpose','例如：给询价人回复报价')}${input('people','例如：采购联系人')}</div>
+ <div class="callout">${lawyer()?'访谈提示　确认签约主体、产品版本、交付地点和真实使用人。合同中是否禁止数据离开当地？':'系统填好了常见用途和人群。请改成你的实际情况。报价和广告营销有不同目的，建议分别建档。'}</div>`,'一次核对一个目的、一段数据流。切换场景会替换示例字段。');
+}
+function guideContent(step){
+ if(step===0)return sceneStep();
+ if(step===1)return inventory()+`<section><label class="verify"><input id="verifyFields" type="checkbox" ${s.guide.verified?'checked':''}>我已对照实际表单或数据字典核过以上字段</label><small>没核完也可以继续，系统会把这项列为待补资料。</small></section>`;
+ if(step===2)return block('顺着数据走一遍',`<div class="grid">${input('from','例如：产品询价页')}${input('to','例如：德国销售公司')}</div>${question('role')}${question('scope')}${question('route')}<div id="pathhint" class="callout">${esc(routes[s.route])}</div>`);
+ if(step===3)return block('再看看第三方和追踪工具',`${hintSummary(s)?`<p class="callout">${esc(hintSummary(s))}。请让技术人员核实。</p>`:''}${['vendor','track','china'].map(question).join('')}`,'不知道就保留“还不清楚”，不必猜测。');
+ if(step===4)return block('这些情况与你的业务有关吗？',`${['monitor','publicArea','scoring','gov','special'].map(question).join('')}<div id="sensitivity" ${s.special==='no'?'hidden':''}>${question('scale')}${question('core')}</div>`,'选项只用于筛查。是否要做影响评估、是否要任命数据保护官，会分别判断。');
+ if(step===5)return block('资料由谁管，什么时候删除？',`<div class="grid">${input('controller','例如：签约公司及隐私联络岗位')}${input('storage','例：德国主库，备份地点待查')}${input('retention','例：订单结束后按保留政策删除')}${input('security','例：限制下载，按岗位授权')}${input('basis','待法务确认，可留空')}${input('contact','尚未确定可留空')}${s.route==='third'?input('guard','例：传输机制与评估文件编号'):''}</div><p class="callout">${lawyer()?'按目的记录实际依据和适用条件。选用正当利益时核对必要性与权衡，受托处理时记录客户书面指令。':'不会填处理依据时，请留空交律师确认。不需要把合同、客户资料或密码放进项目。'}</p>`,'只填已核实的情况。暂时留空的关键事实会进入待补清单。');
+ if(step===6)return worksheet();
+ return reviewPage();
+}
+function worksheet(){
+ const r=analyse(s),g=s.guide;g.sheet=Math.min(g.sheet,r.sheets.length-1);
+ const {row,key,a}=r.sheets[g.sheet];
+ const form=(k,t,placeholder,n=800)=>`<label>${t}<textarea data-paper="${k}" maxlength="${n}" rows="${n===240?1:3}" placeholder="${esc(placeholder)}">${esc(a[k])}</textarea></label>`;
+ return block('逐项填写执行底稿',`<div class="between paperbar"><strong id="paperCount">已记录或排除 ${r.sheets.length-r.open.length} / ${r.sheets.length}</strong>${btn('next-open','找下一项待核实','link')}</div>
+ <select id="sheet" aria-label="跳转底稿">${r.sheets.map((p,i)=>`<option value="${i}" ${i===g.sheet?'selected':''}>${p.done?'✓ ':''}${i+1}. ${esc(p.row[0])} · ${esc(p.row[1])}</option>`).join('')}</select>
+ <div class="paper" data-paper-key="${esc(key)}"><div class="kicker">${esc(row[0])}　 /　 建议由${esc(row[2])}提供</div><h2>${esc(row[1])}</h2><p>${esc(row[4])}</p><small>已有信息　${esc(row[3])}</small><small>建议凭据　${esc(row[5])}</small></div>
+ <label>核对结果<select data-paper="state">${optionsHtml(recordStates,a.state)}</select></label>
+ ${form('note','实际情况或不适用的理由','例：对照测试站，只留必要的联系方式后仍能提交询盘。')}
+ ${form('evidence','证据索引','填文件编号或复测记录，不要放原始客户数据。',240)}
+ ${lawyer()?form('review','律师逐项复核','说明依据、差距及补件要求。'):a.review?`<p class="callout">已有复核批注　${esc(a.review)}</p>`:''}
+ <p id="paperHint" class="sub" role="status">${paperMessage(a)}</p>
+ <div class="between paperbar">${g.sheet?btn('paper-prev','上一条底稿','border'):'<span></span>'}${btn('paper-next',g.sheet===r.sheets.length-1?'核对整份底稿':'下一条底稿 →','primary')}</div>`,'只填写你掌握的部分。可以随时保存项目，交给下一位经办人。');
+}
+function paperMessage(a){
+ return filled(a)?'本项已记入当前项目。关闭前请保存项目。':a.state==='todo'?'仍标为待核实。确认后请修改核对结果。':a.state==='na'?'请填写不适用理由。':'请补齐实际情况和证据索引。';
+}
+function reviewPage(){
+ const g=s.guide,r=analyse(s);
+ const summary=`<div class="recap">${[['业务',title(s)+' · '+options.market[s.market]],['用途',value(s.purpose)],['路径',options.route[s.route]],['字段',s.fields.length+' 项'+(g.verified?'，填写人已核对':'，待核对')],['底稿',(r.sheets.length-r.open.length)+' / '+r.sheets.length+' 项已记录或排除']].map(([k,v])=>`<div><b>${k}</b>${esc(v)}</div>`).join('')}</div>`;
+ const review=lawyer()?`<div class="grid"><label>复核人或编号<input maxlength="80" data-op="reviewer" value="${esc(g.reviewer)}"></label><label>复核日期<input type="date" data-op="date" value="${esc(g.date)}"></label></div>
+ <label>建议如何处理？<select data-op="decision">${optionsHtml(opinions,g.decision)}</select></label>
+ <label>判断依据与理由<textarea rows="3" data-op="reason" maxlength="800" placeholder="列明适用规则、关键证据和仍缺的事实。">${esc(g.reason)}</textarea></label>
+ <label>适用范围和限制<textarea rows="3" maxlength="800" data-op="limit" placeholder="写清允许试点的范围、禁用功能和复查条件。">${esc(g.limit)}</textarea></label>
+ <p class="sub" id="opStatus">${esc(opinionText(g))}</p>${g.stale?btn('reaffirm','已重审本次变更，更新意见','border'):''}`:`<p class="callout">如需专业复核，点击「保存项目」，把 JSON 通过获准的渠道交给律师。律师打开后可接着填写。</p>`;
+ return block('生成分析前，核对这份底稿',summary+`<div class="between paperbar">${btn('jump-6','回到底稿','border')}${btn('switch',lawyer()?'切回企业填报':'切换律师复核','link')}</div>`+gaps(r)+review,'尚未确认的内容会保留为待核实，允许先生成阶段性分析。');
+}
+function gaps(r){
+ return r.missing.length?`<details class="gaps"><summary>${r.missing.length} 项事实需要补充，展开逐项修改</summary>${r.missing.map(m=>btn('jump-'+m.step,esc(m.what)+' ↗','link')).join('')}</details>`:'<p class="callout">基础问题均有回答，请继续核对证据与复核条件。</p>';
+}
+function guide(){
+ const step=s.guide.step;
+ return `<div class="between guide-top"><div><div class="kicker">${roleName()}　 /　 第 ${step+1} 步，共 8 步</div><h1>${esc(s.name.trim()||chapters[step])}</h1></div>${btn('switch',lawyer()?'切换企业填报':'切换律师复核','border')}</div>
+ <div class="layout"><aside><progress max="8" value="${step+1}"></progress>${chapters.map((c,i)=>btn('jump-'+i,`<i>${i+1}</i>${c}`,i===step?'current':'')).join('')}<div class="aside-tip">${icon('lock')}<p>无需登录，数据只在本机处理。中途离开请保存项目。</p></div></aside>
+ <div class="chapter">${guideContent(step)}<div class="between foot-nav">${btn('back-guide',step?'← 上一步':'← 选择身份','border')}${btn('forward',step===7?'生成分析报告':step===6?'去确认与复核':'下一步 '+icon('arrow'),'primary')}</div></div></div>`;
+}
+function finding(){
+ const r=analyse(s),g=s.guide;
+ return `<section class="finding"><div class="kicker">系统初筛　 /　 ${r.missing.length} 项待补事实　·　${r.open.length} 项底稿待填</div><h2>${esc(r.headline)}</h2>
+ ${r.flags.map(f=>`<div class="flag"><strong>${esc(f.label)}</strong><span>${esc(f.action)}</span>${btn('focus-'+f.id,'看依据 ↘','link')}</div>`).join('')||'<p>请按下方清单逐项验证基本义务。没有额外提示也需要人工复核。</p>'}
+ ${gaps(r)}
+ <div class="print-papers"><h3>待补事实</h3><p>${esc(r.missing.map(m=>m.what).join(' / ')||'基础项目已回答')}</p><h3>底稿摘录</h3>${r.sheets.filter(x=>x.a.note||x.a.review||x.a.evidence).map(({key,a,done})=>`<div><b>${esc(key)} · ${done?recordStates[a.state]:'待核实'}</b><p>${esc(a.note)}</p><small>证据　${esc(value(a.evidence))}　复核　${esc(value(a.review))}</small></div>`).join('')||'暂无填写记录'}</div>
+ <div class="opinion"><b>人工复核　${esc(r.opinion)}</b><p>${esc([g.reviewer,g.date].filter(Boolean).join(' · '))}</p><p>${esc(g.reason)}</p><p>${esc(g.limit)}</p><small>填写身份未经认证。系统不会替企业签发上线许可。</small></div>
+ <div class="toolbar">${btn('jump-1','核对字段','border')}${btn('jump-2','修改数据流','border')}${btn('jump-6','继续填写底稿','border')}${btn('law-review','进入律师复核','border')}${btn('save','保存交接文件','primary')}</div></section>`;
+}
+
+'use strict';
+function jump(step){
+ view='guide';s.guide.screen='guide';s.guide.step=step;filter='all';render(true);
+}
+function enter(audience){
+ if(!replaceOK())return;
+ s=blank();s.guide.audience=audience;dirty=false;jump(0);
+}
+function turnSheet(i){
+ const count=papers(s).length;
+ if(i>=count){jump(7);return}
+ s.guide.sheet=Math.max(0,i);render(true);
+}
+function resume(b){
+ s=b;dirty=false;mode='all';filter='all';
+ if(s.guide.screen==='guide')jump(s.guide.step);
+ else go(s.guide.screen==='report'?3:s.guide.step);
+ hint('已打开项目。登记与复核信息来自文件，请核对来源。');
+}
+function navigate(a){
+ const g=s.guide;
+ if(a.startsWith('jump-')){jump(Number(a.slice(5)));return true}
+ if(a.startsWith('focus-')){
+  mode='all';render();
+  const el=document.querySelector('[data-task="'+a.slice(6)+'"]');
+  if(el){el.open=true;el.scrollIntoView({block:'start'});el.querySelector('summary').focus({preventScroll:true})}
+  return true;
+ }
+ if(a.startsWith('choose-')){
+  const k=a.slice(7);if(k===s.scene)return true;
+  if(dirty||Object.keys(g.answers).length||g.verified||g.decision!=='pending'||!s.origin.startsWith('预设示例')){
+   if(!confirm('切换场景会重新生成字段和底稿。请先保存需保留的旧项目。继续切换？'))return true;
+  }
+  const {name,market,country}=s;
+  s=Object.assign(blank(k),{name,market,country});
+  s.guide.audience=g.audience;dirty=true;render();return true;
+ }
+ switch(a){
+ case 'company':case 'lawyer':enter(a);break;
+ case 'classic':go(0);break;
+ case 'switch':g.audience=lawyer()?'company':'lawyer';render();hint('已切换填报视图，原有内容保留。');break;
+ case 'law-review':g.audience='lawyer';jump(7);break;
+ case 'back-guide':if(g.step)jump(g.step-1);else{view='home';render(true)}break;
+ case 'forward':if(g.step===7)go(3);else jump(g.step+1);break;
+ case 'paper-prev':turnSheet(g.sheet-1);break;
+ case 'paper-next':turnSheet(g.sheet+1);break;
+ case 'next-open':{
+  const list=papers(s);const next=list.findIndex((x,i)=>!x.done&&i>g.sheet);
+  const first=list.findIndex(x=>!x.done);
+  if(first<0)hint('所有条目均已记录或排除。');else turnSheet(next<0?first:next);
+  break;
+ }
+ case 'reaffirm':
+  if(g.decision==='pending'||!reviewKeys.every(k=>g[k].trim())){hint('请先补齐复核人、日期、意见、理由和范围。');break}
+  g.stale=false;dirty=true;render();hint('已记录重审意见。请保存最新项目。');break;
+ default:return false;
+ }
+ return true;
+}
+document.addEventListener('input',e=>{
+ const el=e.target,g=s.guide;
+ if(el.dataset.paper){
+  const key=el.closest('.chapter').querySelector('[data-paper-key]').dataset.paperKey;
+  const a=g.answers[key]??=entry(g,key);
+  a[el.dataset.paper]=el.value;dirty=true;invalidate(s,'paper');
+  const list=papers(s);
+  $('paperCount').textContent='已记录或排除 '+list.filter(p=>p.done).length+' / '+list.length;
+  $('paperHint').textContent=paperMessage(a);
+  const opt=$('sheet').options[g.sheet];
+  opt.textContent=(filled(a)?'✓ ':'')+opt.textContent.replace(/^✓ /,'');
+ }
+ if(el.dataset.op){
+  g[el.dataset.op]=el.value;dirty=true;
+  $('opStatus').textContent=opinionText(g);
+ }
+});
+document.addEventListener('change',e=>{
+ const el=e.target;
+ if(el.id==='sheet')turnSheet(Number(el.value));
+ if(el.id==='verifyFields'){
+  if(el.checked&&!s.fields.length){el.checked=false;hint('请先添加字段。');return}
+  s.guide.verified=el.checked;changed();
+ }
+});
+
+'use strict';
 let savedView=null;
-const go=n=>{page=n;filter='all';mode='all';render(true)};
+const go=n=>{view='classic';s.guide.screen=n===3?'report':'classic';s.guide.step=n===3?7:n;page=n;filter='all';mode='all';render(true)};
 function download(data,name,type){
  const url=URL.createObjectURL(new Blob([data],{type:type+';charset=utf-8'}));
  const a=document.createElement('a');a.download='DataPass-'+title(s).replace(/[^\p{L}\p{N} _-]/gu,'_').slice(0,45)+'-'+name;a.href=url;
  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
-function changed(){
+function changed(kind){
  dirty=true;
  const records=Object.values(s.checks);
- if(records.some(x=>x.done)){
+ const wasReviewed=s.guide.decision!=='pending'||records.some(x=>x.done)||Object.values(s.guide.answers).some(filled);
+ invalidate(s,kind);
+ if(wasReviewed){
   for(const x of records)x.done=false;
   hint('输入已变更。证据索引保留，完成状态已重置，请重新复核。');
  }
@@ -621,7 +1016,7 @@ function changed(){
 const replaceOK=()=>!dirty||confirm('当前修改没有另存。继续将替换当前项目，是否继续？');
 function setFields(rows,origin,signals={dynamic:[],tags:[]}){
  if(s.fields.length&&!confirm('替换当前字段清单？已有的分类调整也会被替换。'))return;
- s.fields=rows;s.origin=origin;Object.assign(s,signals);changed();filter='all';render();
+ s.fields=rows;s.origin=origin;Object.assign(s,signals);changed('fields');filter='all';render();
 }
 function fieldDialog(action){
  modal(action==='paste'?'添加字段':'替换为自己的字段',`<p>一行一个字段名，也可用逗号分隔。不要粘贴用户资料。</p><textarea id="names" rows="6" placeholder="姓名，工作邮箱，订单号"></textarea><p>${btn(action==='paste'?'merge':'overwrite','确认','primary')}</p>`);
@@ -632,21 +1027,24 @@ function save(){
 }
 function demo(){
  s=blank();Object.assign(s,{name:'德国经销商询价 · 模拟',market:'de',role:'c',scope:'target',route:'direct',track:'yes',vendor:'yes',origin:'虚构演练 · 含广告归因，答案均为假设',from:'外贸网站',to:'中国供应商自营销售团队',fields:parseNames('name,email,phone,company,country,product_type,quantity,message,attribution_consent,device_id','manual'),publicArea:'no',scoring:'no',monitor:'no',special:'no',gov:'no'});
+ s.guide.answers['00A-目标']={state:'recorded',note:'模拟企业面向德国采购联系人报价。首期仅回复主动询盘。',evidence:'演示需求单 A01（虚构）',review:'后续营销用途需另外核对。'};
+ s.guide.answers['05D-拒绝']={state:'todo',note:'准备测试拒绝归因后能否继续提交。',evidence:'',review:''};
  dirty=true;go(3);
 }
 function act(a){
+ if(navigate(a))return;
  if(a.startsWith('step-')){go(Number(a.slice(5)));return}
  if(a.startsWith('scene-')){
   const k=a.slice(6);if(s.scene===k)return;
   if(!replaceOK())return;
   const {market,name,country,role}=s;s=Object.assign(blank(k),{market,name,country,role});dirty=true;render();return;
  }
- if(a.startsWith('remove-')){s.fields.splice(Number(a.slice(7)),1);changed();refreshFields();return}
+ if(a.startsWith('remove-')){s.fields.splice(Number(a.slice(7)),1);changed('fields');refreshFields();return}
  switch(a){
  case 'next': go(page+1);break;
  case 'prev': go(page-1);break;
  case 'demo':if(replaceOK())demo();break;
- case 'new':if(replaceOK()){s=blank('custom');dirty=false;go(0)}break;
+ case 'new':if(replaceOK()){s=blank();dirty=false;view='home';render(true)}break;
  case 'resources':resources();break;
  case 'close':$('dialog').close();break;
  case 'load':$('projectfile').click();break;
@@ -658,7 +1056,7 @@ function act(a){
   if(a==='merge'){
    const all=s.fields.concat(f.filter(n=>!s.fields.some(x=>x.label===n.label)));
    if(all.length>250)throw Error('最多支持 250 个字段');
-   s.fields=all;s.dynamic=s.dynamic.filter(n=>!all.some(f=>f.label===n));s.origin='手动补充 · '+s.origin.replace(/^手动补充 · /,'').slice(0,270);changed();filter='all';render();
+   s.fields=all;s.dynamic=s.dynamic.filter(n=>!all.some(f=>f.label===n));s.origin='手动补充 · '+s.origin.replace(/^手动补充 · /,'').slice(0,270);changed('fields');filter='all';render();
   }else setFields(f,'手动录入');
   $('dialog').close();break;
  }
@@ -695,11 +1093,11 @@ document.addEventListener('change',async e=>{
  const el=e.target,k=el.dataset.key;
  if(k&&(el.type==='radio'||el.tagName==='SELECT')){
   s[k]=el.value;changed();
-  if(k==='market'){if(s.market!=='other')s.country='';render()}
+  if(k==='market'){if(!['other','outside'].includes(s.market))s.country='';render()}
   if(k==='route')$('pathhint').textContent=routes[s.route];
   if(k==='special'){$('sensitivity').hidden=s.special==='no';if(s.special==='no')s.core=s.scale='u'}
  }
- if(el.dataset.index!==undefined){s.fields[Number(el.dataset.index)].kind=el.value;changed();refreshFields()}
+ if(el.dataset.index!==undefined){s.fields[Number(el.dataset.index)].kind=el.value;changed('fields');refreshFields()}
  if(el.id==='filter'){filter=el.value;refreshFields()}
  if(el.id==='mode'){mode=el.value;render()}
  if(el.type!=='file')return;
@@ -708,7 +1106,7 @@ document.addEventListener('change',async e=>{
   if(el.id==='projectfile'){
    if(file.size>1024*1024)throw Error('项目文件超过 1 MB');
    const b=restore(await file.text());
-   if(replaceOK()){s=b;dirty=false;go(3);hint('已打开项目。登记状态来自文件，仍须核验证据。')}
+   if(replaceOK())resume(b);
    return;
   }
   const html=/\.html?$/i.test(file.name);
@@ -724,7 +1122,7 @@ document.addEventListener('change',async e=>{
  }catch(err){hint('未导入，原项目保留。'+err.message)}
 });
 window.addEventListener('beforeprint',()=>{
- if(page!==3)return;
+ if(view!=='classic'||page!==3)return;
  savedView={mode,opened:[...document.querySelectorAll('.task[open]')].map(d=>d.dataset.task)};mode='all';render();document.querySelectorAll('.task').forEach(d=>d.open=true);
 });
 window.addEventListener('afterprint',()=>{

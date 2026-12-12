@@ -33,7 +33,7 @@ function plan(s){
  return {first,hold:hold.length?'建议暂缓以下处理，直至查清条件。'+hold.join('、')+'。':'继续核对必要处理的依据、权限及留存。新增用途或接收方时重新筛查。'};
 }
 function rows(s,mode){
- if(mode==='kit')return workpapers(s);
+ if(mode==='kit')return annotatedKit(s);
  if(mode==='fields')return [['字段','建议或人工分类','Fideslang 键','原始类别','来源','必要性（待填）','保留或删除（待填）'],...s.fields.map(f=>[f.label,categorize(f.kind),categories[f.kind][1],taxonomy[categories[f.kind][1]]||'',s.origin,'',''])];
  if(mode==='tasks')return [['编号','阶段','任务','触发原因','牵头','实施步骤','验收件','依据','来源','自报状态','证据索引'],...assess(s).map(t=>[t.id,phases[t.phase],t.title,t.why,s.checks[t.id]?.owner||t.owner,t.how,t.proof,t.law,t.links.map(k=>sources[k][1]).join(' '),s.checks[t.id]?.done?'已登记':'待做',s.checks[t.id]?.proof||''])];
  const head=['草稿名称','活动','角色','市场',...Object.values(notes).slice(1,-1),'处理类别','字段','路径','是否使用受托方','中国向境外','第49条例外证明（如适用）','备注'];
@@ -46,7 +46,7 @@ function csv(s,mode){
 function brief(s){
  const q=plan(s),todo=assess(s);
  const text=x=>String(x).replace(/[<>\r\n]/g,' ').replace(/([\\*_\[\]\x60#|!])/g,'\\$1');
- const out=['# '+text(title(s))+' · 数据出海初筛','生成于 '+new Date().toISOString()+'  |  DataPass 0.1.0  |  规则复核 2026-12-12',disclaimer,'## 销售准备',q.first,q.hold,'## 处理活动底稿',...rows(s,'ropa')[0].map((v,i)=>'- '+v+'　'+text(rows(s,'ropa')[1][i])),'## 筛查答案',...Object.keys(options).filter(k=>!['core','scale'].includes(k)||s.special!=='no').map(k=>'- '+(questionsAll[k]||'市场')+'　'+options[k][s[k]]),'## 字段来源　'+text(s.origin),hintSummary(s)?text(hintSummary(s))+'。源码线索，未验证触发或提交。':'',...s.fields.map(f=>'- '+text(f.label)+' → '+categorize(f.kind)+'　'+(categories[f.kind][1]||'未映射')),'## 向团队收件','- 销售提供目标市场、产品功能、对方合同和禁止外传要求。','- 产品提供注册、询盘、拒绝追踪、撤回和删除的操作录像，使用虚构数据。','- 运维列出主机、备份、接收公司与远程席位。采购提供分包清单与合同。','## 工作清单'];
+ const out=['# '+text(title(s))+' · 数据出海初筛','生成于 '+new Date().toISOString()+'  |  DataPass 1.0.0  |  规则复核 2026-12-12',disclaimer,...analysisLines(s,text),'## 销售准备',q.first,q.hold,'## 处理活动底稿',...rows(s,'ropa')[0].map((v,i)=>'- '+v+'　'+text(rows(s,'ropa')[1][i])),'## 筛查答案',...Object.keys(options).filter(k=>!['core','scale'].includes(k)||s.special!=='no').map(k=>'- '+(questionsAll[k]||'市场')+'　'+options[k][s[k]]),'## 字段来源　'+text(s.origin),hintSummary(s)?text(hintSummary(s))+'。源码线索，未验证触发或提交。':'',...s.fields.map(f=>'- '+text(f.label)+' → '+categorize(f.kind)+'　'+(categories[f.kind][1]||'未映射')),'## 向团队收件','- 销售提供目标市场、产品功能、对方合同和禁止外传要求。','- 产品提供注册、询盘、拒绝追踪、撤回和删除的操作录像，使用虚构数据。','- 运维列出主机、备份、接收公司与远程席位。采购提供分包清单与合同。','## 工作清单'];
  for(const t of todo){
   const item=s.checks[t.id];
   out.push('### '+t.id+' · '+t.title+'　'+phases[t.phase],'- 触发　'+t.why,'- 牵头　'+text(item?.owner||t.owner),'- 做法　'+t.how,'- 验收　'+t.proof,'- 登记　'+(item?.done?'自报已做':'待做')+' / '+text(value(item?.proof)),'- 依据　'+t.law+'　'+t.links.map(k=>'['+sources[k][0]+']('+sources[k][1]+')').join(' '));

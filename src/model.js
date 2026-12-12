@@ -86,13 +86,19 @@ function parseNames(source,mode){
 }
 function blank(scene='web'){
  const row=scenes[scene];
- return {v:1,scene,dynamic:[],tags:[],...Object.fromEntries(Object.keys(notes).map(k=>[k,''])),...Object.fromEntries(Object.keys(options).map(k=>[k,Object.keys(options[k])[0]])),purpose:row[2],people:row[3],fields:row[4]?parseNames(row[4],'manual'):[],origin:row[4]?'预设示例 · 请按实情修改':'暂无字段',checks:{}};
+ return {v:2,guide:draft(),scene,dynamic:[],tags:[],...Object.fromEntries(Object.keys(notes).map(k=>[k,''])),...Object.fromEntries(Object.keys(options).map(k=>[k,Object.keys(options[k])[0]])),purpose:row[2],people:row[3],fields:row[4]?parseNames(row[4],'manual'):[],origin:row[4]?'预设示例 · 请按实情修改':'暂无字段',checks:{}};
 }
 const has=(obj,k)=>typeof k==='string'&&Object.hasOwn(obj,k);
 function restore(raw){
  const a=JSON.parse(raw);
- if(a?.v!==1||!has(scenes,a.scene)||!Array.isArray(a.fields)||a.fields.length>250)throw Error('项目格式或版本不支持');
+ if(![1,2].includes(a?.v)||!has(scenes,a.scene)||!Array.isArray(a.fields)||a.fields.length>250)throw Error('项目格式或版本不支持');
  const b=blank(a.scene);
+ if(a.v===2){
+  b.guide=cleanDraft(a.guide);
+  if(b.guide.screen==='classic'&&b.guide.step>2)throw Error('快捷填表进度无效');
+ }else{
+  b.guide.step=0;b.guide.screen='report';
+ }
  if(!Array.isArray(a.dynamic)||a.dynamic.length>40||!Array.isArray(a.tags)||a.tags.length>3||a.tags.some(x=>!['Google tag','Meta Pixel','Microsoft Clarity'].includes(x)))throw Error('线索格式不正确');
  b.tags=a.tags.slice();
  b.dynamic=a.dynamic.length?fieldsOf(a.dynamic).map(f=>f.label):[];

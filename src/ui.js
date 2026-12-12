@@ -17,6 +17,12 @@ function modal(header,body){
  $('panel').innerHTML=`<div class="between"><h2>${header}</h2>${btn('close','关闭 ×','border')}</div>${body}`;$('dialog').showModal();$('dialog').scrollTop=0;
 }
 function render(top=false){
+ if(view!=='classic'){
+  $('app').innerHTML=view==='home'?home():guide();
+  if($('fields'))refreshFields();
+  if(top)window.scrollTo(0,0);
+  return;
+ }
  const heading=page===0?`<div class="hero">${mapArt}<div><div class="kicker">GDPR　 /　 欧洲市场</div><h1>数据出海，从一笔业务开始</h1><p>选一个业务场景，找出涉及的个人数据和上线前要做的事。</p>${btn('demo','试跑外贸询盘 '+icon('arrow'),'lime')}</div></div>`:`<div class="between heading"><div><div class="kicker">${esc(options.market[s.market])}　 /　 ${scenes[s.scene][0]}</div><h1>${esc(title(s))}</h1></div><span class="private">${icon('lock')}本机处理</span></div>`;
  const nav=`<div class="steps">${steps.map((label,i)=>btn('step-'+i,`<i>${'0'+(i+1)}</i>${label}`,i===page?'on':i<page?'past':'')).join('')}</div>`;
  const actions=page<3?`<div class="bar">${page?btn('prev','← 上一步','border'):'<span class="private">'+icon('lock')+' 无需登录，数据仅在本机处理</span>'}${btn('next',steps[page+1]+icon('arrow'),'primary')}</div>`:'';
@@ -39,6 +45,7 @@ function inventory(){
  <p class="sub">字段来源　${esc(s.origin)}。预设和词表只给出建议，可逐列改选。业务参数与技术字段和个人关联后也可能属于个人数据。</p>`,'先看实际收集的字段，再删去不存在的示例。系统不会把字段名当成已经采集的证据。');
 }
 function refreshFields(){
+ if($('verifyFields'))$('verifyFields').checked=s.guide.verified;
  const risk=['health','crime','bio','child','location','camera','msg','bill'];
  const shown=s.fields.map((f,i)=>({...f,i})).filter(f=>filter==='all'||(filter==='unknown'?f.kind==='other':filter==='risk'?risk.includes(f.kind):['mail','tel','address','name'].includes(f.kind)));
  $('count').textContent='显示 '+shown.length+' / '+s.fields.length+' 项　·　待判读 '+s.fields.filter(f=>f.kind==='other').length+' 项';
@@ -53,14 +60,14 @@ function radio(k){return `<div class="q"><strong>${questionsAll[k]}</strong><div
 function result(){
  const items=assess(s),p=plan(s),count=items.filter(t=>s.checks[t.id]?.done).length;
  const tasks=items.filter(t=>mode==='all'||mode==='pending'&&!s.checks[t.id]?.done||String(t.phase)===mode);
- return `<div class="summary"><div class="kicker">销售准备建议　 /　 初筛</div><h2>${p.first}</h2><p>${p.hold}</p><div class="metrics"><span>${s.fields.length} 个字段</span><span>${openQuestions(s).length} 个待核事实</span><span id="done">${count} / ${items.length} 项已登记</span></div></div>
+ return finding()+`<div class="summary"><div class="kicker">销售准备建议　 /　 初筛</div><h2>${p.first}</h2><p>${p.hold}</p><div class="metrics"><span>${s.fields.length} 个字段</span><span>${openQuestions(s).length} 个待答选项</span><span id="done">${count} / ${items.length} 项已登记</span></div></div>
  <div class="downloads">${btn('brief','下载项目报告','primary')}${btn('kit','执行底稿 CSV','border')}${btn('tasks','任务表 CSV','border')}${btn('ropa','活动记录 CSV','border')}${btn('fields','字段表 CSV','border')}${btn('print','打印 / PDF','border')}</div>
  <p class="sub">${esc(s.origin)}　·　${esc(options.role[s.role])}　·　${esc(options.route[s.route])}</p>
  ${hintSummary(s)?`<div class="callout">${esc(hintSummary(s))}。仅为源码线索，未验证触发或提交。</div>`:""}
  <p class="sub">执行底稿按本次答案预填访谈、配置测试、影响评估和供应商等表项。按需填写，另行复核。</p><div class="taskbar between"><h2>行动清单</h2><select id="mode" aria-label="筛选任务">${optionsHtml({all:'全部阶段',0:'先核实',1:'启用前',2:'持续管理',pending:'未登记'},mode)}</select></div>
  <p class="sub">展开查看触发原因和验收方法。填写证据编号再勾选，关闭前点「保存项目」下载可续填的文件。</p>
  ${tasks.map((t,i)=>taskCard(t,i===0)).join('')||'<section>此阶段暂无待办。</section>'}
- <div class="bar">${btn('prev','← 调整答案','border')}${btn('save','保存项目','primary')}</div><p class="sub">${disclaimer}</p>`;
+ <div class="bar">${btn('jump-0','← 引导填写','border')}${btn('save','保存项目','primary')}</div><p class="sub">${disclaimer}</p>`;
 }
 function taskCard(t,open){
  const record=s.checks[t.id]||{};

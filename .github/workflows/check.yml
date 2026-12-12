@@ -1,0 +1,26 @@
+name: Check offline build
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check vendored files and reproduce the shipped page
+        run: |
+          node build.cjs
+          git diff --exit-code -- index.html
+      - name: Run decision and handoff checks
+        run: node tests/rules.cjs
