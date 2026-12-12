@@ -2,7 +2,7 @@
 let desk={};
 function materialSummary(){
  const r=recommend(s),c=r.cross;
- return block('材料选择与待核路径',`<p>${r.dpa}</p><p>${r.dpia}</p><p>${c.moduleName}。${c.reason}</p><p>${c.tia}</p><p class="sub">已选 ${s.materials.picked.length} 份草稿，需另核适用性。可从「生成 Word 材料」修改。</p>`);
+ return block('材料选择与待核路径',`<p>${r.dpa}</p><p>${r.dpia}</p><p>${c.moduleName}。${c.reason}</p><p>${c.tia}</p><p>${esc(languagePlan(s).region)} · 候选语言　${esc(languagePlan(s).summary)}</p><p class="sub">已选 ${s.materials.picked.length} 份草稿，需另核适用性。可从「生成 Word 材料」修改。</p>`);
 }
 function openDesk(){
  if(view==='materials')return;
@@ -18,6 +18,7 @@ function renderMaterials(){
  const extra=k=>q(k,choices[k][0],choices[k][1],a[k]);
  $('app').innerHTML=`<div class="desk">
  <div class="between heading"><div><div class="kicker">文件起草　/　${esc(s.name||scenes[s.scene][0])}</div><h1>合规模板库</h1></div>${btn('mat-back','← 返回'+(desk.back==='home'?'首页':'项目'),'border')}</div>
+ ${languagePanel()}
  <section class="advisor">
  <div class="between"><div><h2>先判断需要哪些材料</h2><p>以下按 GDPR 适用的情形筛查。一条路径填一次，选择会同步到底稿。</p><a class="catalog-link" href="#catalog">直接选模板或下载空白包 ↓</a></div>${btn('mat-recommend','一键选推荐 · '+r.ids.length+' 份','primary')}</div>
  <div class="pair"><div>${basic('role','本企业在本次处理中做什么？')}${basic('vendor','委托了云服务或客服等供应商吗？')}<p><b>DPA　</b>${r.dpa}</p></div>
@@ -32,7 +33,8 @@ function renderMaterials(){
  <div class="between"><h2>选一套，或逐份挑选</h2><div>${btn('mat-recommend','一键选推荐 · '+r.ids.length+' 份','link')}${btn('mat-blank','全部空白 Word · 50 份','border')}</div></div>
  <p>点击套装或推荐会替换已选清单，已填文字保留。也可以按分类勾选。</p><div class="pack-buttons">${Object.entries(packs).map(([k,v])=>btn('mat-pack-'+k,v[0],'border')).join('')}</div>
  <div class="search-row"><input id="mat-search" type="search" autocomplete="off" aria-label="搜索模板" placeholder="搜隐私协议、用户政策、分标、DPIA、DPA、SCC、TIA…" value="${esc(desk.q)}"><select id="mat-group" aria-label="模板分类">${optionsHtml({all:'全部分类',picked:'只看已选',suggest:'只看推荐',...groups},desk.group)}</select></div>
- <div class="between tray"><b id="mat-count"></b><div>${btn('mat-clear','清空选择','link')}${btn('mat-export','生成所选 Word 包','primary')}</div></div>
+ <div class="between tray"><b id="mat-count"></b><div>${btn('mat-clear','清空选择','link')}${btn('mat-export','生成所选中文包','primary')}</div></div>
+ <div id="lang-tray">${languageTray()}</div>
  <div class="binder"><div id="mat-list"></div><div id="preview"></div></div>
  </section></div>`;
  paintCatalog();
@@ -46,6 +48,7 @@ function visibleForms(){
 function paintCatalog(){
  const list=visibleForms(),ids=s.materials.picked,r=recommend(s);
  if(!list.some(t=>t.id===desk.current))desk.current=list[0]?.id;
+ $('lang-tray').innerHTML=languageTray();
  $('mat-count').textContent='找到 '+list.length+' 份　·　已选 '+ids.length+' 份';
  $('mat-list').innerHTML=(/^acc$/i.test(desk.q.trim())?'<p>按 SCC 标准合同条款查找，请核对缩写。</p>':'')+list.map(t=>`<div class="mat-row ${desk.current===t.id?'active':''}"><input aria-label="选择${t.name}" type="checkbox" data-pick="${t.id}" ${ids.includes(t.id)?'checked':''}><button data-act="mat-open-${t.id}"><small>${t.id}　${groups[t.group]}${r.ids.includes(t.id)?'　· 推荐':''}</small>${t.name}</button></div>`).join('')+(list.length?'':'<p>没有匹配项。试试其他分类或关键词。</p>'+btn('mat-reset','显示全部','border'));
  $('preview').innerHTML=desk.current?formPreview(templateById(desk.current)):'';
@@ -54,7 +57,9 @@ function paintCatalog(){
 function formPreview(t){
  const vars=materialValues(s),vals=s.materials.values,keys=fieldsIn(t).filter(k=>!autoNames.includes(k));
  const pick=s.materials.picked.includes(t.id);
- return `<div class="between"><h2>${t.name}</h2>${btn('mat-single','下载这份 Word','primary')}</div>
+ if(desk.lang&&desk.lang!=='source')return foreignPreview(t,pick);
+ return `<div class="between"><h2>${t.name}</h2>${btn('mat-single','下载中文 Word','primary')}</div>
+ ${languageTabs(t)}
  <p><b>什么时候用　</b>${t.when}</p><p><b>怎么写　</b>${t.how}</p>
  <p class="mat-links">${t.law}　${t.links.map(k=>anchor(references[k][1],references[k][0])).join('　')}</p>
  ${mismatch(t)?'<p class="conflict">本份与当前路径尚未匹配，仅作参考。请先回到上方确认适用条件。</p>':''}
@@ -66,6 +71,7 @@ function formPreview(t){
  <div class="sheet-preview"><small>正文预览　/　内部草稿</small><p class="sub">请核实预设内容，删除内部说明。避免填写真实用户数据、密钥或与对外告知无关的内部细节。</p><div id="mat-body"></div></div>`;
 }
 function paintBody(){
+ if(desk.lang&&desk.lang!=='source'){paintLocalBody(templateById(desk.current));return}
  const {lines,missing}=compose(templateById(desk.current),s);
  $('missing').textContent=missing.length?'还有 '+missing.length+' 项待补':'请复核全文';
  $('mat-body').innerHTML=lines.map(([h,p])=>'<h3>'+esc(h)+'</h3><p>'+esc(p).replace(/【[^】]+】/g,v=>'<mark>'+v+'</mark>')+'</p>').join('');

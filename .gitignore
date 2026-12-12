@@ -4,6 +4,7 @@ reports/
 *.log
 *.zip
 !DataPass-50-Word.zip
+!DataPass-42-Languages.zip
 .env*
 DataPass-*.json
 DataPass-*.csv

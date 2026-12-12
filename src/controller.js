@@ -3,7 +3,7 @@ let savedView=null;
 const go=n=>{view='classic';s.guide.screen=n===3?'report':'classic';s.guide.step=n===3?7:n;page=n;filter='all';mode='all';render(true)};
 function download(data,name,type,anonymous=false){
  const url=URL.createObjectURL(new Blob([data],{type:type+';charset=utf-8'}));
- const a=document.createElement('a');a.download='DataPass-'+(anonymous?'模板库':title(s)).replace(/[^\p{L}\p{N} _-]/gu,'_').slice(0,45)+'-'+name;a.href=url;
+ const a=document.createElement('a');a.download='DataPass-'+(anonymous?'Draft':title(s)).replace(/[^\p{L}\p{N} _-]/gu,'_').slice(0,45)+'-'+name;a.href=url;
  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
 function changed(kind){
@@ -26,7 +26,7 @@ function fieldDialog(action){
 }
 function save(){
  const payload=JSON.stringify({...s,checks:Object.fromEntries(assess(s).filter(t=>s.checks[t.id]).map(t=>[t.id,s.checks[t.id]]))},null,2);
- if(new Blob([payload]).size>1024*1024)throw Error('超过项目文件容量，请缩短长段说明。');
+ if(new Blob([payload]).size>4*1024*1024)throw Error('超过项目文件容量，请缩短长段说明。');
  restore(payload);download(payload,'项目.json','application/json');dirty=false;hint('已请求下载项目文件，关闭前请确认文件已保存。');
 }
 function demo(){
@@ -36,7 +36,7 @@ function demo(){
  dirty=true;go(3);
 }
 function act(a){
- if(materialAction(a))return;
+ if(languageAction(a)||materialAction(a))return;
  if(navigate(a))return;
  if(a.startsWith('step-')){go(Number(a.slice(5)));return}
  if(a.startsWith('scene-')){
@@ -110,7 +110,7 @@ document.addEventListener('change',async e=>{
  const file=el.files[0];el.value='';if(!file)return;
  try{
   if(el.id==='projectfile'){
-   if(file.size>1024*1024)throw Error('项目文件超过 1 MB');
+   if(file.size>4*1024*1024)throw Error('项目文件超过 4 MB');
    const b=restore(await file.text());
    if(replaceOK())resume(b);
    return;

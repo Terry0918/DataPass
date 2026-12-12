@@ -24,7 +24,7 @@ function home(){
  <div class="entry-grid">
  <button class="entry" data-act="company"><span class="pic">${icon('shop')}</span><strong>我是企业负责人或经办人</strong><span>选业务、核字段、说清谁能看到数据。导出待补清单，交给同事或律师继续。</span><b>开始填报 ${icon('arrow')}</b></button>
  <button class="entry" data-act="lawyer"><span class="pic">${icon('file')}</span><strong>我是律师或合规人员</strong><span>边访谈边记录事实，逐项核对证据，写下处理依据、复核意见和启用限制。</span><b>开始访谈 ${icon('arrow')}</b></button></div>
- <section class="between resume"><div><strong>要起草隐私政策、用户协议或跨境文件？</strong><small>50 份可编辑的 Word 模板，按处理关系和传输路径推荐。</small></div>${btn('materials','选模板与生成 Word','primary')}</section>
+ <section class="between resume"><div><strong>要起草隐私政策、用户协议或跨境文件？</strong><small>50 份中文模板，42 份外文稿。先看目标市场，再选语言。</small></div>${btn('materials','选模板与生成 Word','primary')}</section>
  <section class="between resume"><div><strong>手上已有项目文件？</strong><small>打开上次保存的 JSON，从原进度继续。支持旧版项目。</small></div>${btn('load',icon('up')+' 打开已有底稿','border')}</section>
  <div class="between"><span class="private">${icon('lock')}填写内容留在本机。关闭前请保存项目。</span>${btn('classic','熟悉旧版？使用快捷填表','link')}</div>`;
 }

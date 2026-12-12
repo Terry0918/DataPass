@@ -47,7 +47,7 @@ function csv(s,mode){
 function brief(s){
  const q=plan(s),todo=assess(s);
  const text=x=>String(x).replace(/[<>\r\n]/g,' ').replace(/([\\*_\[\]\x60#|!])/g,'\\$1');
- const out=['# '+text(title(s))+' · 数据出海初筛','生成于 '+new Date().toISOString()+'  |  DataPass 1.1.0  |  规则复核 2026-12-12',disclaimer,...analysisLines(s,text),'## 销售准备',q.first,q.hold,'## 处理活动底稿',...rows(s,'ropa')[0].map((v,i)=>'- '+v+'　'+text(rows(s,'ropa')[1][i])),'## 筛查答案',...Object.keys(options).filter(k=>!['core','scale'].includes(k)||s.special!=='no').map(k=>'- '+(questionsAll[k]||'市场')+'　'+options[k][s[k]]),'## 字段来源　'+text(s.origin),hintSummary(s)?text(hintSummary(s))+'。源码线索，未验证触发或提交。':'',...s.fields.map(f=>'- '+text(f.label)+' → '+categorize(f.kind)+'　'+(categories[f.kind][1]||'未映射')),'## 向团队收件','- 销售提供目标市场、产品功能、对方合同和禁止外传要求。','- 产品提供注册、询盘、拒绝追踪、撤回和删除的操作录像，使用虚构数据。','- 运维列出主机、备份、接收公司与远程席位。采购提供分包清单与合同。','## 工作清单'];
+ const out=['# '+text(title(s))+' · 数据出海初筛','生成于 '+new Date().toISOString()+'  |  DataPass 1.2.0  |  规则复核 2026-12-12',disclaimer,...analysisLines(s,text),'## 销售准备',q.first,q.hold,'## 处理活动底稿',...rows(s,'ropa')[0].map((v,i)=>'- '+v+'　'+text(rows(s,'ropa')[1][i])),'## 筛查答案',...Object.keys(options).filter(k=>!['core','scale'].includes(k)||s.special!=='no').map(k=>'- '+(questionsAll[k]||'市场')+'　'+options[k][s[k]]),'## 字段来源　'+text(s.origin),hintSummary(s)?text(hintSummary(s))+'。源码线索，未验证触发或提交。':'',...s.fields.map(f=>'- '+text(f.label)+' → '+categorize(f.kind)+'　'+(categories[f.kind][1]||'未映射')),'## 向团队收件','- 销售提供目标市场、产品功能、对方合同和禁止外传要求。','- 产品提供注册、询盘、拒绝追踪、撤回和删除的操作录像，使用虚构数据。','- 运维列出主机、备份、接收公司与远程席位。采购提供分包清单与合同。','## 工作清单'];
  for(const t of todo){
   const item=s.checks[t.id];
   out.push('### '+t.id+' · '+t.title+'　'+phases[t.phase],'- 触发　'+t.why,'- 牵头　'+text(item?.owner||t.owner),'- 做法　'+t.how,'- 验收　'+t.proof,'- 登记　'+(item?.done?'自报已做':'待做')+' / '+text(value(item?.proof)),'- 依据　'+t.law+'　'+t.links.map(k=>'['+sources[k][0]+']('+sources[k][1]+')').join(' '));
@@ -57,6 +57,10 @@ function brief(s){
   out.push('## 材料选择与待核路径',r.dpa,r.dpia,r.cross.moduleName+'。'+r.cross.reason,r.cross.tia,
    ...['risk',...r.cross.ask].map(k=>'- '+choices[k][0]+'　'+choices[k][1][s.materials.answers[k]]),
    '已选草稿（含手动选择，需另核适用性）　'+(s.materials.picked.map(id=>id+' '+templateById(id).name).join('、')||'尚未选择'));
+ }
+ if(s.languages){
+  const l=languagePlan(s);
+  out.push('## 外文版本与复核',l.region+'　'+readership[s.languages.audience], '实际对客语言　'+(s.languages.channels.map(k=>text(l.label(k))).join('、')||'待核'), '候选版本　'+text(l.summary),...l.notes,...l.refs.map(k=>languageSources[k].join('　')));
  }
  out.push('## 复核与决定','待补项目负责人、复核人、版本、允许启用的功能、保持关闭的功能、适用市场、复查日与依据。',attribution,'https://github.com/ethyca/fideslang · https://creativecommons.org/licenses/by/4.0/');
  return out.join('\n\n');

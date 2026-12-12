@@ -2,19 +2,33 @@
 
 **给准备进入欧洲市场的企业和律师用的中文 GDPR 工作台。** 从一笔业务开始，按步骤核对个人数据、处理目的和接收方，填写执行底稿，再查看初筛结论、待补材料及人工复核意见。
 
-[下载当前项目 ZIP](https://github.com/Terry0918/DataPass/archive/refs/heads/main.zip) · [直接下载 50 份空白 Word](https://github.com/Terry0918/DataPass/raw/refs/heads/main/DataPass-50-Word.zip) · [选型和起草指南](docs/templates.md) · [版本记录](CHANGELOG.md)
+[下载当前项目 ZIP](https://github.com/Terry0918/DataPass/archive/refs/heads/main.zip) · [下载 42 份外文 Word](https://github.com/Terry0918/DataPass/raw/refs/heads/main/DataPass-42-Languages.zip) · [下载 50 份中文 Word](https://github.com/Terry0918/DataPass/raw/refs/heads/main/DataPass-50-Word.zip) · [选型和起草指南](docs/templates.md) · [版本记录](CHANGELOG.md)
 
-当前主分支为 **1.1.0**。解压后双击 `index.html`。历史发行版 v1.0.0 不含模板库。
+当前主分支为 **1.2.0**。解压后双击 `index.html`。历史发行版 v1.0.0 不含模板库。
 
 无需安装或登录。建议用桌面版 Chrome 或 Edge 打开，页面离线运行。
 
 ![DataPass 企业填报与律师访谈入口](docs/start.png)
 
+## 去美国还是欧洲，该准备哪种语言？
+
+点「模板库」，选销售地区、主要读者和日常对客语言，再点「生成隐私政策、用户协议和询盘告知」。例如选择含加州的美国业务并勾选英语和西班牙语，可一次下载 6 份 Word。中文和外文分开，企业自填内容在「核译项目事实」中逐项确认。没有上传或云端翻译。
+
+| 外文工作稿 | 覆盖范围 |
+|---|---|
+| 欧洲 · 36 份 | 英、法、德、西语各 9 份，涵盖 B01 至 B09。需按当地规则补充 |
+| 美国 · 6 份 | 英、西语各 3 份，涵盖 B01 隐私政策、B02 服务条款和 B03 收集时告知。与欧洲底本分开 |
+| 其他组合 | 下载内部翻译核对单。没有内置译稿时不自动替换为其他国家版本 |
+
+[语言选择和法源研究](docs/languages.md)解释 GDPR 告知与消费者条款、当地强制信息、加州披露和企业签约的区别。原有 50 份中文稿保留，选地区不会把欧洲 GDPR 初筛变成美国州法评估。对外使用前请核对实际页面、权利入口和适用法律。
+
+![语言推荐与三件套](docs/languages.png)
+
 ## 想直接拿到一套材料
 
 1. 点「模板库」。按实际情况回答谁决定用途、是否委托他人处理、是否可能高风险、谁能访问数据。涉及区外另一主体时，继续核实充分性、保障工具和双方角色。
 2. 点「一键选推荐」，或直接选立项分标、网站上线、委托处理、影响评估、传输调查、泄露应对、销售税务七种套装。可以搜索或单独勾选。
-3. 选中标题，打开「补全这份材料」。标为「共用」的值可在同一项目跨文件使用。未核实的项目留作黄色【】。下载单份 Word，或点「生成所选 Word 包」带走全部草稿和目录。
+3. 选中标题，打开「补全这份材料」。标为「共用」的值可在同一项目跨文件使用。未核实的项目留作黄色【】。下载单份 Word，或点「生成所选中文包」带走全部草稿和目录。
 4. 需要下次继续填时，点右上角「保存项目」。将来通过「打开项目」载入 JSON，再进模板库。
 
 | 分类 | 数量 | 典型文件 |
@@ -29,7 +43,7 @@
 
 ![选择模块并预览 SCC 填写说明](docs/catalog.png)
 
-所有模板都是可修改的中文工作稿。SCC 配套材料须与[欧委会正式文本](https://commission.europa.eu/publications/publications-standard-contractual-clauses-sccs_en)配合使用。税务部分供顾问核对资料，不自动判税、报税。具体适用条件、相反案例与法源见[选型和起草指南](docs/templates.md)。
+上表为 50 份可修改的中文工作稿。SCC 配套材料须与[欧委会正式文本](https://commission.europa.eu/publications/publications-standard-contractual-clauses-sccs_en)配合使用。税务部分供顾问核对资料，不自动判税、报税。具体适用条件、相反案例与法源见[选型和起草指南](docs/templates.md)。
 
 ## 第一次用，先试这笔询价
 
@@ -60,7 +74,7 @@
 
 | 文件 | 用途 |
 |---|---|
-| 项目 JSON | 继续填写或交接。旧版 JSON 可打开，再保存时升级为新格式。请保留旧文件。 |
+| 项目 JSON | 上限 4 MiB。保存选择、译文与源字段快照。继续填写或交接。旧版 JSON 可打开，再保存时升级为新格式。请保留旧文件。 |
 | 单件 DOCX / 批量 ZIP | 可编辑工作稿，批量包附各份缺项、用法和法源索引。空白版不带项目内容。 |
 | 初筛报告 Markdown / 打印 PDF | 面向负责人，展示分析、处理范围、复核状态和行动清单 |
 | 执行底稿 CSV | 项目组逐项核实，包含已填事实、证据与复核批注 |
@@ -109,8 +123,9 @@ python -m playwright install chromium
 python tests/browser.py reports/classic
 python tests/guided.py reports/guided
 python tests/materials.py reports/materials
+python tests/languages.py reports/languages
 ~~~
 
-构建器校验第三方文件，生成 index.html 和 DataPass-50-Word.zip。选型规则见 src/template-engine.js，文档导出见 src/word.js。规则见 src/rules.js，初筛和复核状态见 src/assessment.js，工作底稿见 src/kit.js，用户引导见 src/guide.js 与 src/navigation.js。请修改源文件后重新构建。CI 校验构建一致性和规则，浏览器测试由发布前本地执行。
+构建器校验第三方文件，生成 index.html、DataPass-50-Word.zip 和 DataPass-42-Languages.zip。语言规则见 src/language.js，外文工作稿见 src/local-*.js。选型规则见 src/template-engine.js，文档导出见 src/word.js。规则见 src/rules.js，初筛和复核状态见 src/assessment.js，工作底稿见 src/kit.js，用户引导见 src/guide.js 与 src/navigation.js。请修改源文件后重新构建。CI 校验构建一致性和规则，浏览器测试由发布前本地执行。
 
 欢迎贡献有来源、地域和核对日期的规则，附触发条件、反例、未知输入处理和测试。请阅读 [贡献说明](CONTRIBUTING.md)。
