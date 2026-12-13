@@ -84,7 +84,7 @@ function guide(){
  const step=s.guide.step;
  return `<div class="between guide-top"><div><div class="kicker">${roleName()}　 /　 第 ${step+1} 步，共 8 步</div><h1>${esc(s.name.trim()||chapters[step])}</h1></div>${btn('switch',lawyer()?'切换企业填报':'切换律师复核','border')}</div>
  <div class="layout"><aside><progress max="8" value="${step+1}"></progress>${chapters.map((c,i)=>btn('jump-'+i,`<i>${i+1}</i>${c}`,i===step?'current':'')).join('')}<div class="aside-tip">${icon('lock')}<p>无需登录，数据只在本机处理。中途离开请保存项目。</p></div></aside>
- <div class="chapter">${guideContent(step)}<div class="between foot-nav">${btn('back-guide',step?'← 上一步':'← 选择身份','border')}${btn('forward',step===7?'生成分析报告':step===6?'去确认与复核':'下一步 '+icon('arrow'),'primary')}</div></div></div>`;
+ <div class="chapter">${step===1?'':studyTip(step)}${guideContent(step)}<div class="between foot-nav">${btn('back-guide',step?'← 上一步':'← 选择身份','border')}${btn('forward',step===7?'生成分析报告':step===6?'去确认与复核':'下一步 '+icon('arrow'),'primary')}</div></div></div>`;
 }
 function finding(){
  const r=analyse(s),g=s.guide;

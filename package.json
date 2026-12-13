@@ -8,6 +8,6 @@
   "scripts": {
     "build": "node build.cjs",
     "test": "node tests/rules.cjs && node tests/templates.cjs && node tests/languages.cjs && node tests/studio.cjs",
-    "test:browser": "python tests/browser.py reports/classic && python tests/guided.py reports/guided && python tests/materials.py reports/materials && python tests/languages.py reports/languages && python tests/privacy.py reports/privacy && python tests/studio.py reports/studio"
+    "test:browser": "python tests/browser.py reports/classic && python tests/guided.py reports/guided && python tests/materials.py reports/materials && python tests/languages.py reports/languages && python tests/privacy.py reports/privacy && python tests/studio.py reports/studio && python tests/fields.py reports/fields"
   }
 }

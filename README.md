@@ -10,11 +10,17 @@
 
 ![DataPass 企业填报与律师访谈入口](docs/start.png)
 
+## 第一次盘点字段
+
+选「开始填报」或「开始访谈」，进第 2 步。拿一张空白表单，只写每列的标题。比如填「房号」或 `room_number`，不用填写住客实际住在哪个房间。点列名会看到该找谁核实、追问什么。没有表格也可以点「手动添加」勾选示例，再补上自己系统特有的字段。
+
+[跟着酒店维修工单做一遍](docs/fields.md) · [查看 Fideslang 原例](https://ethyca.github.io/fideslang/resources/dataset/) · [12 个项目和使用范围](docs/reuse.md)
+
 ## 第一次接 DPIA 项目
 
 [从第一通访谈到复审](docs/dpia.md) · [各市场要求与来源](docs/markets.md) · [下载法国酒店教学案例和空白表](https://github.com/Terry0918/DataPass/raw/refs/heads/main/DataPass-DPIA.zip)
 
-点「开始学习」，通过 8 节课、8 个虚构场景和 24 组离线问答练习。点「查各国要求」，按实际处理地、业务和个人所在市场核对原文。83 个入口包含国家、地区和美国州，其中 30 个采用欧洲经济区共同规则，24 个有专项资料，29 个保留为待核线索，未作逐国全面法律审查。
+点「开始学习」，通过 8 节课、8 个虚构场景和 25 组离线问答练习。点「查各国要求」，按实际处理地、业务和个人所在市场核对原文。83 个入口包含国家、地区和美国州，其中 30 个采用欧洲经济区共同规则，24 个有专项资料，29 个保留为待核线索，未作逐国全面法律审查。
 
 点「直接做评估」从范围、数据流走到判断、必要性、风险、复测、决定和复审。可单独导出筛查记录、含未决项的评估 Word、待办与合作询问清单。登记姓名不等同于签字或认证。
 
@@ -129,6 +135,7 @@ python tests/materials.py reports/materials
 python tests/languages.py reports/languages
 python tests/privacy.py reports/privacy
 python tests/studio.py reports/studio
+python tests/fields.py reports/fields
 ~~~
 
 构建器校验第三方文件，生成市场索引 docs/markets.md、index.html、DataPass-50-Word.zip、DataPass-42-Languages.zip 、DataPass-Privacy.zip 和 DataPass-DPIA.zip。隐私政策表格和来源见 src/privacy.js。语言规则见 src/language.js，外文工作稿见 src/local-*.js。选型规则见 src/template-engine.js，文档导出见 src/word.js。规则见 src/rules.js，初筛和复核状态见 src/assessment.js，工作底稿见 src/kit.js，用户引导见 src/guide.js 与 src/navigation.js。请修改源文件后重新构建。CI 校验构建一致性和规则，浏览器测试由发布前本地执行。
@@ -167,3 +174,7 @@ python tests/studio.py reports/studio
 欢迎交流 GDPR 合规、数据保护影响评估（DPIA）和项目合作，也欢迎告诉我你在使用中遇到的问题。
 
 **微信与电话同号**　13580920607
+
+扫码添加我的微信，交流项目使用和合作。
+
+<img src="docs/wechat.png" width="260" alt="黄泰瑜律师的微信好友二维码">

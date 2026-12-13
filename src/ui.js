@@ -40,19 +40,19 @@ function start(){
  <p class="sub">一个项目记录一种处理目的和一段传输。其他用途或接收方请另存项目，逐项核查。</p>`);
 }
 function inventory(){
- return block('核对业务涉及的数据',`<div class="toolbar">${btn('import',icon('up')+' 导入表头或网页','primary')}${btn('paste','手动添加','border')}${btn('replace','全部替换','border')}</div>
+ return block('收集的字段怎么填？',`${fieldTip()}<div class="toolbar">${btn('import',icon('up')+' 导入表头或网页','primary')}${btn('paste','手动添加','border')}${btn('replace','全部替换','border')}</div>
  <p class="sub">仅需 UTF-8 CSV / TSV 首行，或本地 HTML 的表单名称。请勿导入客户记录。导入会替换下表，技术字段也需核对。</p>
  ${hintSummary(s)?`<div class="callout">${esc(hintSummary(s))}。未执行脚本，不计入静态字段。实测确认后请手动添加。</div>`:""}
  <div class="between"><strong id="count"></strong><select id="filter" aria-label="筛选字段">${optionsHtml({all:'全部字段',unknown:'待判读',risk:'重点复核',contact:'联系方式'},filter)}</select></div>
- <div class="fields" id="fields"></div>
- <p class="sub">字段来源　${esc(s.origin)}。预设和词表只给出建议，可逐列改选。业务参数与技术字段和个人关联后也可能属于个人数据。</p>`,'先看实际收集的字段，再删去不存在的示例。系统不会把字段名当成已经采集的证据。');
+ <div class="between field-key"><span>点字段名看核对问题　·　分类可改，拿不准选「待判读」</span>${btn('resources','参考了哪些项目？','link')}</div><div class="fields" id="fields"></div>
+ <p class="sub">字段来源　${esc(s.origin)}。预设和词表只给出建议，可逐列改选。业务参数与技术字段和个人关联后也可能属于个人数据。</p>`,'');
 }
 function refreshFields(){
  if($('verifyFields'))$('verifyFields').checked=s.guide.verified;
  const risk=['health','crime','bio','child','location','camera','msg','bill'];
  const shown=s.fields.map((f,i)=>({...f,i})).filter(f=>filter==='all'||(filter==='unknown'?f.kind==='other':filter==='risk'?risk.includes(f.kind):['mail','tel','address','name'].includes(f.kind)));
  $('count').textContent='显示 '+shown.length+' / '+s.fields.length+' 项　·　待判读 '+s.fields.filter(f=>f.kind==='other').length+' 项';
- $('fields').innerHTML=shown.map(f=>`<div class="field"><code>${esc(f.label)}</code><select aria-label="${esc(f.label)} 分类" data-index="${f.i}" class="${risk.includes(f.kind)||f.kind==='other'?'amber':''}">${optionsHtml(Object.fromEntries(Object.entries(categories).map(([k,v])=>[k,v[0]])),f.kind)}</select><small>${esc(taxonomy[categories[f.kind][1]]||'请结合用途判断')}</small><button aria-label="移除 ${esc(f.label)}" data-act="remove-${f.i}">移除</button></div>`).join('')||'<p class="empty">此处暂无字段。可以切换筛选、手动添加，或导入自己的表头。</p>';
+ $('fields').innerHTML=shown.map(fieldRow).join('')||'<p class="empty">此处暂无字段。可以切换筛选、手动添加，或导入自己的表头。</p>';
 }
 function flow(){
  return block('谁在处理，谁能看到？',`<div class="grid">${select('scope','与欧洲经济区的联系')}${select('route','这一步怎样接收或访问数据？')}${input('from','如网站询盘页')}${input('to','如法国经销商 / 中国客服公司')}</div><div class="callout" id="pathhint">${routes[s.route]}</div>`,'有多段传输时逐段判断。即使服务器在欧洲，也要查远程席位、日志和分包。')+

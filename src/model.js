@@ -1,13 +1,13 @@
 'use strict';
 // Neutral field labels. Automatic matches remain suggestions, even when exact.
 const categories={
- name:['姓名','user.name',/^(full_?name|contact_?name|user_?name|first_?name|last_?name|name|姓名|联系人|名字|客户姓名)$/],
+ name:['姓名','user.name',/^(full_?name|contact_?name|user_?name|first_?name|last_?name|name|姓名全称|姓名|联系人|名字|客户姓名)$/],
  mail:['邮箱','user.contact.email',/e_?mail|邮箱|电子邮件/],
  tel:['电话','user.contact.phone_number',/phone|mobile|whats_?app|^tel$|电话|手机/],
  org:['单位信息','user.contact.organization',/company|organisation|organization|单位|公司/],
  address:['地址或国家','user.contact.address',/country|address|postal|地区|地址|国家|邮编/],
  location:['位置轨迹','user.location',/latitude|longitude|geo|^gps|location|轨迹|定位|经纬|位置/],
- online:['在线标识','user.device',/cookie|gclid|device_?id|^ip$|ip_?address|设备标识|广告标识/],
+ online:['在线标识','user.device',/cookie|gclid|device_?id|^ip$|ip_?address|设备标识|广告标识|ip_?地址/],
  pref:['同意记录','user.privacy_preferences',/consent|opt_in|同意/],
  msg:['备注或附件','user.content',/message|notes?|attachment|screenshot|comment|留言|附件|备注|截图/],
  health:['健康信息','user.health_and_medical',/diagnos|patient|disease|health|medical|过敏|病历|诊断|健康/],
@@ -16,9 +16,9 @@ const categories={
  child:['儿童信息','user.childrens',/child|minor_|儿童|未成年/],
  crime:['犯罪记录','user.criminal_history',/conviction|criminal|犯罪|前科/],
  bill:['支付信息','user.payment',/payment|credit_?card|bank|支付|银行卡/],
- id:['关联编号','user.unique_id',/user_?id|customer_?id|order_?id|ticket_?id|room|account_?id|房号|账号|工单号|订单号/],
+ id:['关联编号','user.unique_id',/user_?id|customer_?id|order_?id|ticket_?id|room|account_?id|房号|账号|工单号|工单编号|订单号|订单编号|预约编号|用户编号|appointment_?id/],
  sys:['技术字段','system',/nonce|submit_token|^action$|^redirect_to$|referer|_page$/],
- trade:['业务参数','',/^(product_type|specification|quantity(_unit)?|purchase_use|destination_port|needed_by|target_price|application|certifications|sku|产品|规格|数量|单价)$/],
+ trade:['业务参数','',/^(product_type|specification|quantity(_unit)?|purchase_use|destination_port|needed_by|target_price|application|certifications|sku|产品类型|产品|规格|数量|单价)$/],
  other:['待判读','',/.*/]
 };
 const scenes={

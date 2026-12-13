@@ -30,7 +30,7 @@ for(const dirty of [{market:'x'},{market:'__proto__'},{stage:8},{risks:[]},{sign
  assert.throws(()=>cleanStudio({...d,...dirty}));
 }
 assert.equal(cleanStudio(workedExample()).risks.length,2);
-assert.equal(course.length,8);assert.equal(glossary.length,24);assert.equal(examples.length,8);
+assert.equal(course.length,8);assert.equal(glossary.length,25);assert.equal(examples.length,8);
 const zip=fflate.unzipSync(studioBundle());assert.equal(Object.keys(zip).length,7);
 const inner=fflate.unzipSync(zip['01 教学案例 法国酒店排障.docx']);
 const text=fflate.strFromU8(inner['word/document.xml']);

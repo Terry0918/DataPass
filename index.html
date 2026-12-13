@@ -308,6 +308,29 @@ progress::-webkit-progress-bar{background:#dce9e0}progress::-webkit-progress-val
  .summary{margin:0}
  .summary h2{font-size:15pt}
 }
+section .field-intro{margin-top:12px}
+.study-tip,.field-intro{background:#eaf4ef;border-radius:12px;padding:13px 16px;margin:0 0 16px;font-size:14px;overflow-wrap:anywhere}
+.field-intro summary,.study-tip summary,.field-picker summary,.field summary{font-weight:600;color:var(--green)}
+.field-intro details{margin-top:10px;border-top:1px solid #cfdfd7;padding-top:9px}
+.field-intro ol{padding-left:20px}
+.field-demo{margin-top:7px}
+.field-demo code{font-size:13px;background:#fff;padding:1px 4px;border-radius:4px}
+.field-key{font-size:13px;color:var(--sub);margin-bottom:6px}
+.field details{overflow-wrap:anywhere;font-size:14px}
+.field summary code{display:block;color:var(--sub);font-size:12px;font-weight:400}
+.field:has(details[open]){align-items:start;background:#f6faf8}
+.field details p{margin:5px 0;font-size:13px}
+.field-picker>div{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-height:31vh;overflow:auto;margin-top:10px}
+.field-picker label{cursor:pointer;border:1px solid var(--line);padding:7px;border-radius:6px;font-size:13px;overflow-wrap:anywhere}
+.field-picker label:has(:checked){background:var(--soft);border-color:var(--green)}
+.field-picker code{font-size:12px;color:var(--sub)}
+.field-picker label:has(:disabled){opacity:.55;cursor:default}
+.field-picker input{width:16px;min-height:16px;vertical-align:middle;margin:0 6px 0 0;accent-color:var(--green)}
+@media(max-width:750px){
+ .field-picker>div{grid-template-columns:1fr}
+ .field-intro,.study-tip{padding:11px}
+ .chapter .field details small,.field details small{display:block}
+}
 
 .desk{padding:12px 0 24px}
 .desk .between{margin:0 0 14px}
@@ -502,13 +525,13 @@ const mapArt="<svg viewBox=\"0 0 530 225\" class=\"map\" aria-hidden=\"true\" fi
 'use strict';
 // Neutral field labels. Automatic matches remain suggestions, even when exact.
 const categories={
- name:['姓名','user.name',/^(full_?name|contact_?name|user_?name|first_?name|last_?name|name|姓名|联系人|名字|客户姓名)$/],
+ name:['姓名','user.name',/^(full_?name|contact_?name|user_?name|first_?name|last_?name|name|姓名全称|姓名|联系人|名字|客户姓名)$/],
  mail:['邮箱','user.contact.email',/e_?mail|邮箱|电子邮件/],
  tel:['电话','user.contact.phone_number',/phone|mobile|whats_?app|^tel$|电话|手机/],
  org:['单位信息','user.contact.organization',/company|organisation|organization|单位|公司/],
  address:['地址或国家','user.contact.address',/country|address|postal|地区|地址|国家|邮编/],
  location:['位置轨迹','user.location',/latitude|longitude|geo|^gps|location|轨迹|定位|经纬|位置/],
- online:['在线标识','user.device',/cookie|gclid|device_?id|^ip$|ip_?address|设备标识|广告标识/],
+ online:['在线标识','user.device',/cookie|gclid|device_?id|^ip$|ip_?address|设备标识|广告标识|ip_?地址/],
  pref:['同意记录','user.privacy_preferences',/consent|opt_in|同意/],
  msg:['备注或附件','user.content',/message|notes?|attachment|screenshot|comment|留言|附件|备注|截图/],
  health:['健康信息','user.health_and_medical',/diagnos|patient|disease|health|medical|过敏|病历|诊断|健康/],
@@ -517,9 +540,9 @@ const categories={
  child:['儿童信息','user.childrens',/child|minor_|儿童|未成年/],
  crime:['犯罪记录','user.criminal_history',/conviction|criminal|犯罪|前科/],
  bill:['支付信息','user.payment',/payment|credit_?card|bank|支付|银行卡/],
- id:['关联编号','user.unique_id',/user_?id|customer_?id|order_?id|ticket_?id|room|account_?id|房号|账号|工单号|订单号/],
+ id:['关联编号','user.unique_id',/user_?id|customer_?id|order_?id|ticket_?id|room|account_?id|房号|账号|工单号|工单编号|订单号|订单编号|预约编号|用户编号|appointment_?id/],
  sys:['技术字段','system',/nonce|submit_token|^action$|^redirect_to$|referer|_page$/],
- trade:['业务参数','',/^(product_type|specification|quantity(_unit)?|purchase_use|destination_port|needed_by|target_price|application|certifications|sku|产品|规格|数量|单价)$/],
+ trade:['业务参数','',/^(product_type|specification|quantity(_unit)?|purchase_use|destination_port|needed_by|target_price|application|certifications|sku|产品类型|产品|规格|数量|单价)$/],
  other:['待判读','',/.*/]
 };
 const scenes={
@@ -2056,19 +2079,19 @@ function start(){
  <p class="sub">一个项目记录一种处理目的和一段传输。其他用途或接收方请另存项目，逐项核查。</p>`);
 }
 function inventory(){
- return block('核对业务涉及的数据',`<div class="toolbar">${btn('import',icon('up')+' 导入表头或网页','primary')}${btn('paste','手动添加','border')}${btn('replace','全部替换','border')}</div>
+ return block('收集的字段怎么填？',`${fieldTip()}<div class="toolbar">${btn('import',icon('up')+' 导入表头或网页','primary')}${btn('paste','手动添加','border')}${btn('replace','全部替换','border')}</div>
  <p class="sub">仅需 UTF-8 CSV / TSV 首行，或本地 HTML 的表单名称。请勿导入客户记录。导入会替换下表，技术字段也需核对。</p>
  ${hintSummary(s)?`<div class="callout">${esc(hintSummary(s))}。未执行脚本，不计入静态字段。实测确认后请手动添加。</div>`:""}
  <div class="between"><strong id="count"></strong><select id="filter" aria-label="筛选字段">${optionsHtml({all:'全部字段',unknown:'待判读',risk:'重点复核',contact:'联系方式'},filter)}</select></div>
- <div class="fields" id="fields"></div>
- <p class="sub">字段来源　${esc(s.origin)}。预设和词表只给出建议，可逐列改选。业务参数与技术字段和个人关联后也可能属于个人数据。</p>`,'先看实际收集的字段，再删去不存在的示例。系统不会把字段名当成已经采集的证据。');
+ <div class="between field-key"><span>点字段名看核对问题　·　分类可改，拿不准选「待判读」</span>${btn('resources','参考了哪些项目？','link')}</div><div class="fields" id="fields"></div>
+ <p class="sub">字段来源　${esc(s.origin)}。预设和词表只给出建议，可逐列改选。业务参数与技术字段和个人关联后也可能属于个人数据。</p>`,'');
 }
 function refreshFields(){
  if($('verifyFields'))$('verifyFields').checked=s.guide.verified;
  const risk=['health','crime','bio','child','location','camera','msg','bill'];
  const shown=s.fields.map((f,i)=>({...f,i})).filter(f=>filter==='all'||(filter==='unknown'?f.kind==='other':filter==='risk'?risk.includes(f.kind):['mail','tel','address','name'].includes(f.kind)));
  $('count').textContent='显示 '+shown.length+' / '+s.fields.length+' 项　·　待判读 '+s.fields.filter(f=>f.kind==='other').length+' 项';
- $('fields').innerHTML=shown.map(f=>`<div class="field"><code>${esc(f.label)}</code><select aria-label="${esc(f.label)} 分类" data-index="${f.i}" class="${risk.includes(f.kind)||f.kind==='other'?'amber':''}">${optionsHtml(Object.fromEntries(Object.entries(categories).map(([k,v])=>[k,v[0]])),f.kind)}</select><small>${esc(taxonomy[categories[f.kind][1]]||'请结合用途判断')}</small><button aria-label="移除 ${esc(f.label)}" data-act="remove-${f.i}">移除</button></div>`).join('')||'<p class="empty">此处暂无字段。可以切换筛选、手动添加，或导入自己的表头。</p>';
+ $('fields').innerHTML=shown.map(fieldRow).join('')||'<p class="empty">此处暂无字段。可以切换筛选、手动添加，或导入自己的表头。</p>';
 }
 function flow(){
  return block('谁在处理，谁能看到？',`<div class="grid">${select('scope','与欧洲经济区的联系')}${select('route','这一步怎样接收或访问数据？')}${input('from','如网站询盘页')}${input('to','如法国经销商 / 中国客服公司')}</div><div class="callout" id="pathhint">${routes[s.route]}</div>`,'有多段传输时逐段判断。即使服务器在欧洲，也要查远程席位、日志和分包。')+
@@ -2099,6 +2122,92 @@ function taskCard(t,open){
 }
 function resources(){
  modal('开源项目与法律依据',`<p>2026-12-12 核对　·　外部资料点击后联网打开。</p>${repos.map(([name,area,lic,state,desc])=>`<article><b>${area}　${anchor('https://github.com/'+name,name)}</b><small>${state}　 /　${lic}</small><p>${desc}</p></article>`).join('')}<h3>法源与实务指南</h3><p>以 GDPR 初筛为主，加入法国、德国的部分规则与中国出境提示。认证按 GDPR 第 42 条属自愿机制，特定行业、采购及产品准入另查。</p>${Object.values(references).map(([name,url])=>anchor(url,name)).join('　')}<p class="sub">${attribution} ${anchor('https://creativecommons.org/licenses/by/4.0/','许可文本')}</p><details><summary>第三方许可原文</summary><pre>${esc(licenses)}</pre></details>`);
+}
+
+'use strict';
+// The interview questions are DataPass examples. Never use them to infer collection.
+const fieldExamples={
+ ticket_id:['工单编号','维修工单','查故障能否只用工单号？哪些人能反查住客？'],
+ room_number:['房号','配送任务单','与入住时间、订单合并后能否识别住客？排障后还需要房号吗？'],
+ camera_image:['摄像头画面','设备配置与上传日志','只在本机实时避障，还是会保存或上传？会拍到路人吗？'],
+ device_id:['设备标识','设备清单和日志','标记的是共用机器人，还是某个人的手机？能否关联到订单或账号？'],
+ screenshot:['截图','客服工单附件','谁会上传截图？能否遮住人脸、房号和聊天内容再提交？'],
+ name:['姓名','联系表单','称呼就能办理吗？需要真实姓名吗？'],
+ full_name:['姓名全称','收货单','是下单人还是收件人的姓名？'],
+ email:['邮箱','联系表单或账户设置','用于回复、登录还是营销？不同用途分别核实。'],
+ phone:['电话','联系表单或预约单','是否必须电话联系？只留邮箱能否办理？'],
+ company:['单位名称','询价单','是否能与联系人、职位或个体经营者对应？'],
+ country:['国家或地区','报价表','用于运费估算还是判断个人位置？'],
+ product_type:['产品类型','询价表','能否通过询价单回查采购人？'],
+ quantity:['数量','询价单','能否与具体联系人或订单关联？'],
+ message:['留言','表单备注','用户可能主动填入哪些额外资料？能否提示不要写敏感内容？'],
+ consent:['同意记录','同意管理后台','同意了什么用途？能否查到版本、时间和撤回记录？'],
+ order_id:['订单编号','订单后台','谁能从订单号查到买家或收件人？'],
+ shipping_address:['收货地址','配送单','承运商要看到哪些部分？签收后保留多久？'],
+ payment_id:['支付流水号','支付回调说明','商家收到的是流水号还是完整付款资料？'],
+ user_id:['用户编号','账户表','与实名资料分开存放吗？谁能关联？'],
+ ip_address:['IP 地址','服务器访问日志','是否记录完整地址？排查后何时删除？'],
+ diagnosis:['诊断信息','预约页面与病历系统','预约阶段是否必须看到诊断？谁有查看权限？'],
+ appointment_id:['预约编号','预约系统','能否凭编号查到患者或科室？']
+};
+const studyPath=[
+ ['先选一笔业务，写清谁为了什么目的处理谁的资料。','pluribus-one/gdpr-registry-app','按处理活动建档，一次只梳理一个目的。'],
+ null,
+ ['从一个字段出发，画出从收集到最后一次访问的路径。','ethyca/fides','按系统整理数据地图，逐个核对接收方和访问权限。'],
+ ['向技术同事索取服务清单，查清拒绝追踪后还有哪些请求。','kiprotect/klaro','逐项看服务用途与开关。本页不会拦截网站脚本。'],
+ ['问清规模、频率和对个人的影响，保留还不确定的情况。','LINCnil/pia','按处理背景识别风险。是否需要 DPIA 还要查当地规则。'],
+ ['问运维同事，销户后主库和备份各多久清一次。','basecamp/policies','分开核对账户删除和备份清理，期限按实际配置填。'],
+ ['每项写一条事实、一个可回查的证据编号和待办人。','yild/gdprropa','将系统资产与处理活动对应，便于找负责人核实。'],
+ ['先查待补项，再写复核范围、依据和重新评估的条件。','LINCnil/pia','参考评估与验证分工，复核判断由项目人员完成。']
+];
+function studyTip(step){
+ const [how,id,idea]=studyPath[step];
+ return `<details class="study-tip"><summary>这步怎么填？　参考 ${esc(id.split('/')[1])}</summary><p>${how}</p><p>${anchor('https://github.com/'+id,id)}　${idea}</p>${btn('resources','查看全部项目和使用范围','link')}</details>`;
+}
+const datasetUrl='https://ethyca.github.io/fideslang/resources/dataset/';
+function fieldTip(){
+ const sample=s.scene==='custom'?'email':scenes[s.scene][4].split(',')[0];
+ const [label,source,question]=fieldExamples[sample];
+ return `<div class="field-intro">
+ <b>只填列名，不填客户的答案。</b> 打开空白表单、表格第一行或系统字段清单，逐项对照。
+ <div class="field-demo">${anchor(datasetUrl,'Fideslang 示例')} <code>email</code> → 邮箱 → <code>user.contact.email</code></div>
+ <div class="field-demo"><strong>本场景示例</strong>　${source}里的「${label}」可写作 <code>${sample}</code>。${question}</div>
+ <details><summary>看别人怎么写，跟着做一遍</summary>
+ <p>在 Fideslang 的 Demo Users Dataset 里，先写字段名，再说明含义，最后标数据类别。以下是中文解读。</p>
+ ${[['first_name','名字','user.name'],['email','邮箱','user.contact.email'],['phone','电话','user.contact.phone_number']].map(([n,label,k])=>`<div class="field-demo"><code>${n}</code> → ${label} → <code>${k}</code></div>`).join('')}
+ <ol><li>找业务同事要空表，找技术同事要接口和日志字段名。只要名称，不要客户记录或原图。</li><li>比对下面的清单。删掉实际没有的示例，用「手动添加」补漏。中英文都可以，同一列只写一次。</li><li>点字段名看核对问题。下拉框可改分类，不确定选「待判读」。没查完先别勾选核验，后面可在底稿写证据编号。</li></ol>
+ <p>${anchor(datasetUrl,'Fideslang')} 提供写法和内置分类词表。${anchor('https://github.com/mholt/PapaParse','Papa Parse')} 解析表头。${anchor('https://github.com/ethyca/fides','Fides')} 供数据地图设计参考。场景、中文解释和自动匹配由 DataPass 编写。</p>
+ ${btn('resources','查看全部项目和许可','link')}</details></div>`;
+}
+function fieldExample(label){
+ const key=label.toLowerCase();
+ return Object.hasOwn(fieldExamples,key)?fieldExamples[key]:Object.values(fieldExamples).find(a=>a[0]===label);
+}
+function fieldRow(f){
+ const [label,where,ask]=fieldExample(f.label)||['','表单、日志或数据字典','请系统负责人解释字段用途和关联对象，确认是否保存、上传或分享。'];
+ const [,key]=categories[f.kind];
+ return `<div class="field"><details><summary><b>${esc(label||f.label)}</b>${label&&label!==f.label?`<code>${esc(f.label)}</code>`:''}</summary><p>查${where}。${ask}</p><small>${key?'Fideslang · '+esc(key):'DataPass 本地分类'}</small></details>
+ <select aria-label="${esc(f.label)} 分类" data-index="${f.i}" class="${['health','crime','bio','child','location','camera','msg','bill','other'].includes(f.kind)?'amber':''}">${optionsHtml(Object.fromEntries(Object.entries(categories).map(([k,v])=>[k,v[0]])),f.kind)}</select>
+ <small>${esc(taxonomy[key]||'请结合用途判断')}</small><button aria-label="移除 ${esc(f.label)}" data-act="remove-${f.i}">移除</button></div>`;
+}
+function fieldDialog(action){
+ const pool=Object.keys(fieldExamples);
+ const preferred=scenes[s.scene][4].split(',').filter(Boolean);
+ const keys=[...new Set([...preferred,'name','email','phone',...pool])];
+ modal(action==='paste'?'添加字段':'替换为自己的字段',`<p>只写列名，例如「房号」或「room_number」。每行一项，也可以用逗号隔开。同一列只选一种写法。</p>
+ <label>要加入的列名<textarea id="names" rows="4" placeholder="工单编号，房号，设备标识"></textarea></label>
+ <details open class="field-picker"><summary>点选示例，确认后写入英文列名</summary>
+ <div>${keys.map(k=>`<label><input type="checkbox" value="${k}" data-sample ${action==='paste'&&s.fields.some(f=>f.label===k)?'disabled checked':''}>${fieldExamples[k][0]} <code>${k}</code></label>`).join('')}</div></details>
+ <p>${btn(action==='paste'?'merge':'overwrite','确认','primary')}　${btn('close','取消','border')}</p>`);
+}
+function inputFields(){
+ const examples=[...document.querySelectorAll('[data-sample]:checked:enabled')].map(n=>n.value);
+ const rows=parseNames([$('names').value,...examples].join(','),'manual');
+ return checkHeaders(rows);
+}
+function checkHeaders(rows){
+ if(rows.some(({label})=>/^\+?[\d ()-]+$/.test(label)))throw Error('这里需要列名。请写「电话」或「房号」，不要填实际号码。');
+ return rows;
 }
 
 'use strict';
@@ -2187,7 +2296,7 @@ function guide(){
  const step=s.guide.step;
  return `<div class="between guide-top"><div><div class="kicker">${roleName()}　 /　 第 ${step+1} 步，共 8 步</div><h1>${esc(s.name.trim()||chapters[step])}</h1></div>${btn('switch',lawyer()?'切换企业填报':'切换律师复核','border')}</div>
  <div class="layout"><aside><progress max="8" value="${step+1}"></progress>${chapters.map((c,i)=>btn('jump-'+i,`<i>${i+1}</i>${c}`,i===step?'current':'')).join('')}<div class="aside-tip">${icon('lock')}<p>无需登录，数据只在本机处理。中途离开请保存项目。</p></div></aside>
- <div class="chapter">${guideContent(step)}<div class="between foot-nav">${btn('back-guide',step?'← 上一步':'← 选择身份','border')}${btn('forward',step===7?'生成分析报告':step===6?'去确认与复核':'下一步 '+icon('arrow'),'primary')}</div></div></div>`;
+ <div class="chapter">${step===1?'':studyTip(step)}${guideContent(step)}<div class="between foot-nav">${btn('back-guide',step?'← 上一步':'← 选择身份','border')}${btn('forward',step===7?'生成分析报告':step===6?'去确认与复核':'下一步 '+icon('arrow'),'primary')}</div></div></div>`;
 }
 function finding(){
  const r=analyse(s),g=s.guide;
@@ -2895,6 +3004,7 @@ const badges=[
 
 'use strict';
 const glossary=[
+ ['收集的字段填什么','字段 表头 填什么 工单 房号 ticket_id room_number 摄像头画面 字段名 怎么填 收集的字段','填表格第一行的列名，如工单编号、房号。请技术同事另列后台日志和自动上传项。回到分步填报第 2 步，点字段名看问题，按空表删改，核过再勾选。不要填真实号码或上传住客记录。',1,'gd'],
  ['DPIA 是什么，什么时候做','数据保护影响评估 PIA 为什么 触发 条件 要不要 什么时候 必须 谁做','在设计阶段筛查，可能对个人权利和自由造成高风险时，在开始相关处理前评估。看处理内容、必要性、个人风险和措施。仅在某国销售不能单独决定。',2,'gd dpia'],
  ['刚签约，试点也要做吗','试用 测试 POC 真数据 最晚 时间','看什么时候开始处理真实个人数据。测试和试点也可能触发。可先用不含个人信息的合成样本，记录切换到真实数据的条件。',0,'gd'],
  ['DPO 是谁，和律师有什么区别','数据保护官 任命 是否需要 独立 人数 人员 资质 岗位 外包 利益冲突','DPO 提供意见并监督，向最高管理层汇报，可按条件外聘。决定业务目的或主要方式的岗位有冲突风险。欧盟指定后公开联络方式并通知监管机关。律师执业资格不会自动构成任命。',2,'dpo gd'],
@@ -3427,9 +3537,6 @@ function setFields(rows,origin,signals={dynamic:[],tags:[]}){
  if(s.fields.length&&!confirm('替换当前字段清单？已有的分类调整也会被替换。'))return;
  s.fields=rows;s.origin=origin;Object.assign(s,signals);changed('fields');filter='all';render();
 }
-function fieldDialog(action){
- modal(action==='paste'?'添加字段':'替换为自己的字段',`<p>一行一个字段名，也可用逗号分隔。不要粘贴用户资料。</p><textarea id="names" rows="6" placeholder="姓名，工作邮箱，订单号"></textarea><p>${btn(action==='paste'?'merge':'overwrite','确认','primary')}</p>`);
-}
 function save(){
  const payload=JSON.stringify({...s,studioOpen:view==='lab',checks:Object.fromEntries(assess(s).filter(t=>s.checks[t.id]).map(t=>[t.id,s.checks[t.id]]))},null,2);
  if(new Blob([payload]).size>4*1024*1024)throw Error('超过项目文件容量，请缩短长段说明。');
@@ -3463,11 +3570,12 @@ function act(a){
  case 'import':$('datafile').click();break;
  case 'paste':case 'replace':fieldDialog(a);break;
  case 'merge':case 'overwrite':{
-  const f=parseNames($('names').value,'manual');
+  const f=inputFields();
   if(a==='merge'){
    const all=s.fields.concat(f.filter(n=>!s.fields.some(x=>x.label===n.label)));
+   if(all.length===s.fields.length)throw Error('这些列名已在清单中，无需重复添加。');
    if(all.length>250)throw Error('最多支持 250 个字段');
-   s.fields=all;s.dynamic=s.dynamic.filter(n=>!all.some(f=>f.label===n));s.origin='手动补充 · '+s.origin.replace(/^手动补充 · /,'').slice(0,270);changed('fields');filter='all';render();
+   s.fields=all;s.dynamic=s.dynamic.filter(n=>!all.some(f=>f.label===n));s.origin=s.origin==='暂无字段'?'手动录入':'手动补充 · '+s.origin.replace(/^手动补充 · /,'').slice(0,270);changed('fields');filter='all';render();
   }else setFields(f,'手动录入');
   $('dialog').close();break;
  }
@@ -3530,7 +3638,7 @@ document.addEventListener('change',async e=>{
   if(!html&&cut===-1&&file.size>65536)throw Error('表头过长，请使用单行表头');
   const raw=new TextDecoder('utf-8',{fatal:true}).decode(cut<0?arr:arr.subarray(0,cut));
   const f=parseNames(raw,html?'html':/\.tsv$/i.test(file.name)?'tsv':'csv');
-  setFields(f,html?'本地网页表单 · 静态 name 属性':'本地表格 · 仅解析第一行',html?htmlHints(raw,f):undefined);
+  setFields(checkHeaders(f),html?'本地网页表单 · 静态 name 属性':'本地表格 · 仅解析第一行',html?htmlHints(raw,f):undefined);
  }catch(err){hint('未导入，原项目保留。'+err.message)}
 });
 window.addEventListener('beforeprint',()=>{

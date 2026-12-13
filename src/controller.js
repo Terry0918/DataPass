@@ -21,9 +21,6 @@ function setFields(rows,origin,signals={dynamic:[],tags:[]}){
  if(s.fields.length&&!confirm('替换当前字段清单？已有的分类调整也会被替换。'))return;
  s.fields=rows;s.origin=origin;Object.assign(s,signals);changed('fields');filter='all';render();
 }
-function fieldDialog(action){
- modal(action==='paste'?'添加字段':'替换为自己的字段',`<p>一行一个字段名，也可用逗号分隔。不要粘贴用户资料。</p><textarea id="names" rows="6" placeholder="姓名，工作邮箱，订单号"></textarea><p>${btn(action==='paste'?'merge':'overwrite','确认','primary')}</p>`);
-}
 function save(){
  const payload=JSON.stringify({...s,studioOpen:view==='lab',checks:Object.fromEntries(assess(s).filter(t=>s.checks[t.id]).map(t=>[t.id,s.checks[t.id]]))},null,2);
  if(new Blob([payload]).size>4*1024*1024)throw Error('超过项目文件容量，请缩短长段说明。');
@@ -57,11 +54,12 @@ function act(a){
  case 'import':$('datafile').click();break;
  case 'paste':case 'replace':fieldDialog(a);break;
  case 'merge':case 'overwrite':{
-  const f=parseNames($('names').value,'manual');
+  const f=inputFields();
   if(a==='merge'){
    const all=s.fields.concat(f.filter(n=>!s.fields.some(x=>x.label===n.label)));
+   if(all.length===s.fields.length)throw Error('这些列名已在清单中，无需重复添加。');
    if(all.length>250)throw Error('最多支持 250 个字段');
-   s.fields=all;s.dynamic=s.dynamic.filter(n=>!all.some(f=>f.label===n));s.origin='手动补充 · '+s.origin.replace(/^手动补充 · /,'').slice(0,270);changed('fields');filter='all';render();
+   s.fields=all;s.dynamic=s.dynamic.filter(n=>!all.some(f=>f.label===n));s.origin=s.origin==='暂无字段'?'手动录入':'手动补充 · '+s.origin.replace(/^手动补充 · /,'').slice(0,270);changed('fields');filter='all';render();
   }else setFields(f,'手动录入');
   $('dialog').close();break;
  }
@@ -124,7 +122,7 @@ document.addEventListener('change',async e=>{
   if(!html&&cut===-1&&file.size>65536)throw Error('表头过长，请使用单行表头');
   const raw=new TextDecoder('utf-8',{fatal:true}).decode(cut<0?arr:arr.subarray(0,cut));
   const f=parseNames(raw,html?'html':/\.tsv$/i.test(file.name)?'tsv':'csv');
-  setFields(f,html?'本地网页表单 · 静态 name 属性':'本地表格 · 仅解析第一行',html?htmlHints(raw,f):undefined);
+  setFields(checkHeaders(f),html?'本地网页表单 · 静态 name 属性':'本地表格 · 仅解析第一行',html?htmlHints(raw,f):undefined);
  }catch(err){hint('未导入，原项目保留。'+err.message)}
 });
 window.addEventListener('beforeprint',()=>{

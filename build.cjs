@@ -10,7 +10,7 @@ for(const row of JSON.parse(read('vendor/sources.json'))){
 }
 const taxonomy=Object.fromEntries(JSON.parse(read('vendor/data_categories.json')).data_category.map(x=>[x.fides_key,x.name]));
 const licenses=read('LICENSE')+'\n\n'+read('vendor/PapaParse.LICENSE')+'\n\n'+read('vendor/Fideslang.LICENSE')+'\n\n'+read('vendor/fflate.LICENSE');
-const code=['model','hints','rules','kit','output','assessment','library','agreements','transfers','operations','template-engine','language','local-en','local-fr','local-de','local-es','local-us','privacy','policy-table','word','lang-pack','ui','guide','navigation','material-ui','lang-ui','privacy-ui','atlas','lessons','answers','studio','casebook','academy','practice','return','controller'].map(k=>read('src/'+k+'.js')).join('\n');
+const code=['model','hints','rules','kit','output','assessment','library','agreements','transfers','operations','template-engine','language','local-en','local-fr','local-de','local-es','local-us','privacy','policy-table','word','lang-pack','ui','field-help','guide','navigation','material-ui','lang-ui','privacy-ui','atlas','lessons','answers','studio','casebook','academy','practice','return','controller'].map(k=>read('src/'+k+'.js')).join('\n');
 const unsupported=vm.runInNewContext(read('src/model.js')+'\nObject.values(categories).filter(a=>a[1]&&!taxonomy[a[1]])',{taxonomy});
 if(unsupported.length)throw Error('Invalid classification '+unsupported);
 const config=Object.entries({taxonomy,licenses,mapArt:read('src/map.svg')}).map(([k,v])=>'const '+k+'='+JSON.stringify(v)+';').join('\n');
