@@ -109,29 +109,6 @@
 - 当前支持外贸询盘、电商、应用与 SaaS、酒店机器人、健康服务和自定义场景。以 GDPR 为主，含法国与德国的部分属地规则、中国数据出境提示。仅作项目初筛，行业、国家、产品许可及最终法律结论需另行核实。
 - 法源核对日为 2026-12-12。规则不会自动更新。详见 [法源与例外](docs/legal.md) 和 [GitHub 选型研究](docs/reuse.md)。
 
-## 致谢
-
-感谢以下开源项目及其维护者。特别感谢 **Ethyca / Fideslang** 提供可复用的隐私分类体系，以及 **Matthew Holt 与 Papa Parse 贡献者** 提供浏览器表格处理能力。感谢 **Arjun Barrett 与 fflate 贡献者** 让离线 Word 和 ZIP 打包得以实现。
-
-### 随本项目直接使用
-
-- [Ethyca Fideslang](https://github.com/ethyca/fideslang) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。从固定版本的分类表中提取 85 个分类键与英文名，DataPass 补充中文显示和字段匹配规则。
-- [Papa Parse](https://github.com/mholt/PapaParse) · MIT。使用 5.5.3 解析 CSV 表头和生成本地导出文件。
-
-- [fflate](https://github.com/101arrowz/fflate) · MIT。使用 0.8.2 生成 Word 文件与批量压缩包。
-
-### 设计参考与可配合使用的项目
-
-感谢 [CNIL PIA](https://github.com/LINCnil/pia) 的影响评估实践、[Klaro](https://github.com/kiprotect/klaro) 的同意管理思路、[Presidio](https://github.com/data-privacy-stack/presidio) 的内容识别方法、[GDPR Registry](https://github.com/pluribus-one/gdpr-registry-app) 和 [GLPI GDPRRoPA](https://github.com/yild/gdprropa) 的活动记录设计，以及 [Fides](https://github.com/ethyca/fides) 的隐私工程实践。这六个项目未打包或接入运行环境，致谢不表示其作者为本项目背书。
-
-感谢 [CNIL PIA](https://github.com/LINCnil/pia) 的结构示范，以及 [英国 ICO](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/data-protection-impact-assessments-dpias/how-do-we-do-a-dpia/) 和 [EDPB](https://www.edpb.europa.eu/about-edpb/our-members_en) 发布的操作指引与监管目录。教学案例为独立创作，未打包 PIA 源码。实际采用范围见[实务说明](docs/dpia.md)。
-
-### 隐私政策的公开范本
-
-感谢 [General Legal, PC](https://github.com/General-Legal/legal-templates) 以 CC0 公开 GDPR 及美国模板，感谢 [Automattic](https://github.com/Automattic/legalmattic) 和 [Basecamp](https://github.com/basecamp/policies) 公开产品政策，以及法国 [CNIL](https://www.cnil.fr/fr/exemples-de-formulaire-de-collecte-de-donnees-caractere-personnel) 提供告知实例。我们借鉴了章节组织、按用途对照和分层提示的做法。草稿由 DataPass 自行起草，未经上述机构审定。详见[原件、许可证和采用范围](docs/privacy-sources.md)。
-
-原创代码采用 [MIT](LICENSE)。第三方数据及代码保留各自许可，详见 [NOTICE](NOTICE.md)、[源文件与哈希](vendor/sources.json)。离线页面的「开源与依据」也可查看许可原文。
-
 ## 本地开发与验证
 
 使用 Node.js 22 或 24，不需安装 npm 依赖。
@@ -157,3 +134,36 @@ python tests/studio.py reports/studio
 构建器校验第三方文件，生成市场索引 docs/markets.md、index.html、DataPass-50-Word.zip、DataPass-42-Languages.zip 、DataPass-Privacy.zip 和 DataPass-DPIA.zip。隐私政策表格和来源见 src/privacy.js。语言规则见 src/language.js，外文工作稿见 src/local-*.js。选型规则见 src/template-engine.js，文档导出见 src/word.js。规则见 src/rules.js，初筛和复核状态见 src/assessment.js，工作底稿见 src/kit.js，用户引导见 src/guide.js 与 src/navigation.js。请修改源文件后重新构建。CI 校验构建一致性和规则，浏览器测试由发布前本地执行。
 
 欢迎贡献有来源、地域和核对日期的规则，附触发条件、反例、未知输入处理和测试。请阅读 [贡献说明](CONTRIBUTING.md)。
+
+## 致谢
+
+感谢以下开源项目及其维护者。特别感谢 **Ethyca / Fideslang** 提供可复用的隐私分类体系，以及 **Matthew Holt 与 Papa Parse 贡献者** 提供浏览器表格处理能力。感谢 **Arjun Barrett 与 fflate 贡献者** 让离线 Word 和 ZIP 打包得以实现。
+
+### 随本项目直接使用
+
+- [Ethyca Fideslang](https://github.com/ethyca/fideslang) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。从固定版本的分类表中提取 85 个分类键与英文名，DataPass 补充中文显示和字段匹配规则。
+- [Papa Parse](https://github.com/mholt/PapaParse) · MIT。使用 5.5.3 解析 CSV 表头和生成本地导出文件。
+
+- [fflate](https://github.com/101arrowz/fflate) · MIT。使用 0.8.2 生成 Word 文件与批量压缩包。
+
+### 设计参考与可配合使用的项目
+
+感谢 [CNIL PIA](https://github.com/LINCnil/pia) 的影响评估实践、[Klaro](https://github.com/kiprotect/klaro) 的同意管理思路、[Presidio](https://github.com/data-privacy-stack/presidio) 的内容识别方法、[GDPR Registry](https://github.com/pluribus-one/gdpr-registry-app) 和 [GLPI GDPRRoPA](https://github.com/yild/gdprropa) 的活动记录设计，以及 [Fides](https://github.com/ethyca/fides) 的隐私工程实践。这六个项目未打包或接入运行环境，致谢不表示其作者为本项目背书。
+
+感谢 [CNIL PIA](https://github.com/LINCnil/pia) 的结构示范，以及 [英国 ICO](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/data-protection-impact-assessments-dpias/how-do-we-do-a-dpia/) 和 [EDPB](https://www.edpb.europa.eu/about-edpb/our-members_en) 发布的操作指引与监管目录。教学案例为独立创作，未打包 PIA 源码。实际采用范围见[实务说明](docs/dpia.md)。
+
+### 隐私政策的公开范本
+
+感谢 [General Legal, PC](https://github.com/General-Legal/legal-templates) 以 CC0 公开 GDPR 及美国模板，感谢 [Automattic](https://github.com/Automattic/legalmattic) 和 [Basecamp](https://github.com/basecamp/policies) 公开产品政策，以及法国 [CNIL](https://www.cnil.fr/fr/exemples-de-formulaire-de-collecte-de-donnees-caractere-personnel) 提供告知实例。我们借鉴了章节组织、按用途对照和分层提示的做法。草稿由 DataPass 自行起草，未经上述机构审定。详见[原件、许可证和采用范围](docs/privacy-sources.md)。
+
+原创代码采用 [MIT](LICENSE)。第三方数据及代码保留各自许可，详见 [NOTICE](NOTICE.md)、[源文件与哈希](vendor/sources.json)。离线页面的「开源与依据」也可查看许可原文。
+
+## 关于作者
+
+我是**黄泰瑜律师**，关注企业出海中的个人信息保护与数据跨境合规。
+
+我做 DataPass，希望企业和律师第一次接手合规项目时，就能从一笔具体业务入手，弄清楚收集了哪些数据、谁能看到、有哪些风险，以及怎样验证整改是否有效。
+
+欢迎交流 GDPR 合规、数据保护影响评估（DPIA）和项目合作，也欢迎告诉我你在使用中遇到的问题。
+
+**微信与电话同号**　13580920607
